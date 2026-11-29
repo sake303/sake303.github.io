@@ -9,7 +9,7 @@ Here's what I'd like to build.
 
 **APIs**
 
-- **DLY** · Information teams need to review an athlete's return to play, drawn from measurements and training records, delivered in the software teams already use.
+- **DLY** · Information teams need to review an athlete's return to play, drawn from measurements and training records, delivered in the software they already use.
 - **FRAME** · Evidence from game footage and player stats to help sports services explain the plays fans ask about.
 - **PHASE** · Practical sleep and light exposure options for existing apps, based on actual sleep records and the rest of the trip's schedule.
 
