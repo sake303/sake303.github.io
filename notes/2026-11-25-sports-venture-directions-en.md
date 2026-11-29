@@ -7,10 +7,10 @@
 
 **APIs**
 
-- **DLY** uses measurements and training records to give staff the information they need to review an athlete's return to play in the software their team already uses.
-- **FRAME** uses game footage and player stats to help sports apps explain the plays fans ask about.
-- **PHASE** uses actual sleep records and the remaining travel schedule to give existing apps practical options for sleep and light exposure.
+- I plan for **DLY** to take measurements and training records and return the information staff need to review an athlete's return to play in the software their team already uses.
+- I plan for **FRAME** to analyze game footage and player stats and give sports services the evidence they need to explain the plays fans ask about.
+- I plan for **PHASE** to use actual sleep records and the remaining travel schedule to return practical options for sleep and light exposure to existing apps.
 
 **Dataset**
 
-- **VECTOR** is a motion dataset I'm exploring for researchers and developers. It would turn footage and sensor readings from sports settings into data they can use to train and evaluate models.
+- With **VECTOR**, I plan to turn footage and sensor readings from sports settings into motion datasets that research and development teams can use to train and evaluate models.
