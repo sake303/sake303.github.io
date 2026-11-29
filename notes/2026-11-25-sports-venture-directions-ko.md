@@ -14,7 +14,3 @@
 **데이터셋**
 
 - **VECTOR** · 스포츠 현장의 영상과 센서 기록을 가공해, 연구팀과 개발팀이 학습과 평가에 쓸 수 있는 움직임 데이터셋을 제공하려 합니다.
-
-### 관련 산업과 실험 기록
-
-체육·스포츠에서 이어지는 산업과 만들어볼 것들은 [스포츠테크 탐색 지도](https://github.com/sake303/seokhee-lee/blob/master/COMPANY_OS/KNOWLEDGE/research/Business/sports-tech/README.md)에서 관리합니다. 그 안에 [스포츠 의사결정 지도](https://github.com/sake303/seokhee-lee/blob/master/COMPANY_OS/KNOWLEDGE/research/Business/sports-tech/sports-decision/sports-decision-market-map.md), 웨어러블·자기 측정, 판타지·팬 경험, 참여·커뮤니티, 동작 데이터·Physical AI를 연결해두었습니다. 두 링크는 비공개 운영 저장소에 있어 접근 권한이 필요합니다.
