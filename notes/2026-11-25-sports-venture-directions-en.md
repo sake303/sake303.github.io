@@ -9,9 +9,9 @@ Here's what I'd like to build.
 
 **APIs**
 
-- **DLY** · Take measurements and training records and send teams the information they need to review an athlete's return to play in the software they already use.
-- **FRAME** · Analyze game footage and player stats to give sports services evidence for explaining the plays fans ask about.
-- **PHASE** · Use actual sleep records and the rest of a trip's schedule to give existing apps practical options for sleep and light exposure.
+- **DLY** · Return-to-play information drawn from measurements and training records, delivered in the software teams already use.
+- **FRAME** · Evidence from game footage and player stats to help sports services explain the plays fans ask about.
+- **PHASE** · Practical sleep and light exposure options for existing apps, based on actual sleep records and the rest of the trip's schedule.
 
 **Dataset**
 
