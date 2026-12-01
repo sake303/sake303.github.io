@@ -1,5 +1,7 @@
 # AI가 강해질수록 어떤 판단을 누구에게 맡길까
 
+[English](2026-11-24-ai-capability-and-decision-authority-en.md)
+
 2026-11-24
 
 ## 두 글과 카드뉴스의 핵심
