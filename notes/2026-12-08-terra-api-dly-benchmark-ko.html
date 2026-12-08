@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API에서 배우는 13가지: DLY에 가져올 것 | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      .terra-table { overflow-x: auto; }
+      .terra-table:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+      .terra-table table { min-width: 42rem; }
+      .terra-table th:first-child { width: 22%; }
+      .terra-table td a { text-decoration: underline; }
+      .terra-table-hint { display: none; }
+      @media (max-width: 48rem) { .terra-table-hint { display: block; } }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header>
+        <a class="name" href="../?lang=ko#identity">Seokhee Lee</a>
+      </header>
+      <main class="profile-note">
+        <p><a href="2026-11-30-why-these-industries-and-technologies-ko.html#dly">DLY 소개로 돌아가기</a> · <a href="2026-12-08-terra-api-dly-benchmark-en.html" lang="en" hreflang="en">English</a></p>
+        <h1 id="terra-title" class="guide-title">Terra API에서 배우는 13가지: DLY에 가져올 것</h1>
+        <p>Terra는 여러 곳에 흩어진 웨어러블 데이터를 앱 개발팀이 쓰기 쉽게 연결합니다. DLY는 스포츠팀 실무자가 선수 복귀를 검토할 때, 팀이 이미 쓰는 도구에서 필요한 근거를 확인할 수 있게 하려 합니다. 고객과 쓰임새가 다르기 때문에 Terra의 방식을 그대로 옮기기보다 DLY에도 맞는지 하나씩 살펴보고 있습니다.</p>
+        <p>Terra는 공개 자료를 기준으로 정리했습니다. DLY 쪽은 제가 적용하거나 확인해보려는 방향입니다.</p>
+        <p class="terra-table-hint">표를 좌우로 밀어 세 열을 볼 수 있습니다.</p>
+        <div class="terra-table" role="region" aria-labelledby="terra-title" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">영역</th><th scope="col">Terra에서 확인한 것</th><th scope="col">DLY에서 시험할 것</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">1. 창업자·거버넌스</th><td>Terra는 두 공동창업자가 시작했다. <a href="https://www.ycombinator.com/companies/terra-api">YC</a></td><td>단독 창업자로서 문제 선택, 검증 기준, 에이전트에 맡길 권한을 제가 정한다.</td></tr>
+            <tr><th scope="row">2. 전략·시장·경쟁</th><td>초기에는 헬스·피트니스 앱 개발팀이 여러 기기의 데이터를 한 번에 연결하도록 도왔다. <a href="https://www.samsungnext.com/blog/why-we-invested-in-terra-an-api-for-fitness-and-health">Samsung Next</a></td><td>스포츠팀의 복귀 검토 한 건부터 시작한다. 지금 쓰는 도구로 해결하고도 남는 일이 있는지 본다.</td></tr>
+            <tr><th scope="row">3. 고객 발굴</th><td>초기에 앱 개발자에게 직접 연락했다. <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">Fitt Insider</a></td><td>실무자에게 최근 복귀 검토 한 건을 들으며 어떤 기록을 찾았고 어떻게 비교했는지 묻는다.</td></tr>
+            <tr><th scope="row">4. 제품·디자인</th><td>웨어러블 연동에서 출발해 팀 데이터를 다루는 Teams API도 내놨다. <a href="https://tryterra.co/blog/may-2024-updates">Terra</a></td><td>팀이 이미 쓰는 도구에 복귀 검토에 필요한 근거부터 붙인다.</td></tr>
+            <tr><th scope="row">5. 엔지니어링·데이터</th><td>공급사별 데이터를 공통 형식으로 제공한다. <a href="https://docs.tryterra.co/">Terra</a></td><td>허가받은 기록에서 출처·시각·단위를 보존하고, 빠진 값은 빠졌다고 표시한다.</td></tr>
+            <tr><th scope="row">6. 가격·사업 모델</th><td>기본료에 일정 사용량을 포함하고, 사용량이 늘면 추가 과금한다. <a href="https://tryterra.co/pricing">Terra</a></td><td>먼저 범위를 정한 유료 파일럿을 시험한다. 같은 업무가 반복될 때 월 과금과 사용량 기준을 검토한다.</td></tr>
+            <tr><th scope="row">7. 고객 확보</th><td>직접 연락으로 시작했고, 지금은 공개된 API 예제로도 개발자의 시작을 돕는다. <a href="https://tryterra.co/examples">Terra</a> · <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">Fitt Insider</a></td><td>실무자와 직접 대화하고, 실제 업무를 본뜬 예제를 써본 팀이 파일럿까지 이어지는지 본다.</td></tr>
+            <tr><th scope="row">8. 파트너십</th><td>데이터 공급사가 한 번 연동해 여러 고객 앱에 데이터를 제공할 수 있는 파트너 프로그램을 운영한다. <a href="https://tryterra.co/blog/terra-api-partner-program">Terra</a></td><td>파트너와 공통 고객 한 팀에서 필요한 기록과 권한을 확인하고, 다음 팀에도 같은 방식으로 연결할 수 있는지 본다.</td></tr>
+            <tr><th scope="row">9. 고객 성공·운영</th><td>초기에는 직접 연동을 도왔고, 반복되는 설정을 대시보드에 넣었다. <a href="https://tryterra.co/blog/new-dashboard-doing-things-that-dont-scale-ec2f37968a9e">Terra</a></td><td>첫 팀에는 직접 붙여보고, 기술적으로 연결된 순간과 실제 복귀 검토에 처음 쓰인 순간을 따로 본다.</td></tr>
+            <tr><th scope="row">10. 채용·팀</th><td>고객 연동을 돕고 그 과정에서 발견한 문제를 제품 개선으로 잇는 역할을 채용 공고에 명시했다. <a href="https://www.ycombinator.com/companies/terra-api/jobs/R0hx4lm-forward-deployed-engineer">Terra / YC</a></td><td>초기엔 에이전트와 직접 개발·운영한다. 여러 팀에서 같은 일이 반복되면 그때 역할을 나눌지 본다.</td></tr>
+            <tr><th scope="row">11. 재무·자본</th><td>Terra는 초기에 외부 투자를 받았다. <a href="https://www.samsungnext.com/blog/why-we-invested-in-terra-an-api-for-fitness-and-health">Samsung Next</a></td><td>DLY는 우선 부트스트래핑으로 유료 팀의 반복 사용을 확인한다. 자본이 검증된 확장에 도움이 될 때 다시 판단한다.</td></tr>
+            <tr><th scope="row">12. 신뢰·법무</th><td>Terra의 파트너 약관은 연동 자격과 데이터 사용 조건을 다룬다. <a href="https://tryterra.co/integration-partner-terms">Terra</a></td><td>팀에서 쓰고 싶다는 요청과 선수 기록을 공유·사용할 권한을 구분한다.</td></tr>
+            <tr><th scope="row">13. 지표·의사결정</th><td>대표는 인터뷰에서 매출 성장, 고객과 가까이 일하는 것, 공급사와 업계를 함께 키우는 것을 이야기했다. <a href="https://www.youtube.com/watch?v=IoteTYQ-Gt4&amp;t=2448s">Fitt Insider</a></td><td>매출은 결과로 보고, 파일럿까지 어디에서 막히는지, 실무자가 다음 검토에도 같은 근거를 쓰는지, 파트너 연동을 재사용할 수 있는지 본다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
