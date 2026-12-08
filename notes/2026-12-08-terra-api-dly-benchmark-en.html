@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>What I’m learning from Terra API: 13 areas for DLY | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      .terra-table { overflow-x: auto; }
+      .terra-table:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+      .terra-table table { min-width: 42rem; }
+      .terra-table th:first-child { width: 22%; }
+      .terra-table td a { text-decoration: underline; }
+      .terra-table-hint { display: none; }
+      @media (max-width: 48rem) { .terra-table-hint { display: block; } }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header>
+        <a class="name" href="../?lang=en#identity">Seokhee Lee</a>
+      </header>
+      <main class="profile-note">
+        <p><a href="2026-11-30-why-these-industries-and-technologies-en.html#dly">Back to DLY</a> · <a href="2026-12-08-terra-api-dly-benchmark-ko.html" lang="ko" hreflang="ko">한국어</a></p>
+        <h1 id="terra-title" class="guide-title">What I’m learning from Terra API: 13 areas for DLY</h1>
+        <p>Terra makes it easier for app developers to work with wearable data from different sources. With DLY, I want sports practitioners to find the evidence for return-to-play reviews in the tools their teams already use. The customers and their work are different, so I’m looking at which parts of Terra’s approach might fit DLY.</p>
+        <p>The Terra column draws on public sources. The DLY column describes what I’m considering or plan to test.</p>
+        <p class="terra-table-hint">Scroll the table sideways to see all three columns.</p>
+        <div class="terra-table" role="region" aria-labelledby="terra-title" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Area</th><th scope="col">What Terra has done</th><th scope="col">What I’ll test with DLY</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">1. Founders &amp; governance</th><td>Terra started with two co-founders. <a href="https://www.ycombinator.com/companies/terra-api">YC</a></td><td>As a solo founder, I decide which problems to solve, how to verify the work, and what agents can do.</td></tr>
+            <tr><th scope="row">2. Strategy, market &amp; competition</th><td>Terra started by helping health and fitness app developers connect data from multiple devices. <a href="https://www.samsungnext.com/blog/why-we-invested-in-terra-an-api-for-fitness-and-health">Samsung Next</a></td><td>I’ll start with one return-to-play review and look for work the team’s current tools still leave undone.</td></tr>
+            <tr><th scope="row">3. Customer discovery</th><td>The founders contacted app developers directly in the early days. <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">Fitt Insider</a></td><td>I ask practitioners to walk me through a recent review: what records did they look for, and what did they compare?</td></tr>
+            <tr><th scope="row">4. Product &amp; design</th><td>Terra expanded beyond wearable integrations and launched a Teams API for team data. <a href="https://tryterra.co/blog/may-2024-updates">Terra</a></td><td>I’ll start by bringing the evidence for a return-to-play review into the tools a team already uses.</td></tr>
+            <tr><th scope="row">5. Engineering &amp; data</th><td>Terra provides data from different providers in a common format. <a href="https://docs.tryterra.co/">Terra</a></td><td>I’ll preserve the source, timestamp, and units of authorized records and flag missing values.</td></tr>
+            <tr><th scope="row">6. Pricing &amp; business model</th><td>Terra includes an allowance in its base price and charges for additional usage. <a href="https://tryterra.co/pricing">Terra</a></td><td>I’ll test a paid pilot with a defined scope first. If teams repeat the workflow, I’ll consider monthly pricing and what counts as billable usage.</td></tr>
+            <tr><th scope="row">7. Go-to-market</th><td>Terra started with direct outreach and now also gives developers public API examples to get started. <a href="https://tryterra.co/examples">Terra</a> · <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">Fitt Insider</a></td><td>I’ll speak to practitioners directly and track whether teams that try an example based on their work go on to a pilot.</td></tr>
+            <tr><th scope="row">8. Partnerships</th><td>Terra’s partner program lets data providers integrate once to reach multiple customer apps. <a href="https://tryterra.co/blog/terra-api-partner-program">Terra</a></td><td>I’ll work with a partner and one shared customer to confirm data and permissions, then check whether the next team can connect the same way.</td></tr>
+            <tr><th scope="row">9. Customer success &amp; operations</th><td>Terra helped customers integrate by hand early on, then moved recurring setup steps into its dashboard. <a href="https://tryterra.co/blog/new-dashboard-doing-things-that-dont-scale-ec2f37968a9e">Terra</a></td><td>I’ll help the first team integrate and track technical setup separately from the first real review.</td></tr>
+            <tr><th scope="row">10. Hiring &amp; team</th><td>Terra advertised a role that helps customers integrate and brings lessons from those integrations back into the product. <a href="https://www.ycombinator.com/companies/terra-api/jobs/R0hx4lm-forward-deployed-engineer">Terra / YC</a></td><td>I’ll develop and operate DLY with agents at first. As work repeats across teams, I’ll decide which responsibilities to hand off.</td></tr>
+            <tr><th scope="row">11. Finance &amp; capital</th><td>Terra took outside investment early on. <a href="https://www.samsungnext.com/blog/why-we-invested-in-terra-an-api-for-fitness-and-health">Samsung Next</a></td><td>I’ll bootstrap DLY and first look for repeat use from paying teams. I’ll revisit outside capital if it can help scale what already works.</td></tr>
+            <tr><th scope="row">12. Trust &amp; legal</th><td>Terra’s partner terms spell out integration eligibility and conditions for data use. <a href="https://tryterra.co/integration-partner-terms">Terra</a></td><td>A team asking to use DLY and having permission to share and use athlete records are separate questions.</td></tr>
+            <tr><th scope="row">13. Metrics &amp; decisions</th><td>In an interview, Terra’s CEO discussed revenue growth, working closely with customers, and growing the industry with wearable and sensor partners. <a href="https://www.youtube.com/watch?v=IoteTYQ-Gt4&amp;t=2448s">Fitt Insider</a></td><td>I’ll treat revenue as an outcome and track where teams stall before a pilot, whether staff use the evidence again in their next review, and whether a partner integration can be reused.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
