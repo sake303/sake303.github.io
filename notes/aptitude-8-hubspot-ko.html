@@ -100,6 +100,11 @@
       @media (max-width: 40rem) {
         .timeline-hint { display: block; font-size: .8rem; }
       }
+      .dly-divider {
+        border: 0;
+        border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        margin: 2.5rem 0 1.5rem;
+      }
     </style>
   </head>
   <body>
@@ -163,7 +168,8 @@
             </ul>
           </li>
         </ul>
-        <h2 class="timeline-title" id="dly-application">DLY에 대입하면</h2>
+        <hr class="dly-divider">
+        <h2 class="timeline-title" id="dly-application">DLY</h2>
         <ul>
           <li>
             <strong>실무자</strong>
