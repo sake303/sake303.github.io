@@ -11,6 +11,14 @@
       .aptitude-case { max-width: 66rem; }
       .timeline-title { font-size: 1.25rem; font-weight: 600; }
       .timeline-window { overflow-x: auto; padding: .25rem; }
+      .timeline-track { position: relative; min-width: 36rem; }
+      .timeline-track::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 75%;
+        border-left: 1px solid var(--muted, #888);
+        pointer-events: none;
+      }
       .timeline-phases {
         display: grid;
         grid-template-columns: 3fr 1fr;
@@ -21,7 +29,6 @@
         margin-bottom: .6rem;
       }
       .timeline-phases span { padding: .35rem .25rem; }
-      .timeline-phases span + span { border-left: 1px solid currentColor; }
       .timeline {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -104,28 +111,30 @@
         <h1 class="timeline-title" id="aptitude-timeline">타임라인</h1>
         <p class="timeline-hint" id="aptitude-timeline-hint">오른쪽으로 넘겨 다음 단계를 볼 수 있습니다.</p>
         <div class="timeline-window" role="region" aria-labelledby="aptitude-timeline" aria-describedby="aptitude-timeline-hint" tabindex="0">
-          <div class="timeline-phases">
-            <span>부트스트래핑(BM: 컨설팅)</span>
-            <span>전략적 투자</span>
+          <div class="timeline-track">
+            <div class="timeline-phases">
+              <span>부트스트래핑(BM: 컨설팅)</span>
+              <span>전략적 투자</span>
+            </div>
+            <ol class="timeline" role="list">
+              <li>
+                <time class="timeline-date" datetime="2020">2020년</time>
+                <a href="https://www.linkedin.com/in/connor-jeffers">Upwork 컨설팅 → Aptitude 8</a>
+              </li>
+              <li>
+                <time class="timeline-date" datetime="2022-01">2022년 1월</time>
+                <a href="https://www.hubspot.com/technology-partner-case-studies/hapily">A8 Labs 출범</a>
+              </li>
+              <li>
+                <time class="timeline-date" datetime="2022">2022년</time>
+                <a href="https://ecosystem.hubspot.com/marketplace/apps/sales/sales-enablement/zaybra-622453">Zaybra · Stripe 구독 관리</a>
+              </li>
+              <li>
+                <time class="timeline-date" datetime="2023-03">2023년 3월</time>
+                <a href="https://www.hubspot.com/company-news/hubspot-invests-in-hapily">hapily · HubSpot Ventures 투자</a>
+              </li>
+            </ol>
           </div>
-          <ol class="timeline" role="list">
-            <li>
-              <time class="timeline-date" datetime="2020">2020년</time>
-              <a href="https://www.linkedin.com/in/connor-jeffers">Upwork 컨설팅 → Aptitude 8</a>
-            </li>
-            <li>
-              <time class="timeline-date" datetime="2022-01">2022년 1월</time>
-              <a href="https://www.hubspot.com/technology-partner-case-studies/hapily">A8 Labs 출범</a>
-            </li>
-            <li>
-              <time class="timeline-date" datetime="2022">2022년</time>
-              <a href="https://ecosystem.hubspot.com/marketplace/apps/sales/sales-enablement/zaybra-622453">Zaybra · Stripe 구독 관리</a>
-            </li>
-            <li>
-              <time class="timeline-date" datetime="2023-03">2023년 3월</time>
-              <a href="https://www.hubspot.com/company-news/hubspot-invests-in-hapily">hapily · HubSpot Ventures 투자</a>
-            </li>
-          </ol>
         </div>
 
         <ul>
