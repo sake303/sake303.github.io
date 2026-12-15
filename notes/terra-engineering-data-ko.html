@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API · Engineering &amp; Data | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+      code { font-size: 0.9em; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="../?lang=ko#identity">Seokhee Lee</a></header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#engineering-data">비교표 5번으로 돌아가기</a> · <a href="terra-engineering-data-en.html" lang="en" hreflang="en">English</a></p>
+        <h1 class="guide-title" lang="en">Terra API · Engineering &amp; Data</h1>
+        <p>코칭 앱에 운동 기록 한 건이 뜨기까지 어떤 일이 일어날까? <a href="terra-product-design-ko.html#product-architecture">4번 Product &amp; Design</a>에서는 개발자가 선택할 수 있는 기능과 연동 방식을 살펴봤다. 여기서는 그 기록이 어디서 왔고, 어떤 변환을 거치며, 누락이나 중복이 생기면 어떻게 처리하는지 따라간다.</p>
+        <section aria-labelledby="system-architecture">
+          <h2 id="system-architecture" lang="en">System Architecture</h2>
+          <ul class="guide-list">
+            <li><strong>기록 동기화</strong> · <a href="https://docs.tryterra.co/unified-api/getting-started">Unified API</a>는 공급사별 인증과 데이터 변환을 맡는다. 고객사 서버는 여러 기기의 기록을 같은 형식으로 받는다. Apple Health처럼 휴대폰에서만 읽을 수 있는 데이터는 <a href="https://docs.tryterra.co/mobile-sdks/mobile-only-sources">모바일 SDK</a>가 권한을 받아 Terra로 보낸다.</li>
+            <li><strong>실시간 측정</strong> · 운동 중 심박수는 별도 경로로 흐른다. 모바일 앱은 센서 값을 읽어 <a href="https://docs.tryterra.co/streaming-api/getting-started">Terra의 WebSocket 서버</a>로 보낸다. 고객사 서버는 Terra에 별도로 연결해 측정값을 실시간으로 받는다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-pipeline">
+          <h2 id="data-pipeline" lang="en">Data Pipeline</h2>
+          <ul class="guide-list">
+            <li><strong>수집</strong> · 공급사가 동기화 알림을 보내면 Terra는 그때 새 기록을 가져온다. 알림을 지원하지 않는 경우에는 Terra가 공급사 서버를 <a href="https://docs.tryterra.co/introduction/core-concepts">기본 15분 간격으로 조회</a>한다. 따라서 운동 종료와 기록 도착 사이에 시차가 생길 수 있다.</li>
+            <li><strong>과거 기록과 새 기록</strong> · 최초 연결 이전의 기록은 고객사가 <a href="https://docs.tryterra.co/unified-api/requesting-historical-data">사용자·기간·종류를 지정해 요청</a>한다. 연결 이후에는 Terra가 <a href="https://docs.tryterra.co/unified-api/receiving-data-updates">새 기록을 이벤트로 전송</a>한다.</li>
+            <li><strong>전달</strong> · 고객사는 웹훅, 데이터베이스, 클라우드 저장소 등을 수신처로 지정한다. <a href="https://docs.tryterra.co/destinations/queuing-services-sqs-kafka">SQS나 Kafka</a>를 선택하면 메시지에 담긴 임시 링크로 전체 데이터를 가져온다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-standardization">
+          <h2 id="data-standardization" lang="en">Data Standardization</h2>
+          <ul class="guide-list">
+            <li><strong>공통 형식과 단위</strong> · <a href="https://docs.tryterra.co/reference/health-and-fitness-api/data-models">운동 데이터 모델</a>은 거리와 평균 심박수를 각각 <code>distance_meters</code>와 <code>avg_hr_bpm</code>으로 표현한다. 공급사가 달라도 고객사는 같은 필드에서 같은 단위로 읽는다.</li>
+            <li><strong>중량의 의미</strong> · <a href="https://docs.tryterra.co/unified-api/strength-training">근력 운동 기록</a>에서 <code>weight_kg</code>는 바벨 전체 무게일 수도, 덤벨 한 개의 무게일 수도 있다. Terra는 덤벨 중량을 임의로 두 배로 바꾸지 않는다. <code>load_type</code>을 함께 보면 운동 강도를 높이는 추가 중량과 동작을 돕는 보조 중량을 구분할 수 있다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-provenance">
+          <h2 id="data-provenance" lang="en">Data Provenance</h2>
+          <ul class="guide-list">
+            <li><strong>사람과 연결 계정</strong> · 한 선수가 두 서비스를 연결하면 <a href="https://docs.tryterra.co/introduction/core-concepts">연결마다 다른 <code>user_id</code></a>를 받는다. 고객사가 같은 선수 ID를 <code>reference_id</code>로 넘기면 두 계정의 기록을 한 선수에게 연결할 수 있다.</li>
+            <li><strong>공급사와 측정 기기</strong> · <a href="https://docs.tryterra.co/unified-api/receiving-data-updates">활동 이벤트</a>에는 공급사와 운동 시작·종료 시각이 담긴다. 공급사가 실제 측정 기기를 알려 주지 않으면 <a href="https://docs.tryterra.co/reference/health-and-fitness-api/data-models"><code>device_data</code>의 세부 값</a>은 비어 있을 수 있다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-quality">
+          <h2 id="data-quality" lang="en">Data Quality</h2>
+          <ul class="guide-list">
+            <li><strong>늦게 도착한 세트</strong> · <a href="https://docs.tryterra.co/unified-api/strength-training">Garmin은 운동 요약을 먼저 보내고 세트 기록을 나중에 보낼 수 있다</a>. 수신 앱은 <code>summary_id</code>가 같으면 기존 운동을 갱신해야 한다. 첫 기록에서 세트 정보가 <code>null</code>이어도 세트 수가 0이라는 뜻은 아니다.</li>
+            <li><strong>여러 경로로 들어온 복사본</strong> · Garmin에서 직접 받은 운동이 Apple Health를 거쳐 다시 들어올 수 있다. 고객사는 <a href="https://docs.tryterra.co/mobile-sdks/ignored-sources">모바일 SDK 2.x의 출처 제외 설정</a>으로 특정 앱이 쓴 복사본을 걸러낼 수 있다. 설정은 다음 업로드부터 적용되며 기존 기록은 남는다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="reliability-scalability">
+          <h2 id="reliability-scalability" lang="en">Reliability &amp; Scalability</h2>
+          <ul class="guide-list">
+            <li><strong>전송 실패와 재시도</strong> · 웹훅 수신 서버가 8초 안에 응답하지 않으면 Terra는 간격을 늘려 가며 다시 보낸다. <a href="https://docs.tryterra.co/destinations/webhooks">특정 수신처에서 실패가 계속되면</a> 그곳으로의 전송을 잠시 멈추고, 한 건을 보내 복구 여부를 확인한다.</li>
+            <li><strong>같은 이벤트의 재전송</strong> · 자동 재시도와 수동 재전송에는 <a href="https://docs.tryterra.co/destinations/events">같은 <code>event_id</code></a>가 붙는다. 고객사는 이 값으로 처리한 이벤트를 구분한다. 앞에서 본 <code>summary_id</code>는 운동 한 건을, <code>event_id</code>는 그 운동에 관한 개별 알림을 식별한다.</li>
+            <li><strong>부하 대응</strong> · <a href="https://tryterra.co/blog/march-updates-7821733775">2023년 3월 제품 업데이트</a>에 따르면 Terra는 요청 대기열 처리 방식을 바꾸고 부하에 따라 처리 용량을 늘리는 기능을 개선했다. 현재 처리 용량과 서버 구성은 이 자료로 확인할 수 없다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="internal-ops">
+          <h2 id="internal-ops" lang="en">Internal Ops</h2>
+          <ul class="guide-list">
+            <li><strong>운영 상태</strong> · <a href="https://status.tryterra.co/">공식 상태 페이지</a>는 외부 데이터 공급사와 Terra 인프라의 상태를 구분한다. Terra 내부 처리 시간은 중앙값과 90백분위수로 공개한다.</li>
+            <li><strong>실패한 전송 복구</strong> · <a href="https://docs.tryterra.co/destinations/events">자동 재시도를 모두 소진해도 전달되지 않은 이벤트</a>는 실패 상태로 남는다. 수신 서버가 복구돼도 이전 실패 건은 고객사가 대시보드나 CLI에서 확인하고 다시 보내야 한다.</li>
+            <li><strong>변경 관리와 백업</strong> · Terra의 <a href="https://tryterra.co/dpa">데이터 처리 부속약정 부록 D</a>에는 자동 CI/CD, 보안 사고 기록·보고, 운영 데이터의 정기 백업과 주기적 테스트가 명시돼 있다. 구체적인 복구 목표 시간과 최근 복구 시험 결과는 이 문서에서 확인할 수 없다.</li>
+          </ul>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#engineering-data">비교표 5번으로 돌아가기</a></p>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API · Engineering &amp; Data | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+      code { font-size: 0.9em; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="../?lang=en#identity">Seokhee Lee</a></header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#engineering-data">Back to Engineering &amp; Data in the comparison</a> · <a href="terra-engineering-data-ko.html" lang="ko" hreflang="ko">한국어</a></p>
+        <h1 class="guide-title" lang="en">Terra API · Engineering &amp; Data</h1>
+        <p>How does a workout reach a coaching app? <a href="terra-product-design-en.html#product-architecture">Product &amp; Design</a> covers the features and interfaces developers can choose. Here we follow one record from its source through conversion and delivery, including what happens when data arrives late or twice.</p>
+        <section aria-labelledby="system-architecture">
+          <h2 id="system-architecture">System Architecture</h2>
+          <ul class="guide-list">
+            <li><strong>Synced records</strong> · The <a href="https://docs.tryterra.co/unified-api/getting-started">Unified API</a> handles provider authentication and converts records to a shared format. For on-device sources such as Apple Health, the <a href="https://docs.tryterra.co/mobile-sdks/mobile-only-sources">mobile SDK</a> reads the data with the user’s permission and sends it to Terra.</li>
+            <li><strong>Live readings</strong> · Heart rate during a workout takes a separate path. The mobile app reads the sensor and sends samples to <a href="https://docs.tryterra.co/streaming-api/getting-started">Terra’s WebSocket service</a>. The customer’s server opens its own connection to receive the stream.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-pipeline">
+          <h2 id="data-pipeline">Data Pipeline</h2>
+          <ul class="guide-list">
+            <li><strong>Ingestion</strong> · Terra acts on sync notifications from providers that send them. For providers without notifications, it <a href="https://docs.tryterra.co/introduction/core-concepts">checks for updates every 15 minutes by default</a>. A completed workout may take time to arrive.</li>
+            <li><strong>History and updates</strong> · The customer <a href="https://docs.tryterra.co/unified-api/requesting-historical-data">requests past records by user, date range and type</a>. Once connected, Terra <a href="https://docs.tryterra.co/unified-api/receiving-data-updates">sends new records as events</a> when the provider makes them available.</li>
+            <li><strong>Delivery</strong> · Customers choose a webhook, database, cloud storage or queue as the destination. With <a href="https://docs.tryterra.co/destinations/queuing-services-sqs-kafka">SQS or Kafka</a>, each message contains a temporary link to the full payload.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-standardization">
+          <h2 id="data-standardization">Data Standardization</h2>
+          <ul class="guide-list">
+            <li><strong>Shared fields and units</strong> · In the <a href="https://docs.tryterra.co/reference/health-and-fitness-api/data-models">activity model</a>, distance appears as <code>distance_meters</code> and average heart rate as <code>avg_hr_bpm</code>. An app can read the same fields in the same units across providers.</li>
+            <li><strong>What a weight means</strong> · In a <a href="https://docs.tryterra.co/unified-api/strength-training">strength session</a>, <code>weight_kg</code> may mean the whole barbell or a single dumbbell. Terra keeps the logged value instead of guessing when to double it. The accompanying <code>load_type</code> distinguishes added weight from assistance.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-provenance">
+          <h2 id="data-provenance">Data Provenance</h2>
+          <ul class="guide-list">
+            <li><strong>Person and connection</strong> · One athlete connecting two services gets <a href="https://docs.tryterra.co/introduction/core-concepts">a separate <code>user_id</code> for each connection</a>. Passing the same athlete ID as <code>reference_id</code> lets the customer match both sets of records to that athlete.</li>
+            <li><strong>Provider and device</strong> · An <a href="https://docs.tryterra.co/unified-api/receiving-data-updates">activity event</a> identifies the provider and the session’s start and end times. The <a href="https://docs.tryterra.co/reference/health-and-fitness-api/data-models">fields in <code>device_data</code></a> can be empty if the provider does not identify the recording device.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-quality">
+          <h2 id="data-quality">Data Quality</h2>
+          <ul class="guide-list">
+            <li><strong>Late sets</strong> · <a href="https://docs.tryterra.co/unified-api/strength-training">Garmin can send the workout summary before the sets</a>. The receiving app uses the same <code>summary_id</code> to update the original workout. A <code>null</code> value for strength data in the first record does not mean the athlete performed zero sets.</li>
+            <li><strong>Copies from another source</strong> · The same Garmin workout can arrive directly and through Apple Health. With <a href="https://docs.tryterra.co/mobile-sdks/ignored-sources">ignored sources in the mobile SDKs</a>, a customer can exclude copies written by a specified app. The setting applies from the next upload in SDK 2.x and leaves earlier records intact.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="reliability-scalability">
+          <h2 id="reliability-scalability">Reliability &amp; Scalability</h2>
+          <ul class="guide-list">
+            <li><strong>Retries and recovery</strong> · If a webhook destination does not respond within eight seconds, Terra retries at increasing intervals. <a href="https://docs.tryterra.co/destinations/webhooks">Sustained failures at one destination</a> pause delivery there. Terra then tries a single request to check for recovery.</li>
+            <li><strong>Recognizing a resend</strong> · Automatic retries and manual resends <a href="https://docs.tryterra.co/destinations/events">keep the same <code>event_id</code></a>, so the receiver can recognize an event it already processed. A <code>summary_id</code> identifies a workout. An <code>event_id</code> identifies one notification about it.</li>
+            <li><strong>Scaling under load</strong> · In a <a href="https://tryterra.co/blog/march-updates-7821733775">March 2023 update</a>, Terra described changes to request queues and elastic scaling under heavy load. The post does not establish the system’s current capacity or server configuration.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="internal-ops">
+          <h2 id="internal-ops">Internal Ops</h2>
+          <ul class="guide-list">
+            <li><strong>Service health</strong> · The <a href="https://status.tryterra.co/">public status page</a> separates data providers from Terra infrastructure and reports median and 90th-percentile processing times.</li>
+            <li><strong>Recovering failed deliveries</strong> · When <a href="https://docs.tryterra.co/destinations/events">automatic retries run out</a>, the delivery stays marked as failed. Even after the endpoint recovers, customers must find and resend those events from the dashboard or CLI.</li>
+            <li><strong>Changes and backups</strong> · <a href="https://tryterra.co/dpa">Annex D of Terra’s Data Processing Addendum</a> describes automated CI/CD, security incident recording and reporting, regular production backups and periodic tests. It does not give a recovery time objective or the results of the latest restore test.</li>
+          </ul>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#engineering-data">Back to Engineering &amp; Data in the comparison</a></p>
+      </main>
+    </div>
+  </body>
+</html>
