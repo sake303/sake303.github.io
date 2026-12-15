@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API · Product &amp; Design | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+      h3 { margin: 1rem 0 0.5rem; font-size: 1.125rem; }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="../?lang=en#identity">Seokhee Lee</a></header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#product-design">Back to Product &amp; Design in the comparison</a> · <a href="terra-product-design-ko.html" lang="ko" hreflang="ko">한국어</a></p>
+        <h1 class="guide-title" lang="en">Terra API · Product &amp; Design</h1>
+        <section aria-labelledby="core-use-case">
+          <h2 id="core-use-case">Core Use Case</h2>
+          <p>With one <a href="https://docs.tryterra.co/">Terra API</a> integration, a health app can receive records from wearables, sensors and other apps in a common format. Terra handles authentication and data conversion for each provider.</p>
+          <p>A coaching app, for example, can retrieve last night’s sleep, display live heart rate during today’s session and send the next workout to the athlete’s watch.</p>
+        </section>
+        <section aria-labelledby="product-scope">
+          <h2 id="product-scope">Product Scope</h2>
+          <h3>Connecting data sources</h3>
+          <ul class="guide-list">
+            <li><strong><a href="https://docs.tryterra.co/unified-api/getting-started">Unified API</a></strong> · Receive activity, sleep, body and nutrition records from wearables and health apps in a common format.</li>
+            <li><strong><a href="https://docs.tryterra.co/streaming-api/getting-started">Streaming API</a></strong> · Receive heart rate, steps and distance from supported devices roughly once a second during a workout.</li>
+            <li><strong><a href="https://docs.tryterra.co/teams-api/getting-started">Teams API</a></strong> · Connect team platforms such as VALD and Catapult to look up a coach’s athletes, training sessions and test results.</li>
+          </ul>
+          <h3>Interpreting data</h3>
+          <ul class="guide-list">
+            <li><strong><a href="https://docs.tryterra.co/user-engagement/health-scores">Health Scores</a></strong> · Add 14 scores across daily, sleep and activity records, including sleep quality, activity strain and readiness.</li>
+            <li><strong><a href="https://docs.tryterra.co/models/models">Models</a></strong> · Estimate sleep windows or fill gaps in a user’s records over a selected period. <a href="https://docs.tryterra.co/predictions/predictions">Predictions</a> sends estimates such as suggested bedtimes and wake times when sleep data syncs.</li>
+            <li><strong><a href="https://docs.tryterra.co/context/context">Context</a></strong> · Give an AI agent the signals relevant to a user’s question, along with supporting records, how recent they are and what’s missing.</li>
+          </ul>
+          <h3>Features for apps and devices</h3>
+          <ul class="guide-list">
+            <li><strong><a href="https://docs.tryterra.co/graphs/graphs">Graph API</a></strong> · Embed charts of each user’s steps, resting heart rate or sleep stages in an app.</li>
+            <li><strong><a href="https://tryterra.co/products/health-rewards">Health Rewards</a></strong> · Award points for meeting activity or sleep goals and set rewards for streaks.</li>
+            <li><strong><a href="https://docs.tryterra.co/planned-workouts-api/overview">Planned Workouts API</a></strong> · Adapt a workout template for each athlete, send it to a supported device and read the training calendar back.</li>
+            <li><strong><a href="https://docs.tryterra.co/routes-api/overview">Routes API</a></strong> · Send GPS routes to supported devices such as Garmin and COROS. Editing a route updates it for users who already received it.</li>
+          </ul>
+          <h3>Lab orders and results</h3>
+          <ul class="guide-list">
+            <li><strong><a href="https://docs.tryterra.co/vantage-api/overview">Vantage API</a></strong> · Order blood and DNA tests, track their progress and receive results in the FHIR healthcare data format.</li>
+            <li><strong><a href="https://docs.tryterra.co/lab-reports/lab-reports">Lab Reports API</a></strong> · Extract measurements and units from existing lab reports or DXA scans and return them in a consistent format.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="product-architecture">
+          <h2 id="product-architecture">Product Architecture</h2>
+          <ul class="guide-list">
+            <li><strong><a href="https://docs.tryterra.co/unified-api/requesting-historical-data">REST API</a></strong> · Request records from before the user connected by specifying the user, data type and date range. Read them in the response or send them to a configured destination.</li>
+            <li><strong><a href="https://docs.tryterra.co/mobile-sdks/mobile-only-sources">Mobile SDK</a></strong> · Ask for permission in the mobile app to read on-device sources such as Apple Health, Health Connect and Samsung Health.</li>
+            <li><strong><a href="https://docs.tryterra.co/destinations/webhooks">Webhooks</a></strong> · When a user syncs a sleep or workout record, Terra sends it to the app’s server in an HTTP POST request.</li>
+            <li><strong><a href="https://docs.tryterra.co/streaming-api/getting-started">WebSocket</a></strong> · For live heart rate during a workout, the mobile app reads the sensor through Terra’s real-time SDK. Terra relays the readings to the app’s server over an open connection.</li>
+            <li><strong><a href="https://docs.tryterra.co/context/context">MCP</a></strong> · An AI agent can request evidence for a question or ask a data tool to calculate a figure such as average sleep duration over a week.</li>
+            <li><strong><a href="https://docs.tryterra.co/unified-api/write-data">Bidirectional Integration</a></strong> · Apps can write training plans back to supported services. Devices differ in which operations and targets they accept.</li>
+          </ul>
+          <p>Suppose a coach sets an interval target of 80–85% of maximum heart rate. For a device that only accepts beats per minute, Terra converts that range using <a href="https://docs.tryterra.co/planned-workouts-api/athlete-parameters">each athlete’s maximum heart rate</a>. An athlete with a maximum of 180 bpm gets a target of 144–153 bpm. If a device cannot represent a setting, Terra <a href="https://docs.tryterra.co/planned-workouts-api/coercion-warnings">reports what changed and why</a>.</p>
+        </section>
+        <section aria-labelledby="developer-experience">
+          <h2 id="developer-experience">Developer Experience</h2>
+          <ul class="guide-list">
+            <li><strong><a href="https://docs.tryterra.co/unified-api/implementation-terra-widget">Authentication Widget</a></strong> · Use Terra’s provider picker and sign-in flow or <a href="https://docs.tryterra.co/unified-api/implementation-custom-ui">design your own connection screen</a>.</li>
+            <li><strong><a href="https://docs.tryterra.co/unified-api/synthetic-users">Synthetic Users</a></strong> · Simulate a user who sleeps little and reports high stress. Test delivery to the same destinations as live data without needing a device.</li>
+            <li><strong><a href="https://docs.tryterra.co/destinations/events">Dashboard</a></strong> · Inspect each destination for an event, diagnose failed deliveries and resend them.</li>
+            <li><strong><a href="https://docs.tryterra.co/graphs/graphs">Embedded Graphs</a></strong> · Design a chart once in the dashboard and embed it by ID. Changing the metric or colors updates the chart without an app release.</li>
+          </ul>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#product-design">Back to Product &amp; Design in the comparison</a></p>
+      </main>
+    </div>
+  </body>
+</html>
