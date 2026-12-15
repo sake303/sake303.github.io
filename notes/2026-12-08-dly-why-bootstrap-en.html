@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../styles.css?v=profile-notes">
     <style>
       .capital-comparison th:first-child { white-space: nowrap; }
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+      h3 { margin: 1rem 0 0.5rem; font-size: 1.125rem; }
     </style>
   </head>
   <body>
@@ -17,23 +19,56 @@
         <a class="name" href="../?lang=en#identity">Seokhee Lee</a>
       </header>
       <main class="profile-note">
-        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#finance-and-capital">Back to row 11</a> · <a href="2026-12-08-dly-why-bootstrap-ko.html" lang="ko" hreflang="ko">한국어</a></p>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#finance-and-capital">Back to row 10</a> · <a href="2026-12-08-dly-why-bootstrap-ko.html" lang="ko" hreflang="ko">한국어</a></p>
         <h1 class="guide-title">Why I’m bootstrapping for now</h1>
-        <p>Raising money takes time for investor meetings and follow-ups. For now, I think my time is better spent talking with the people who review athletes’ return to play and building the product with partners.</p>
-        <table class="capital-comparison" style="margin-bottom: 1.25rem">
-          <thead><tr><th scope="col">Comparison</th><th scope="col">Fundraising</th><th scope="col">Bootstrapping</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Time</th><td>I meet investors, explain the business, and discuss terms.</td><td>I test the product with team staff and work on integrations with partners.</td></tr>
-            <tr><th scope="row">Funding</th><td>If I close a round, I can spend money on development and help teams get started before revenue grows.</td><td>I start with the money I have. If a team keeps using DLY after a paid pilot, a monthly base fee and charges for usage above the allowance bring in recurring revenue.</td></tr>
-            <tr><th scope="row">Risk</th><td>If funding takes longer than expected, I may have less time to meet customers and test the product while the outcome is still uncertain.</td><td>If it takes longer than expected to win paying teams and earn recurring revenue, I could run out of money.</td></tr>
-          </tbody>
-        </table>
-        <p><strong>Connor Jeffers · Aptitude 8</strong></p>
-        <ul>
-          <li><strong>Bootstrapping</strong> · Aptitude 8 helped clients set up HubSpot and connect it to other systems. Along the way, the team built an app for managing Stripe subscriptions inside HubSpot.</li>
-          <li><strong>Strategic investment</strong> · In 2023, the app business launched as hapily with investment from HubSpot Ventures. <a href="https://www.hubspot.com/company-news/hubspot-invests-in-hapily">HubSpot’s investment announcement</a></li>
-        </ul>
-        <p>At DLY, I’m open to a strategic investment or an acquisition by a partner.</p>
+        <section aria-labelledby="funding-strategy">
+          <h2 id="funding-strategy">Funding Strategy</h2>
+          <p>I’m building DLY with the funds I have. I’m putting the time fundraising would take into testing the product with staff who review athletes’ return to play and working on integrations with partners. Once paying teams use DLY repeatedly, I’ll consider whether outside capital could bring the same approach to more teams.</p>
+          <table class="capital-comparison" style="margin-bottom: 1.25rem">
+            <thead><tr><th scope="col">Comparison</th><th scope="col">Fundraising</th><th scope="col">Bootstrapping</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Time</th><td>I meet investors, explain the business, and discuss terms.</td><td>I test the product with team staff and work on integrations with partners.</td></tr>
+              <tr><th scope="row">Funding</th><td>If I close a round, I can spend money on development and help teams get started before revenue grows.</td><td>I start with the money I have. If a team keeps using DLY after a paid pilot, a monthly base fee and charges for usage above the allowance bring in recurring revenue.</td></tr>
+              <tr><th scope="row">Risk</th><td>If funding takes longer than expected, I may have less time to meet customers and test the product while the outcome is still uncertain.</td><td>If it takes longer than expected to win paying teams and earn recurring revenue, I could run out of money.</td></tr>
+            </tbody>
+          </table>
+          <h3>When I’d consider strategic investment</h3>
+          <p>I’ll first look for a shared customer that pays for DLY and uses it in successive return-to-play reviews. I’ll consider strategic investment if the same integration and rollout work for a second team and a partner can help us reach more teams. <a href="partner-investment-ko.html#dly-conditions" hreflang="ko">Investment criteria (Korean)</a></p>
+          <p id="aptitude-8"><strong>Connor Jeffers · <a href="aptitude-8-hubspot-ko.html" hreflang="ko">Aptitude 8 (Korean)</a></strong></p>
+          <ul>
+            <li><strong>Bootstrapping</strong> · Aptitude 8 helped clients set up HubSpot and connect it to other systems. Along the way, the team built an app for managing Stripe subscriptions inside HubSpot.</li>
+            <li><strong>Strategic investment</strong> · In 2023, the app business launched as hapily with investment from HubSpot Ventures. <a href="https://www.hubspot.com/company-news/hubspot-invests-in-hapily">HubSpot’s investment announcement</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="capital-allocation">
+          <h2 id="capital-allocation">Capital Allocation</h2>
+          <ul class="guide-list">
+            <li><strong>Testing with team staff</strong> · I’ll check which records performance staff have to assemble when they compare routine training with return-to-play tests. The first test is whether they can review GPS and strength-test data together in their existing software.</li>
+            <li><strong>Partner integrations</strong> · I’ll track integration and support time per team. Seeing which steps have to be repeated for a second team will help me decide where to spend development time and money. <a href="aptitude-8-hubspot-ko.html#dly-application" hreflang="ko">Applying the Aptitude 8 case to DLY (Korean)</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="cash-flow-runway">
+          <h2 id="cash-flow-runway">Cash Flow &amp; Runway</h2>
+          <ul class="guide-list">
+            <li><strong>Runway</strong> · I’ll track available cash and actual monthly receipts and payments. When cash outflows exceed inflows, I can estimate months of runway by dividing available cash by average monthly net cash outflow.</li>
+            <li><strong>Payment delays</strong> · I’ll keep pilot proposals and unpaid invoices out of available cash. Comparing expected payment dates with upcoming bills shows how much cash is needed in the meantime.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="accounting-payments">
+          <h2 id="accounting-payments">Accounting &amp; Payments</h2>
+          <ul class="guide-list">
+            <li><strong>Pilot payments</strong> · For each team, I’ll track the amounts proposed, invoiced and received separately. If a team continues after a paid pilot, I’ll distinguish the monthly base fee from usage charges above the allowance.</li>
+            <li><strong>Expenses and records</strong> · I’ll reconcile expenses with the books, track payment deadlines and keep receipts with each transaction. <a href="dly-internal-ops.html#finance-capital">Finance checklist</a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="exit-strategy">
+          <h2 id="exit-strategy">Exit Strategy</h2>
+          <ul class="guide-list">
+            <li><strong>When a partner acquisition could make sense</strong> · I’d look for repeat paid use by several shared customers. A partner would need to show that acquiring DLY could deliver the feature sooner than building it internally or continuing the partnership, and that gains in usage, renewals and time to market justify the purchase, integration and operating costs.</li>
+            <li><strong>Continuity after a sale</strong> · I’d also check whether the buyer could retain key people and secure the code, customer contracts and rights to use the data. <a href="partner-acquisition-ko.html#dly-conditions" hreflang="ko">Acquisition cases and criteria (Korean)</a></li>
+          </ul>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#finance-and-capital">Back to row 10</a></p>
       </main>
     </div>
   </body>
