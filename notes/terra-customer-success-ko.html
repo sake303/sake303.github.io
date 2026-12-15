@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API · Customer Success &amp; Operations | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="../?lang=ko#identity">Seokhee Lee</a></header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#customer-success-operations">비교표 8번으로 돌아가기</a> · <a href="terra-customer-success-en.html" lang="en" hreflang="en">English</a></p>
+        <h1 class="guide-title" lang="en">Terra API · Customer Success &amp; Operations</h1>
+        <section aria-labelledby="onboarding">
+          <h2 id="onboarding" lang="en">Onboarding</h2>
+          <ul class="guide-list">
+            <li><strong>초기 연동 지원</strong> · Terra는 초기 고객과 통화하며 API 연동을 도왔다. 웹훅 주소나 데이터 종류, 수신 주기를 바꿔 달라는 요청이 반복되자 <a href="https://tryterra.co/blog/new-dashboard-doing-things-that-dont-scale-ec2f37968a9e">고객이 대시보드에서 직접 설정할 수 있게 했다</a>.</li>
+            <li><strong>개발자 온보딩</strong> · 고객사 개발자는 <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">계정을 만들고 환경별 API 키를 확인</a>한다. 첫 연동은 <a href="https://docs.tryterra.co/unified-api/quickstart">시작 가이드</a>에 따라 데이터 공급사를 선택하고 웹훅 주소를 등록한 뒤, 위젯에서 본인 기기 계정으로 연결을 승인해 볼 수 있다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="activation">
+          <h2 id="activation" lang="en">Activation</h2>
+          <ul class="guide-list">
+            <li><strong>연결 확인</strong> · <a href="https://docs.tryterra.co/unified-api/quickstart">첫 웹훅으로 오는 <code>auth</code> 이벤트</a>는 사용자가 연결을 승인했다는 뜻이다. 공급사가 데이터를 동기화하면 운동이나 수면 기록이 뒤따라온다.</li>
+            <li><strong>첫 기록 수신</strong> · 이 비교에서는 고객사 서버가 실제 사용자의 운동(<code>activity</code>)이나 수면(<code>sleep</code>) 기록을 처음 받는 시점을 기준으로 삼았다. 대시보드에서 생성한 테스트 데이터는 제외한다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="adoption">
+          <h2 id="adoption" lang="en">Adoption</h2>
+          <ul class="guide-list">
+            <li><strong>회원용 기능</strong> · <a href="https://tryterra.co/customers/levels">Levels</a>는 운동·수면·일상 활동 기록을 혈당 데이터와 함께 보여준다. 회원은 자신의 활동과 혈당 변화가 어떻게 맞물리는지 살펴볼 수 있다.</li>
+            <li><strong>조직별 프로그램 운영</strong> · <a href="https://tryterra.co/customers/strove">Strove</a>는 대시보드에서 운동·걸음 수·수면을 추적한다. 담당자는 활동량이 줄어드는 신호를 확인하고 웰빙 프로그램의 효과를 평가한다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="customer-support">
+          <h2 id="customer-support" lang="en">Customer Support</h2>
+          <ul class="guide-list">
+            <li><strong>기록이 누락될 때</strong> · <a href="https://docs.tryterra.co/unified-api/debugging-faq">문제 해결 가이드</a>는 기기에서 모바일 앱으로, 다시 공급사 클라우드로 기록이 동기화됐는지 확인하도록 안내한다. 고객사 서버로 전달할 때 발생한 오류는 Terra 대시보드의 이벤트 로그에서 확인한다.</li>
+            <li><strong>지원 요청과 후속 조사</strong> · <a href="https://tryterra.co/community/webhooks-getting-delayed">웹훅 지연 문의</a>에서 Terra는 공급사, 사용자 ID, 공급사 앱에 기록이 뜬 시각과 서버 수신 시각, 서버 오류 여부를 대시보드의 지원 티켓에 남겨 달라고 했다. 지원팀은 이 정보로 해당 사용자의 전송 이력을 확인한다.</li>
+            <li><strong>지원 범위</strong> · <a href="https://tryterra.co/pricing">Enterprise 요금제</a>에는 24시간 엔지니어 지원과 연동 전 과정 안내가 포함된다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="retention-expansion">
+          <h2 id="retention-expansion" lang="en">Retention &amp; Expansion</h2>
+          <ul class="guide-list">
+            <li><strong>계약 갱신</strong> · <a href="https://tryterra.co/terms-of-service">서비스 약관 제3.2조</a>에 따르면 양측 모두 기한 내에 해지 의사를 밝히지 않으면 같은 기간으로 자동 갱신된다. 연간 구독은 갱신일 최소 60일 전까지, 월간 구독은 현재 구독 기간 안에 통지해야 한다.</li>
+            <li><strong>사용 범위 확대</strong> · <a href="https://tryterra.co/customers/strove">Strove</a>는 새 고객 조직이 합류할 때 기존 Terra 연동을 활용할 수 있다. 다른 기능이 필요하면 고객사는 대시보드에서 <a href="https://docs.tryterra.co/unified-api/pricing">Streaming API나 Planned Workouts 같은 유료 제품</a>을 추가할 수 있다.</li>
+          </ul>
+          <p>위 자료에는 Terra의 실제 계약 갱신율이나 고객사별 추가 매출이 공개돼 있지 않다.</p>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#customer-success-operations">비교표 8번으로 돌아가기</a></p>
+      </main>
+    </div>
+  </body>
+</html>
