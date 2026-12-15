@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API · Trust &amp; Legal | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="../?lang=ko#identity">Seokhee Lee</a></header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#trust-and-legal">비교표 11번으로 돌아가기</a> · <a href="terra-trust-legal-en.html" lang="en" hreflang="en">English</a></p>
+        <h1 class="guide-title" lang="en">Terra API · Trust &amp; Legal</h1>
+        <p>2026년 12월 15일 기준, Terra의 공개 약관에서 고객사와 데이터 공급사가 맡는 책임을 비교했다. 보안 조치는 계약과 공개 안내를 기준으로 정리했다. 비공개 감사 보고서는 검토하지 않았다.</p>
+        <section aria-labelledby="access-rights-consent">
+          <h2 id="access-rights-consent" lang="en">Access Rights &amp; Consent</h2>
+          <ul class="guide-list">
+            <li><strong>고객 앱의 동의 절차</strong> · <a href="https://tryterra.co/terms-of-service">고객 약관 제1.4조</a>는 고객사가 사용자에게 필요한 사항을 알리고 동의를 받도록 정한다. 고객사는 자사 약관에 <a href="https://tryterra.co/end-user-privacy">Terra의 최종 사용자 개인정보 처리방침</a>을 연결하거나 포함하고, 사용자가 이를 확인·수락하고 데이터 처리에 동의하도록 해야 한다.</li>
+            <li><strong>데이터 공급사의 권한</strong> · <a href="https://tryterra.co/integration-partner-terms">연동 파트너 온보딩 약관 제4~5조</a>에 따르면 공급사는 데이터를 제공할 권한을 확보하고 자체 인증·동의 절차를 관리한다. Terra는 어떤 고객사에 연동을 제공할지 정한다. 별도로 체결한 유효한 연동 계약이 있으면 이 온보딩 약관은 적용되지 않는다.</li>
+            <li><strong>권한 철회</strong> · <a href="https://docs.tryterra.co/reference/health-and-fitness-api/event-types">이벤트 문서</a>는 사용자가 Terra를 통해 연결을 끊은 경우(<code>deauth</code>)와 공급사에서 접근을 취소한 경우(<code>access_revoked</code>)를 구분한다. Terra는 두 경우 모두 고객사에 자체 데이터베이스에서 해당 사용자를 삭제하고 보관 정책에 따라 관련 기록을 지우도록 안내한다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="permitted-use">
+          <h2 id="permitted-use" lang="en">Permitted Use</h2>
+          <ul class="guide-list">
+            <li><strong>고객사가 받은 데이터</strong> · <a href="https://tryterra.co/terms-of-service">고객 약관 제1.1~1.3조</a>는 고객사가 주문서나 대시보드 등에서 서면으로 허용된 용도로만 해당 앱에서 데이터를 사용하도록 정한다. 제3자에게 데이터를 재판매하거나 별도 라이선스를 주는 행위는 금지한다.</li>
+            <li><strong>Terra의 처리 범위</strong> · <a href="https://tryterra.co/dpa">데이터 처리 부속계약(DPA) 제2조</a>에 따르면 고객사가 처리 목적을 정하고 Terra는 고객사를 대신해 개인정보를 처리한다. 계약에 담긴 지시 범위를 벗어나려면 양측이 사전에 서면으로 합의해야 한다.</li>
+            <li><strong>비식별 데이터</strong> · <a href="https://tryterra.co/integration-partner-terms">파트너 온보딩 약관 제8조</a>는 Terra가 약관에서 정한 비식별 데이터를 만들고 적법한 목적으로 사용하거나 재허락할 수 있도록 한다. Terra는 사용자를 재식별하지 않기로 약정한다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-retention-deletion">
+          <h2 id="data-retention-deletion" lang="en">Data Retention &amp; Deletion</h2>
+          <ul class="guide-list">
+            <li><strong>서비스 이용 중</strong> · <a href="https://tryterra.co/end-user-privacy">최종 사용자 개인정보 처리방침</a>에 따르면 Terra는 수집한 데이터를 통상 이틀 뒤 자동 삭제한다. 일부 웨어러블 공급사 조건에 따라 최대 6개월간 보관할 수 있고, 집계·비식별 정보는 더 오래 보관할 수 있다.</li>
+            <li><strong>한 사용자의 연결을 끊을 때</strong> · 앱 개발자가 연결을 해제하면 <a href="https://tryterra.co/end-user-privacy">Terra가 보관하는 기록</a>은 통상 즉시 삭제된다. 다른 앱의 연결이 남아 있거나 법적 보존 의무가 있는 경우 등에는 예외가 있다. <a href="https://docs.tryterra.co/reference/health-and-fitness-api/event-types">고객사에 이미 전달된 사본</a>은 고객사가 따로 처리한다.</li>
+            <li><strong>고객사 계약이 끝날 때</strong> · <a href="https://tryterra.co/dpa">DPA 제7.2조</a>에 따르면 고객사는 반환과 삭제 중 하나를 선택한다. 기한은 DPA 종료·만료일과 고객사의 서면 요청일 중 늦은 날부터 90일 이내다. 법정 보존 대상은 예외이며, 백업에 보관된 사본은 해당 백업을 운영 시스템에 복원할 때 삭제한다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="security-compliance">
+          <h2 id="security-compliance" lang="en">Security &amp; Compliance</h2>
+          <ul class="guide-list">
+            <li><strong>계약상 보호 조치</strong> · <a href="https://tryterra.co/dpa">DPA 부속서 D</a>는 전송·저장 시 암호화, 운영 환경 접근 시 2단계 인증, 정기 백업과 주기적인 백업 테스트를 명시한다. 고객사도 자사 시스템에서 데이터를 안전하게 전송하고 보관할 책임이 있다.</li>
+            <li><strong>침해 사고 통지</strong> · <a href="https://tryterra.co/dpa">DPA 제6조</a>는 Terra가 개인정보 침해 사실을 합리적으로 인지하면 부당한 지체 없이 고객사에 알리도록 정한다. 고객사 측에서 유발한 사고와 개인정보 보안을 침해하지 못한 시도 등은 이 조항의 통지 대상에서 제외한다.</li>
+            <li><strong>고객사의 보안 검토</strong> · <a href="https://tryterra.co/community/where-can-i-get-terra-s-soc-2-report-and-security-documentation">Terra 지원팀</a>은 상호 비밀유지계약을 맺은 고객사에 SOC 2 Type II 보고서를 제공한다고 안내한다. <a href="https://tryterra.co/community/does-terra-sign-a-baa-and-how-do-i-get-the-dpa">미국 의료정보 보호 관련 계약(BAA)</a>은 Enterprise 계약의 일부로 체결한다고 설명한다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="contracts-liability">
+          <h2 id="contracts-liability" lang="en">Contracts &amp; Liability</h2>
+          <ul class="guide-list">
+            <li><strong>고객 계약과 배상 책임</strong> · <a href="https://tryterra.co/terms-of-service">고객 약관의 서문과 제5조</a>에 따르면 고객사는 미국 델라웨어주 법인 Terra Enabling Developers Inc.와 계약한다. 고객사의 법령 위반이나 최종 사용자와의 계약 위반 등으로 제3자가 Terra에 청구하면 고객사가 Terra를 방어하고 손해를 배상할 의무를 진다.</li>
+            <li><strong>고객사에 대한 Terra의 책임</strong> · <a href="https://tryterra.co/terms-of-service">고객 약관 제7조</a>는 법이 허용하는 범위에서 주문별로 Terra의 총책임을 원인 발생 전 6개월간 고객사가 지급했거나 지급할 요금으로 제한한다. 해당 요금이 없으면 한도는 미화 100달러다. <a href="https://tryterra.co/dpa">DPA 제10조</a>에 따라 법률상 제한할 수 없는 정보주체에 대한 직접 책임은 그대로 유지된다.</li>
+            <li><strong>연동 파트너에 대한 책임</strong> · <a href="https://tryterra.co/integration-partner-terms">파트너 온보딩 약관 제14조</a>는 Terra의 총책임을 원칙적으로 미화 100달러로 제한한다. 사기, 전적으로 Terra의 과실로 생긴 사망·상해, 법으로 제한할 수 없는 책임은 제외한다. 같은 조항은 파트너의 책임에 한도를 두지 않는다.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="filings-notices">
+          <h2 id="filings-notices" lang="en">Filings &amp; Notices</h2>
+          <ul class="guide-list">
+            <li><strong>법인 제출 기록</strong> · Terra의 <a href="https://tryterra.co/privacy">영국 자회사</a> Terra Enabling Developers Limited는 2026년 2월 22일에 2025년 5월 말 결산서를, 6월 4일에 회사 등록사항 확인서(Confirmation Statement)를 제출했다. <a href="https://find-and-update.company-information.service.gov.uk/company/13411279/filing-history">영국 법인 등기소의 제출 이력</a>에서 두 건을 확인할 수 있다.</li>
+            <li><strong>재위탁 업체 변경</strong> · <a href="https://tryterra.co/dpa">DPA 제4.2조</a>에 따르면 Terra는 새 업체가 개인정보 처리를 시작하기 최소 10일 전에 <a href="https://tryterra.co/privacy/subprocessors">재위탁 업체 목록</a>을 갱신해 알린다. 고객사가 이 목록을 확인할 책임을 진다.</li>
+          </ul>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#trust-and-legal">비교표 11번으로 돌아가기</a></p>
+      </main>
+    </div>
+  </body>
+</html>

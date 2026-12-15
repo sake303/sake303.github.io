@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Terra API · Trust &amp; Legal | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="../?lang=en#identity">Seokhee Lee</a></header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#trust-and-legal">Back to row 11 in the comparison</a> · <a href="terra-trust-legal-ko.html" lang="ko" hreflang="ko">한국어</a></p>
+        <h1 class="guide-title" lang="en">Terra API · Trust &amp; Legal</h1>
+        <p>This note compares Terra’s public terms for customer apps and data providers as reviewed on December 15, 2026. The security measures below describe contractual commitments. The underlying audit report was not reviewed.</p>
+        <section aria-labelledby="access-rights-consent">
+          <h2 id="access-rights-consent">Access Rights &amp; Consent</h2>
+          <ul class="guide-list">
+            <li><strong>Consent in the customer’s app</strong> · Under <a href="https://tryterra.co/terms-of-service">section 1.4 of the customer terms</a>, the customer must provide required notices and obtain consent. It must incorporate <a href="https://tryterra.co/end-user-privacy">Terra’s end-user privacy policy</a> into its own user agreement and ensure users accept the policy and consent to processing.</li>
+            <li><strong>Provider authorization</strong> · Under <a href="https://tryterra.co/integration-partner-terms">sections 4–5 of the integration onboarding terms</a>, the provider secures the rights to supply data and manages its own authorization and consent flow. Terra determines which customers get the integration. These terms do not apply when a separate integration partner agreement is in force.</li>
+            <li><strong>Revocation</strong> · The <a href="https://docs.tryterra.co/reference/health-and-fitness-api/event-types">event reference</a> distinguishes disconnection through Terra (<code>deauth</code>) from revocation at the provider (<code>access_revoked</code>). In both cases, Terra instructs customers to remove the user from their database and delete the records according to their own retention policy.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="permitted-use">
+          <h2 id="permitted-use">Permitted Use</h2>
+          <ul class="guide-list">
+            <li><strong>Data delivered to customers</strong> · <a href="https://tryterra.co/terms-of-service">Sections 1.1–1.3 of the customer terms</a> limit use of the output to the customer application and the purpose Terra authorizes in writing, for example in the order or dashboard. Customers may not resell or sublicense that output to third parties.</li>
+            <li><strong>Processing on the customer’s behalf</strong> · Under <a href="https://tryterra.co/dpa">section 2 of the Data Processing Addendum (DPA)</a>, the customer acts as controller and Terra acts as processor or service provider. Processing outside the agreed instructions requires prior written agreement by both parties.</li>
+            <li><strong>De-identified data</strong> · <a href="https://tryterra.co/integration-partner-terms">Section 8 of the partner onboarding terms</a> allows Terra to create, use and sublicense de-identified data as defined in those terms for lawful purposes. Terra agrees not to attempt to re-identify users.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="data-retention-deletion">
+          <h2 id="data-retention-deletion">Data Retention &amp; Deletion</h2>
+          <ul class="guide-list">
+            <li><strong>During service</strong> · Terra’s <a href="https://tryterra.co/end-user-privacy">end-user privacy policy</a> describes automatic deletion after two days in the usual case. Some wearable providers require retention for up to six months. Aggregated or de-identified information may be kept longer.</li>
+            <li><strong>When one user disconnects</strong> · When an app developer ends a connection, <a href="https://tryterra.co/end-user-privacy">Terra normally deletes its records immediately</a>. Exceptions include another active app connection or a legal duty to retain the data. The customer separately handles <a href="https://docs.tryterra.co/reference/health-and-fitness-api/event-types">copies already in its own database</a>.</li>
+            <li><strong>At the end of the customer agreement</strong> · Under <a href="https://tryterra.co/dpa">DPA section 7.2</a>, the customer chooses return or deletion. Terra has 90 days from the end of the DPA or the customer’s written request, whichever is later. Legal retention requirements apply. Archived backup copies are deleted when that backup is next restored to active systems.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="security-compliance">
+          <h2 id="security-compliance">Security &amp; Compliance</h2>
+          <ul class="guide-list">
+            <li><strong>Contractual safeguards</strong> · <a href="https://tryterra.co/dpa">Annex D of the DPA</a> lists encryption in transit and at rest, two-factor authentication for production access, regular backups and periodic testing. Customers are responsible for securing data in their own systems and in transit to and from Terra.</li>
+            <li><strong>Breach notification</strong> · <a href="https://tryterra.co/dpa">DPA section 6</a> requires Terra to notify the customer without undue delay once reasonably aware of a data breach. This duty excludes incidents caused by the customer, its personnel or users, and unsuccessful attempts that do not compromise personal data.</li>
+            <li><strong>Customer due diligence</strong> · <a href="https://tryterra.co/community/where-can-i-get-terra-s-soc-2-report-and-security-documentation">Terra Support</a> says it shares its SOC 2 Type II report under a mutual nondisclosure agreement. It also says it signs <a href="https://tryterra.co/community/does-terra-sign-a-baa-and-how-do-i-get-the-dpa">HIPAA business associate agreements (BAAs)</a> as part of Enterprise agreements.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="contracts-liability">
+          <h2 id="contracts-liability">Contracts &amp; Liability</h2>
+          <ul class="guide-list">
+            <li><strong>Customer agreement and indemnity</strong> · The <a href="https://tryterra.co/terms-of-service">preamble and section 5 of the customer terms</a> identify Delaware corporation Terra Enabling Developers Inc. as the contracting entity. Customers must defend and indemnify Terra against specified third-party claims, including those arising from violations of law or breaches of end-user agreements.</li>
+            <li><strong>Terra’s liability to customers</strong> · To the extent permitted by law, <a href="https://tryterra.co/terms-of-service">section 7</a> caps Terra’s aggregate liability for each order at fees paid or payable in the six months before the event, or US$100 if no fees were paid or payable. <a href="https://tryterra.co/dpa">DPA section 10</a> preserves direct liability to individuals where the law prohibits limits.</li>
+            <li><strong>Liability to integration partners</strong> · <a href="https://tryterra.co/integration-partner-terms">Section 14 of the onboarding terms</a> generally caps Terra’s liability at US$100. It excludes fraud, death or injury caused solely by Terra’s negligence, and liability that cannot legally be limited. This section does not cap the integration partner’s liability.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="filings-notices">
+          <h2 id="filings-notices">Filings &amp; Notices</h2>
+          <ul class="guide-list">
+            <li><strong>Corporate filings</strong> · <a href="https://find-and-update.company-information.service.gov.uk/company/13411279/filing-history">Companies House</a> records two filings by <a href="https://tryterra.co/privacy">Terra’s UK subsidiary</a>, Terra Enabling Developers Limited. It filed accounts for the year ended May 31, 2025 on February 22, 2026 and a confirmation statement on June 4, 2026.</li>
+            <li><strong>New subprocessors</strong> · Under <a href="https://tryterra.co/dpa">DPA section 4.2</a>, Terra updates its <a href="https://tryterra.co/privacy/subprocessors">subprocessor list</a> at least ten days before a new provider starts processing personal data. Customers are responsible for checking the list.</li>
+          </ul>
+        </section>
+        <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#trust-and-legal">Back to row 11 in the comparison</a></p>
+      </main>
+    </div>
+  </body>
+</html>
