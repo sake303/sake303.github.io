@@ -7,277 +7,643 @@
     <title>Terra API · Startup Benchmarking A–Z | Seokhee Lee</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=profile-notes">
-    <style>
-      .terra-table { overflow-x: auto; }
-      .terra-table:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-      .terra-table table { min-width: 42rem; }
-      .terra-table th:first-child { width: 22%; }
-      .row-topics { margin: .45rem 0 0; padding-inline-start: 1.15em; font-weight: normal; }
-      .terra-table td a { text-decoration: underline; }
-      .terra-table-hint { display: none; }
-      @media (max-width: 48rem) { .terra-table-hint { display: block; } }
-    </style>
+    <link rel="stylesheet" href="terra-benchmark.css?v=20261215">
   </head>
   <body>
-    <div class="site-shell">
+    <div class="site-shell benchmark">
       <header>
         <a class="name" href="../?lang=en#identity">Seokhee Lee</a>
       </header>
       <main class="profile-note">
         <p><a href="2026-11-30-why-these-industries-and-technologies-en.html#dly">Back to DLY</a> · <a href="2026-12-08-terra-api-dly-benchmark-ko.html" lang="ko" hreflang="ko">한국어</a></p>
         <h1 id="terra-title" class="guide-title">Terra API · Startup Benchmarking A–Z</h1>
-        <p>Terra makes it easier for app developers to work with wearable data from different sources. With DLY, I want sports practitioners to find the evidence for return-to-play reviews in the tools their teams already use. The customers and their work are different, so I’m looking at which parts of Terra’s approach might fit DLY.</p>
-        <p>The Terra column draws on public sources. The DLY column describes what I’m considering or plan to test.</p>
-        <p class="terra-table-hint">Scroll the table sideways to see all three columns.</p>
-        <div class="terra-table" role="region" aria-labelledby="terra-title" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">Area</th><th scope="col">What Terra has done</th><th scope="col">What I’ll test with DLY</th></tr></thead>
+        <p class="benchmark-intro">Terra connects health apps to wearable data. DLY aims to help sports staff review an athlete’s return to play in the tools they already use. The Terra column links to public evidence. The DLY column outlines what I plan to test.</p>
+        <nav aria-label="Jump to an area" class="area-index">
+          <a href="#area-direction"><span>01–02</span>Company direction and strategy</a>
+          <a href="#area-acquisition"><span>03</span>Customer acquisition</a>
+          <a href="#area-building"><span>04–05</span>Product development</a>
+          <a href="#area-growth"><span>06–08</span>Monetization and growth</a>
+          <a href="#area-operations"><span>09–11</span>Team and company operations</a>
+          <a href="#area-review"><span>12</span>Measurement and decisions</a>
+        </nav>
+        <section class="area-section" aria-labelledby="area-direction">
+          <h2 id="area-direction"><span>01–02</span>Company direction and strategy</h2>
+          <table class="terra-table" aria-labelledby="area-direction">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Terra</th><th scope="col">DLY</th></tr></thead>
             <tbody>
-            <tr><th scope="row">1. Founders &amp; Governance</th><td><ul><li><strong>Founder Roles</strong><ul><li>Terra started with two co-founders. <a href="https://www.ycombinator.com/companies/terra-api">YC</a></li></ul></li></ul></td><td><ul><li><strong>Founder Roles</strong><ul><li>As a solo founder, I decide which problems to solve, how to verify the work, and what agents can do.</li></ul></li></ul></td></tr>
-            <tr id="strategy-market-competition"><th scope="row">2. Strategy, Market &amp; Competition</th><td><ul><li><strong>Positioning</strong><ul><li>Terra started by helping health and fitness app developers connect data from multiple devices. <a href="https://www.samsungnext.com/blog/why-we-invested-in-terra-an-api-for-fitness-and-health">Samsung Next</a></li></ul></li><li><strong>Market Size</strong><ul><li><strong>Market size</strong><ul><li><strong>Annual API spend</strong> · Estimated as the number of buying companies × annual contract value per company.</li><li><strong>Comparable companies</strong> · Growth examples from similar infrastructure companies.</li></ul></li></ul></li><li><strong>Competitive Alternatives</strong><ul><li><strong><a href="terra-api-competition-en.html">Competition &amp; alternatives</a></strong></li></ul></li></ul></td><td><ul><li><strong>Positioning</strong><ul><li><strong>Return-to-Play Decision Support API</strong></li></ul></li><li><strong>Market Size</strong><ul><li><strong><a href="dly-us-basketball-sam-en.html">Market size (SAM)</a></strong> · About 3,900 U.S. men’s and women’s college and pro teams × $4,788 per team per year (Terra starting-price benchmark) → about ₩25 billion per year</li></ul></li><li><strong>Competitive Alternatives</strong><ul><li><strong><a href="dly-rtp-competition-en.html">Competition &amp; alternatives</a></strong></li></ul></li></ul></td></tr>
-            <tr id="gtm">
-              <th scope="row">3. GTM</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-dly-gtm-en.html#buying-roles">Buying Roles</a></li>
-                  <li><a href="terra-dly-gtm-en.html#acquisition-channels">Acquisition Channels</a></li>
-                  <li><a href="terra-dly-gtm-en.html#sales-motion">Sales Motion</a></li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li><strong>Buying Roles</strong> — Who participates in the purchase
-                    <ul>
-                      <li>User</li>
-                      <li>Decision Maker</li>
-                      <li>Budget Owner</li>
-                    </ul>
-                  </li>
-                  <li><strong>Acquisition Channels</strong> — How customers find us
-                    <ul>
-                      <li>Outbound</li>
-                      <li>Inbound</li>
-                      <li>Referral</li>
-                      <li>Partnerships</li>
-                      <li>Paid Acquisition</li>
-                    </ul>
-                  </li>
-                  <li><strong>Sales Motion</strong> — How we sell
-                    <ul>
-                      <li>Self-serve</li>
-                      <li>Sales-led</li>
-                    </ul>
-                  </li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="product-design">
-              <th scope="row">4. Product &amp; Design</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-product-design-en.html#core-use-case">Core Use Case</a></li>
-                  <li><a href="terra-product-design-en.html#product-scope">Product Scope</a></li>
-                  <li><a href="terra-product-design-en.html#product-architecture">Product Architecture</a></li>
-                  <li><a href="terra-product-design-en.html#developer-experience">Developer Experience</a></li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li>Core Use Case</li>
-                  <li>Product Scope</li>
-                  <li>Product Architecture</li>
-                  <li>Developer Experience</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="engineering-data">
-              <th scope="row">5. Engineering &amp; Data</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-engineering-data-en.html#system-architecture">System Architecture</a></li>
-                  <li><a href="terra-engineering-data-en.html#data-pipeline">Data Pipeline</a></li>
-                  <li><a href="terra-engineering-data-en.html#data-standardization">Data Standardization</a></li>
-                  <li><a href="terra-engineering-data-en.html#data-provenance">Data Provenance</a></li>
-                  <li><a href="terra-engineering-data-en.html#data-quality">Data Quality</a></li>
-                  <li><a href="terra-engineering-data-en.html#reliability-scalability">Reliability &amp; Scalability</a></li>
-                  <li><a href="terra-engineering-data-en.html#incident-management">Incident Management</a></li>
-                  <li><a href="terra-engineering-data-en.html#backup-recovery">Backup &amp; Recovery</a></li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li>System Architecture</li>
-                  <li>Data Pipeline</li>
-                  <li>Data Standardization</li>
-                  <li>Data Provenance</li>
-                  <li>Data Quality</li>
-                  <li>Reliability &amp; Scalability</li>
-                  <li>Incident Management</li>
-                  <li>Backup &amp; Recovery</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="pricing-business-model">
-              <th scope="row">6. Pricing &amp; Business Model</th>
-              <td>
-                <ul class="row-topics">
-                  <li><strong>Pricing Structure</strong>
-                    <ul>
-                      <li><strong>Base fee</strong> · <a href="https://tryterra.co/pricing">Quick Start</a> from $399/month billed annually ($4,788/year), or $499/month billed monthly</li>
-                      <li><strong>Included usage</strong> · 100,000 Unified API credits per month</li>
-                      <li><strong>Overage</strong> · from $0.005 per credit above the monthly allowance</li>
-                    </ul>
-                  </li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li><strong>Pricing Structure</strong>
-                    <ul>
-                      <li><strong>Follow Terra’s pricing structure</strong>: base fee, included usage, and overage charges</li>
-                    </ul>
-                  </li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="partnerships">
-              <th scope="row">7. Partnerships</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-partnerships-en.html#partner-types">Partner Types</a></li>
-                  <li><a href="terra-partnerships-en.html#partner-value-proposition">Partner Value Proposition</a></li>
-                  <li><a href="terra-partnerships-en.html#integration-model">Integration Model</a></li>
-                  <li><a href="terra-partnerships-en.html#partnership-terms">Partnership Terms</a></li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li>Partner Types</li>
-                  <li>Partner Value Proposition</li>
-                  <li>Integration Model</li>
-                  <li>Partnership Terms</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="customer-success-operations">
-              <th scope="row">8. Customer Success &amp; Operations</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-customer-success-en.html#onboarding">Onboarding</a></li>
-                  <li><a href="terra-customer-success-en.html#activation">Activation</a></li>
-                  <li><a href="terra-customer-success-en.html#adoption">Adoption</a></li>
-                  <li><a href="terra-customer-success-en.html#customer-support">Customer Support</a></li>
-                  <li><a href="terra-customer-success-en.html#retention-expansion">Retention &amp; Expansion</a></li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li>Onboarding</li>
-                  <li>Activation</li>
-                  <li>Adoption</li>
-                  <li>Customer Support</li>
-                  <li>Retention &amp; Expansion</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="hiring-team">
-              <th scope="row">9. Hiring &amp; Team</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-hiring-team-en.html#team-structure">Team Structure</a></li>
-                  <li><a href="terra-hiring-team-en.html#role-design">Role Design</a></li>
-                  <li><a href="terra-hiring-team-en.html#hiring-triggers">Hiring Triggers</a></li>
-                  <li><a href="terra-hiring-team-en.html#hiring-criteria">Hiring Criteria</a></li>
-                  <li><a href="terra-hiring-team-en.html#hiring-process">Hiring Process</a></li>
-                </ul>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li>Team Structure</li>
-                  <li>Role Design</li>
-                  <li>Hiring Triggers</li>
-                  <li>Hiring Criteria</li>
-                  <li>Hiring Process</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="finance-and-capital">
-              <th scope="row">10. Finance &amp; Capital</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-finance-capital-en.html#funding-strategy">Funding Strategy</a></li>
-                  <li><a href="terra-finance-capital-en.html#capital-allocation">Capital Allocation</a></li>
-                  <li><a href="terra-finance-capital-en.html#cash-flow-runway">Cash Flow &amp; Runway</a></li>
-                  <li><a href="terra-finance-capital-en.html#accounting-payments">Accounting &amp; Payments</a></li>
-                  <li><a href="terra-finance-capital-en.html#exit-strategy">Exit Strategy</a></li>
-                </ul>
-              </td>
-              <td>
-                <strong><a id="dly-finance" href="2026-12-08-dly-why-bootstrap-en.html">My take</a></strong>
-                <ul class="row-topics">
-                  <li>Funding Strategy</li>
-                  <li>Capital Allocation</li>
-                  <li>Cash Flow &amp; Runway</li>
-                  <li>Accounting &amp; Payments</li>
-                  <li>Exit Strategy</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="trust-and-legal">
-              <th scope="row">11. Trust &amp; Legal</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-trust-legal-en.html#access-rights-consent">Access Rights &amp; Consent</a></li>
-                  <li><a href="terra-trust-legal-en.html#permitted-use">Permitted Use</a></li>
-                  <li><a href="terra-trust-legal-en.html#data-retention-deletion">Data Retention &amp; Deletion</a></li>
-                  <li><a href="terra-trust-legal-en.html#security-compliance">Security &amp; Compliance</a></li>
-                  <li><a href="terra-trust-legal-en.html#contracts-liability">Contracts &amp; Liability</a></li>
-                  <li><a href="terra-trust-legal-en.html#filings-notices">Filings &amp; Notices</a></li>
-                </ul>
-              </td>
-              <td>
-                <strong><a href="dly-internal-ops.html#trust-legal">Internal Ops</a></strong>
-                <ul class="row-topics">
-                  <li>Access Rights &amp; Consent</li>
-                  <li>Permitted Use</li>
-                  <li>Data Retention &amp; Deletion</li>
-                  <li>Security &amp; Compliance</li>
-                  <li>Contracts &amp; Liability</li>
-                  <li>Filings &amp; Notices</li>
-                </ul>
-              </td>
-            </tr>
-            <tr id="metrics-and-decisions">
-              <th scope="row">12. Metrics &amp; Decisions</th>
-              <td>
-                <ul class="row-topics">
-                  <li><a href="terra-metrics-decisions-en.html#business-metrics">Business Metrics</a></li>
-                  <li><a href="terra-metrics-decisions-en.html#customer-outcomes">Customer Outcomes</a></li>
-                  <li><a href="terra-metrics-decisions-en.html#partner-outcomes">Partner Outcomes</a></li>
-                  <li><a href="terra-metrics-decisions-en.html#decision-principles">Decision Principles</a></li>
-                  <li><a href="terra-metrics-decisions-en.html#decision-review">Decision Review</a></li>
-                </ul>
-                <a href="https://www.youtube.com/watch?v=IoteTYQ-Gt4&amp;t=2448s">Terra CEO interview</a>
-              </td>
-              <td>
-                <ul class="row-topics">
-                  <li>Business Metrics
-                    <ul><li>Improve funnel conversion rates → revenue is the outcome</li></ul>
-                  </li>
-                  <li>Customer Outcomes
-                    <ul><li>Fieldwork / Practitioners</li></ul>
-                  </li>
-                  <li>Partner Outcomes
-                    <ul><li>Partners / Win-win</li></ul>
-                  </li>
-                  <li>Decision Principles</li>
-                  <li>Decision Review</li>
-                </ul>
-              </td>
-            </tr>
+              <tr id="founders-governance">
+                <th scope="row">1. Founders &amp; Governance<span class="area-question" lang="en">Who owns the company and who can make decisions?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <strong>
+                        <a href="terra-founders-governance-en.html#founder-roles">Founder Roles</a>
+                      </strong>
+                      <ul>
+                        <li>
+                          <strong>Kyriakos Eleftheriou</strong> · CEO · <a href="https://www.ycombinator.com/companies/terra-api">YC</a>
+                        </li>
+                        <li>
+                          <strong>Raouf Yousfi</strong> · <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">Co-founder</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="terra-founders-governance-en.html#decision-rights-delegation">Decision Rights &amp; Delegation</a>
+                    </li>
+                    <li>
+                      <a href="terra-founders-governance-en.html#equity-ownership">Equity &amp; Ownership</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>
+                      <strong>Founder Roles</strong>
+                      <ul>
+                        <li>As a solo founder, I decide which problems to solve, how to verify the work, and what agents can do.</li>
+                      </ul>
+                    </li>
+                    <li>Decision Rights &amp; Delegation</li>
+                    <li>Equity &amp; Ownership</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr id="strategy-market-competition">
+                <th scope="row">2. Strategy, Market &amp; Competition<span class="area-question" lang="en">Whose problem is worth solving, and in which market?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <strong>Positioning</strong>
+                      <ul>
+                        <li>Terra started by helping health and fitness app developers connect data from multiple devices. <a href="https://news.ycombinator.com/item?id=29118517">Founders’ launch post</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="terra-strategy-market-en.html#customer-segmentation-icp">Customer Segmentation &amp; ICP</a>
+                    </li>
+                    <li>
+                      <a href="terra-strategy-market-en.html#problem-validation">Problem Validation</a>
+                    </li>
+                    <li>
+                      <strong>Market Size</strong>
+                      <ul>
+                        <li>
+                          <strong>Market size</strong>
+                          <ul>
+                            <li>
+                              <strong>Annual API spend</strong> · Estimated as the number of buying companies × annual contract value per company.</li>
+                            <li>
+                              <strong>Comparable companies</strong> · Growth examples from similar infrastructure companies.</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Competitive Alternatives</strong>
+                      <ul>
+                        <li>
+                          <strong>
+                            <a href="terra-api-competition-en.html">Competition &amp; alternatives</a>
+                          </strong>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>
+                      <strong>Positioning</strong>
+                      <ul>
+                        <li>
+                          <strong>Return-to-Play Decision Support API</strong>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>Customer Segmentation &amp; ICP</li>
+                    <li>Problem Validation</li>
+                    <li>
+                      <strong>Market Size</strong>
+                      <ul>
+                        <li>
+                          <strong>
+                            <a href="dly-us-basketball-sam-en.html">Market size (SAM)</a>
+                          </strong> · About 3,900 U.S. men’s and women’s college and pro teams × $4,788 per team per year (Terra starting-price benchmark) → about ₩25 billion per year</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Competitive Alternatives</strong>
+                      <ul>
+                        <li>
+                          <strong>
+                            <a href="dly-rtp-competition-en.html">Competition &amp; alternatives</a>
+                          </strong>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+              </tr>
             </tbody>
           </table>
-        </div>
+        </section>
+        <section class="area-section" aria-labelledby="area-acquisition">
+          <h2 id="area-acquisition"><span>03</span>Customer acquisition</h2>
+          <table class="terra-table" aria-labelledby="area-acquisition">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Terra</th><th scope="col">DLY</th></tr></thead>
+            <tbody>
+              <tr id="gtm">
+                <th scope="row">3. GTM<span class="area-question" lang="en">How do prospects become paying customers?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-dly-gtm-en.html#buying-roles">Buying Roles</a>
+                    </li>
+                    <li>
+                      <a href="terra-dly-gtm-en.html#acquisition-channels">Acquisition Channels</a>
+                    </li>
+                    <li>
+                      <a href="terra-dly-gtm-en.html#sales-motion">Sales Motion</a>
+                    </li>
+                    <li>
+                      <a href="terra-dly-gtm-en.html#sales-pipeline">Sales Pipeline</a>
+                      <ul>
+                        <li>
+                          <a href="terra-dly-gtm-en.html#procurement">Procurement</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>
+                      <strong>Buying Roles</strong> — Who participates in the purchase
+                                  <ul>
+                        <li>User</li>
+                        <li>Decision Maker</li>
+                        <li>Budget Owner</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Acquisition Channels</strong> — How customers find us
+                                  <ul>
+                        <li>Outbound</li>
+                        <li>Inbound</li>
+                        <li>Referral</li>
+                        <li>Partnerships</li>
+                        <li>Paid Acquisition</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Sales Motion</strong> — How we sell
+                                  <ul>
+                        <li>Self-serve</li>
+                        <li>Sales-led</li>
+                      </ul>
+                    </li>
+                    <li>Sales Pipeline<ul>
+                        <li>Procurement</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="area-section" aria-labelledby="area-building">
+          <h2 id="area-building"><span>04–05</span>Product development</h2>
+          <table class="terra-table" aria-labelledby="area-building">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Terra</th><th scope="col">DLY</th></tr></thead>
+            <tbody>
+              <tr id="product-design">
+                <th scope="row">4. Product &amp; Design<span class="area-question" lang="en">What should we build or improve first?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-product-design-en.html#core-use-case">Core Use Case</a>
+                    </li>
+                    <li>
+                      <a href="terra-product-design-en.html#product-scope">Product Scope</a>
+                    </li>
+                    <li>
+                      <a href="terra-product-design-en.html#product-architecture">Product Architecture</a>
+                    </li>
+                    <li>
+                      <a href="terra-product-design-en.html#developer-experience">Developer Experience</a>
+                    </li>
+                    <li>
+                      <a href="terra-product-design-en.html#product-discovery-validation">Product Discovery &amp; Validation</a>
+                    </li>
+                    <li>
+                      <a href="terra-product-design-en.html#product-roadmap">Product Roadmap</a>
+                      <ul>
+                        <li>
+                          <a href="terra-product-design-en.html#prioritization">Prioritization</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>Core Use Case</li>
+                    <li>Product Scope</li>
+                    <li>Product Architecture</li>
+                    <li>Developer Experience</li>
+                    <li>Product Discovery &amp; Validation</li>
+                    <li>Product Roadmap<ul>
+                        <li>Prioritization</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr id="engineering-data">
+                <th scope="row">5. Engineering &amp; Data<span class="area-question" lang="en">How do we process data and run the service reliably?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-engineering-data-en.html#system-architecture">System Architecture</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#data-pipeline">Data Pipeline</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#data-standardization">Data Standardization</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#data-provenance">Data Provenance</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#data-quality">Data Quality</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#reliability-scalability">Reliability &amp; Scalability</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#testing-release-management">Testing &amp; Release Management</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#incident-management">Incident Management</a>
+                    </li>
+                    <li>
+                      <a href="terra-engineering-data-en.html#backup-recovery">Backup &amp; Recovery</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>System Architecture</li>
+                    <li>Data Pipeline</li>
+                    <li>Data Standardization</li>
+                    <li>Data Provenance</li>
+                    <li>Data Quality</li>
+                    <li>Reliability &amp; Scalability</li>
+                    <li>Testing &amp; Release Management</li>
+                    <li>Incident Management</li>
+                    <li>Backup &amp; Recovery</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="area-section" aria-labelledby="area-growth">
+          <h2 id="area-growth"><span>06–08</span>Monetization and growth</h2>
+          <table class="terra-table" aria-labelledby="area-growth">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Terra</th><th scope="col">DLY</th></tr></thead>
+            <tbody>
+              <tr id="pricing-business-model">
+                <th scope="row">6. Pricing &amp; Business Model<span class="area-question" lang="en">Who pays for what, and what remains after direct costs?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-pricing-business-model-en.html#revenue-model">Revenue Model</a>
+                    </li>
+                    <li>
+                      <strong>
+                        <a href="terra-pricing-business-model-en.html#pricing-structure">Pricing Structure</a>
+                      </strong>
+                      <ul>
+                        <li>
+                          <strong>Base fee</strong> · <a href="https://tryterra.co/pricing">Quick Start</a> from $399/month billed annually ($4,788/year), or $499/month billed monthly</li>
+                        <li>
+                          <strong>Included usage</strong> · 100,000 Unified API credits per month</li>
+                        <li>
+                          <strong>Overage</strong> · $0.005 per credit above 100,000 through 1 million, then $0.003 per additional credit</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="terra-pricing-business-model-en.html#pricing-validation">Pricing Validation</a>
+                    </li>
+                    <li>
+                      <a href="terra-pricing-business-model-en.html#unit-economics">Unit Economics</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>Revenue Model</li>
+                    <li>
+                      <strong>Pricing Structure</strong>
+                      <ul>
+                        <li>
+                          <strong>Follow Terra’s pricing structure</strong>: base fee, included usage, and overage charges</li>
+                      </ul>
+                    </li>
+                    <li>Pricing Validation</li>
+                    <li>Unit Economics</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr id="partnerships">
+                <th scope="row">7. Partnerships<span class="area-question" lang="en">What does each partner contribute and gain?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-partnerships-en.html#partner-types">Partner Types</a>
+                    </li>
+                    <li>
+                      <a href="terra-partnerships-en.html#partner-value-proposition">Partner Value Proposition</a>
+                    </li>
+                    <li>
+                      <a href="terra-partnerships-en.html#integration-model">Integration Model</a>
+                    </li>
+                    <li>
+                      <a href="terra-partnerships-en.html#partnership-terms">Partnership Terms</a>
+                      <ul>
+                        <li>
+                          <a href="terra-partnerships-en.html#dependency-risk">Dependency &amp; Risk</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>Partner Types</li>
+                    <li>Partner Value Proposition</li>
+                    <li>Integration Model</li>
+                    <li>Partnership Terms<ul>
+                        <li>Dependency &amp; Risk</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr id="customer-success-operations">
+                <th scope="row">8. Customer Success &amp; Operations<span class="area-question" lang="en">How do we help customers get started and keep using the product?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-customer-success-en.html#pilot-management">Pilot Management</a>
+                    </li>
+                    <li>
+                      <a href="terra-customer-success-en.html#onboarding">Onboarding</a>
+                    </li>
+                    <li>
+                      <a href="terra-customer-success-en.html#activation">Activation</a>
+                    </li>
+                    <li>
+                      <a href="terra-customer-success-en.html#adoption">Adoption</a>
+                    </li>
+                    <li>
+                      <a href="terra-customer-success-en.html#customer-support">Customer Support</a>
+                      <ul>
+                        <li>
+                          <a href="terra-customer-success-en.html#customer-feedback">Customer Feedback</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="terra-customer-success-en.html#retention-expansion">Retention &amp; Expansion</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>Pilot Management</li>
+                    <li>Onboarding</li>
+                    <li>Activation</li>
+                    <li>Adoption</li>
+                    <li>Customer Support<ul>
+                        <li>Customer Feedback</li>
+                      </ul>
+                    </li>
+                    <li>Retention &amp; Expansion</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="area-section" aria-labelledby="area-operations">
+          <h2 id="area-operations"><span>09–11</span>Team and company operations</h2>
+          <table class="terra-table" aria-labelledby="area-operations">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Terra</th><th scope="col">DLY</th></tr></thead>
+            <tbody>
+              <tr id="hiring-team">
+                <th scope="row">9. Hiring &amp; Team<span class="area-question" lang="en">Who should we hire and how do people grow here?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-hiring-team-en.html#team-structure">Team Structure</a>
+                    </li>
+                    <li>
+                      <a href="terra-hiring-team-en.html#role-design">Role Design</a>
+                    </li>
+                    <li>
+                      <a href="terra-hiring-team-en.html#hiring-triggers">Hiring Triggers</a>
+                    </li>
+                    <li>
+                      <a href="terra-hiring-team-en.html#hiring-criteria">Hiring Criteria</a>
+                    </li>
+                    <li>
+                      <a href="terra-hiring-team-en.html#hiring-process">Hiring Process</a>
+                    </li>
+                    <li>
+                      <a href="terra-hiring-team-en.html#compensation-incentives">Compensation &amp; Incentives</a>
+                    </li>
+                    <li>
+                      <a href="terra-hiring-team-en.html#team-development">Team Development</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>Team Structure</li>
+                    <li>Role Design</li>
+                    <li>Hiring Triggers</li>
+                    <li>Hiring Criteria</li>
+                    <li>Hiring Process</li>
+                    <li>Compensation &amp; Incentives</li>
+                    <li>Team Development</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr id="finance-and-capital">
+                <th scope="row">10. Finance &amp; Capital<span class="area-question" lang="en">How do we fund the business and manage cash?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-finance-capital-en.html#funding-strategy">Funding Strategy</a>
+                    </li>
+                    <li>
+                      <a href="terra-finance-capital-en.html#capital-allocation">Capital Allocation</a>
+                    </li>
+                    <li>
+                      <a href="terra-finance-capital-en.html#budgeting-forecasting">Budgeting &amp; Forecasting</a>
+                    </li>
+                    <li>
+                      <a href="terra-finance-capital-en.html#cash-flow-runway">Cash Flow &amp; Runway</a>
+                    </li>
+                    <li>
+                      <a href="terra-finance-capital-en.html#accounting-payments">Accounting &amp; Payments</a>
+                    </li>
+                    <li>
+                      <a href="terra-finance-capital-en.html#tax-management">Tax Management</a>
+                    </li>
+                    <li>
+                      <a href="terra-finance-capital-en.html#exit-strategy">Exit Strategy</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <strong>
+                    <a id="dly-finance" href="2026-12-08-dly-why-bootstrap-en.html">My take</a>
+                  </strong>
+                  <ul class="row-topics">
+                    <li>Funding Strategy</li>
+                    <li>Capital Allocation</li>
+                    <li>Budgeting &amp; Forecasting</li>
+                    <li>Cash Flow &amp; Runway</li>
+                    <li>Accounting &amp; Payments</li>
+                    <li>Tax Management</li>
+                    <li>Exit Strategy</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr id="trust-and-legal">
+                <th scope="row">11. Trust &amp; Legal<span class="area-question" lang="en">Which rights and obligations govern the business?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-trust-legal-en.html#access-rights-consent">Access Rights &amp; Consent</a>
+                    </li>
+                    <li>
+                      <a href="terra-trust-legal-en.html#permitted-use">Permitted Use</a>
+                    </li>
+                    <li>
+                      <a href="terra-trust-legal-en.html#data-retention-deletion">Data Retention &amp; Deletion</a>
+                    </li>
+                    <li>
+                      <a href="terra-trust-legal-en.html#security-compliance">Security &amp; Compliance</a>
+                    </li>
+                    <li>
+                      <a href="terra-trust-legal-en.html#contracts-liability">Contracts &amp; Liability</a>
+                    </li>
+                    <li>
+                      <a href="terra-trust-legal-en.html#intellectual-property">Intellectual Property</a>
+                    </li>
+                    <li>
+                      <a href="terra-trust-legal-en.html#filings-notices">Filings &amp; Notices</a>
+                    </li>
+                  </ul>
+                </td>
+                <td data-column="DLY">
+                  <strong>
+                    <a href="dly-internal-ops.html#trust-legal">Internal Ops</a>
+                  </strong>
+                  <ul class="row-topics">
+                    <li>Access Rights &amp; Consent</li>
+                    <li>Permitted Use</li>
+                    <li>Data Retention &amp; Deletion</li>
+                    <li>Security &amp; Compliance</li>
+                    <li>Contracts &amp; Liability</li>
+                    <li>Intellectual Property</li>
+                    <li>Filings &amp; Notices</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="area-section" aria-labelledby="area-review">
+          <h2 id="area-review"><span>12</span>Measurement and decisions</h2>
+          <table class="terra-table" aria-labelledby="area-review">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Terra</th><th scope="col">DLY</th></tr></thead>
+            <tbody>
+              <tr id="metrics-and-decisions">
+                <th scope="row">12. Metrics &amp; Decisions<span class="area-question" lang="en">Which results guide our next decision?</span>
+                </th>
+                <td data-column="Terra">
+                  <ul class="row-topics">
+                    <li>
+                      <a href="terra-metrics-decisions-en.html#business-metrics">Business Metrics</a>
+                    </li>
+                    <li>
+                      <a href="terra-metrics-decisions-en.html#customer-outcomes">Customer Outcomes</a>
+                    </li>
+                    <li>
+                      <a href="terra-metrics-decisions-en.html#partner-outcomes">Partner Outcomes</a>
+                    </li>
+                    <li>
+                      <a href="terra-metrics-decisions-en.html#decision-principles">Decision Principles</a>
+                    </li>
+                    <li>
+                      <a href="terra-metrics-decisions-en.html#decision-review">Decision Review</a>
+                      <ul>
+                        <li>
+                          <a href="terra-metrics-decisions-en.html#goals-review-cadence">Goals &amp; Review Cadence</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                  <a href="https://www.youtube.com/watch?v=IoteTYQ-Gt4&amp;t=2448s">Terra CEO interview</a>
+                </td>
+                <td data-column="DLY">
+                  <ul class="row-topics">
+                    <li>Business Metrics
+                                  <ul>
+                        <li>Improve funnel conversion rates → revenue is the outcome</li>
+                      </ul>
+                    </li>
+                    <li>Customer Outcomes
+                                  <ul>
+                        <li>Fieldwork / Practitioners</li>
+                      </ul>
+                    </li>
+                    <li>Partner Outcomes
+                                  <ul>
+                        <li>Partners / Win-win</li>
+                      </ul>
+                    </li>
+                    <li>Decision Principles</li>
+                    <li>Decision Review<ul>
+                        <li>Goals &amp; Review Cadence</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
       </main>
     </div>
   </body>

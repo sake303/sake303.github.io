@@ -1,0 +1,193 @@
+.site-shell.benchmark {
+  max-width: 66rem;
+}
+
+.benchmark .guide-title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.3;
+  margin-bottom: .5rem;
+}
+
+.benchmark-intro {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+  max-width: 48rem;
+}
+
+.benchmark:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.area-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem 1.25rem;
+  padding: 1.1rem 0;
+  border-block: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  margin-bottom: 2.25rem;
+}
+
+.area-index a,
+.area-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  margin: 0;
+}
+
+.area-index a {
+  color: var(--link);
+  line-height: 1.45;
+}
+
+.area-index span,
+.area-section h2 span {
+  color: var(--muted);
+  font: 500 .78rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  flex: 0 0 5ch;
+}
+
+.area-section {
+  margin-bottom: 3rem;
+}
+
+.area-section h2 {
+  scroll-margin-top: 1.5rem;
+  margin-bottom: .75rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.area-section h2 span {
+  color: var(--focus);
+  font-size: .9rem;
+}
+
+.terra-table {
+  table-layout: fixed;
+}
+
+.terra-table tr {
+  scroll-margin-top: 1rem;
+}
+
+.terra-table thead th {
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
+  color: var(--link);
+  font-size: .94rem;
+  padding: .45rem .85rem;
+}
+
+.terra-table thead th:first-child {
+  width: 25%;
+}
+
+.terra-table tbody th,
+.terra-table tbody td {
+  padding: 1rem .85rem 1.15rem;
+}
+
+.area-question {
+  display: block;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: .4rem;
+}
+
+.terra-table ul {
+  margin: 0;
+  padding-inline-start: 1.12em;
+}
+
+.terra-table li + li,
+.terra-table li ul {
+  margin-top: .22rem;
+}
+
+.terra-table li ul {
+  font-size: .95em;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--muted) 36%, var(--foreground));
+}
+
+.terra-table td a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.terra-table td a:hover {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.terra-table td > strong + ul,
+.terra-table td > ul + a {
+  margin-top: .4rem;
+}
+
+.terra-table td > ul + a {
+  display: inline-block;
+}
+
+@media (max-width: 55rem) {
+  .area-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 46rem) {
+  .site-shell.benchmark { padding: 2rem 1rem 3rem; }
+  .benchmark header { margin-bottom: 1rem; }
+  .area-section { margin-bottom: 2.25rem; }
+  .area-section h2 { font-size: 1.25rem; }
+  .area-index { gap: .7rem 1rem; font-size: .94rem; }
+  .area-index a { gap: .42rem; }
+  .area-index span { font-size: .7rem; }
+  .terra-table, .terra-table tbody { display: block; }
+  .terra-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .terra-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 1.25rem;
+  }
+  .terra-table tbody th {
+    grid-column: 1 / -1;
+    background: color-mix(in srgb, var(--muted) 10%, transparent);
+    padding: .65rem .75rem;
+    border: none;
+    font-size: 1.06rem;
+  }
+  .area-question { margin-top: .15rem; }
+  .terra-table tbody td {
+    padding: .6rem .55rem 1rem 0;
+    font-size: .94rem;
+    line-height: 1.5;
+  }
+  .terra-table td + td {
+    padding-right: 0;
+    padding-left: .75rem;
+    border-left: 1px solid color-mix(in srgb, var(--muted) 27%, transparent);
+  }
+  .terra-table td::before {
+    display: block;
+    content: attr(data-column);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: .35rem;
+  }
+  .terra-table li + li { margin-top: .32rem; }
+  .terra-table li ul { padding-inline-start: .95em; }
+}
+
+@media (max-width: 25rem) {
+  .area-index { grid-template-columns: 1fr; gap: .45rem; }
+  .terra-table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .terra-table td + td { padding-left: 0; border-left: none; }
+}
