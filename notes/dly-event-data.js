@@ -24,13 +24,13 @@ const dlyEventData = {
     },
     {
       start: "2027-01-30",
-      region: "kr",
+      region: "ca",
       kind: "conference",
-      name: ["대한슬관절학회 제14회 전방십자인대 심포지엄", "Korean Knee Society · 14th ACL Symposium"],
-      place: ["천안 · 순천향대 천안병원", "Cheonan · Soonchunhyang University Hospital"],
-      program: ["15:00–15:45 ACL 수술 후 스포츠 복귀 기준과 시점, 종목별 접근. 사전등록은 1월 25일까지.", "The 15:00–15:45 session covers criteria, timing and sport-specific decisions after ACL surgery. Advance registration ends January 25."],
-      question: ["병원에서 정한 복귀 기준이 팀의 첫 훈련 계획에 어떻게 반영되나요?", "How do the hospital’s return criteria shape the first practice back with the team?"],
-      url: "https://sportsmed.or.kr/bbs/event_kr/view/2799"
+      name: "CASEM Soccer Sport Medicine Symposium",
+      place: ["캐나다 다트머스 · Sandman Signature", "Dartmouth, NS, Canada · Sandman Signature"],
+      program: ["프로축구팀 원더러스의 직군별 스포츠 복귀 협업과 위성측위(GNSS) 데이터를 활용한 훈련량·강도 조절 세션.", "Sessions cover the Wanderers’ multidisciplinary return-to-play process and how teams use GNSS data to adjust training volume and intensity."],
+      question: ["의료진과 코치가 복귀 단계에 합의한 뒤, 실제 훈련량이 계획과 달랐던 이유를 어디에 남기나요?", "Once staff agree on a return stage, where do they record why the actual workload differed from the plan?"],
+      url: "https://www.casem-acmse.org/events/soccer/"
     },
     {
       start: "2027-02-04",
@@ -42,6 +42,17 @@ const dlyEventData = {
       program: ["미국물리치료협회 통합 학술대회. 펜실베이니아 컨벤션센터에서 개최.", "American Physical Therapy Association meeting at the Pennsylvania Convention Center."],
       question: ["물리치료사가 팀 트레이너에게 마지막으로 넘기는 검사 결과는 무엇인가요?", "Which test results does the physical therapist hand off to the team’s athletic trainer?"],
       url: "https://csm.apta.org/"
+    },
+    {
+      start: "2027-02-05",
+      region: "au",
+      kind: "conference",
+      end: "2027-02-06",
+      name: "The Sports MAP · Fast Track the Injured Runner",
+      place: ["호주 멜버른 · Lakeside Stadium", "Melbourne, Australia · Lakeside Stadium"],
+      program: ["달리기 복귀 준비도 평가와 훈련 처방, 아킬레스건 부하 실습. 참가자는 개인·전문직 배상책임보험 조건 확인 필요.", "Return-to-run assessments, running prescriptions and a practical session on Achilles tendon loading. Check personal and professional liability insurance requirements."],
+      question: ["달리기를 허용한 검사 결과와 선수가 실제로 뛴 거리를 어디서 함께 보나요?", "Where can staff compare the assessment that cleared a runner with the distance they actually ran?"],
+      url: "https://sportsmap.com.au/product/fast-track-the-injured-runner-2027/"
     },
     {
       start: "2027-02-14",
@@ -63,17 +74,6 @@ const dlyEventData = {
       program: ["코치와 트레이너 대상 부상 예방 및 근력·체력 훈련 클리닉. 세부 장소와 등록 안내는 추후 공지.", "An OSU clinic for coaches and trainers on injury prevention and conditioning. Venue and registration details pending."],
       question: ["현장에서 선수가 일부 훈련만 마치면 누가 그 내용을 기록하나요?", "Who records what an athlete actually completed during a modified practice?"],
       url: "https://www.oklahomacoaches.org/osu-hpnri/"
-    },
-    {
-      start: "2027-03-07",
-      region: "kr",
-      kind: "conference",
-      end: "2027-05-02",
-      name: ["대한스포츠의학회 인증 SAT 4기 교육과정", "Korean Society of Sports Medicine · SAT Course 4"],
-      place: ["서울교대 · 명지병원", "Seoul Nat’l University of Education · Myongji Hospital"],
-      program: ["이론과 실습을 병행하는 트레이너 교육과정. 사전등록은 2026년 12월 30일까지. 신청 자격 확인 필요.", "A multi-week trainer course with lectures and practical sessions. Advance registration ends December 30, 2026. Check eligibility."],
-      question: ["실습에서 재활 경과를 어떤 양식에 기록하고 다음 담당자에게 넘기나요?", "How do trainees document rehab progress for the next practitioner?"],
-      url: "https://sportsmed.or.kr/conference/schedule"
     },
     {
       start: "2027-03-13",
@@ -98,16 +98,14 @@ const dlyEventData = {
       url: "https://www.sportsmith.co/events/"
     },
     {
-      start: "2027-03-27",
-      region: "kr",
+      start: "2027-04",
+      region: "us",
       kind: "conference",
-      end: "2027-03-28",
-      name: ["대한스포츠의학회 제70차 춘계학술대회", "Korean Society of Sports Medicine · 70th Spring Meeting"],
-      place: ["한국 · 장소 미정", "Korea · Venue pending"],
-      program: ["개최일 공개. 장소와 세부 프로그램은 추후 공지. 초록 접수 마감은 2026년 12월 21일.", "Dates announced. Venue and program pending. The abstract deadline is December 21, 2026."],
-      question: ["병원과 팀이 같은 복귀 사례를 함께 발표하는 세션이 있나요?", "Are any sessions presenting the same return-to-sport case from both clinic and team perspectives?"],
-      url: "https://sportsmed.or.kr/conference/guide/202701",
-      programUrl: "https://sportsmed.or.kr/conference/schedule"
+      name: "Basketball Performance Collective (BPC) 2027",
+      place: ["콜럼버스, 오하이오", "Columbus, OH"],
+      program: ["여자 대학농구 파이널포 주말에 맞춰 개최 예정. 4월 2–4일은 경기 일정이며 BPC 행사일·장소·등록은 미정.", "Planned around the women’s Final Four. April 2–4 are tournament dates. The BPC date, venue and registration are pending."],
+      question: ["농구팀 의료진과 퍼포먼스 코치가 출전 가능 여부를 어떻게 합의하나요?", "How do basketball medical and performance staff agree on player availability?"],
+      url: "https://basketballperformancecollective.com/events/2027/"
     },
     {
       start: "2027-04-01",
@@ -119,26 +117,6 @@ const dlyEventData = {
       program: ["남자 대학농구 파이널포 기간에 열리는 농구 코치 컨벤션과 코칭 클리닉.", "Basketball coaches’ convention and coaching clinics during the men’s Final Four."],
       question: ["감독은 연습 직전에 어떤 한 줄을 보고 선수의 드릴 참여 여부를 정하나요?", "What does a head coach need to know just before practice to include a player in a drill?"],
       url: "https://nabc.com/convention/"
-    },
-    {
-      start: "2027-04",
-      region: "us",
-      kind: "conference",
-      name: "Basketball Performance Collective (BPC) 2027",
-      place: ["콜럼버스, 오하이오", "Columbus, OH"],
-      program: ["여자 대학농구 파이널포 주말에 맞춰 개최 예정. 4월 2–4일은 경기 일정이며 BPC 행사일·장소·등록은 미정.", "Planned around the women’s Final Four. April 2–4 are tournament dates. The BPC date, venue and registration are pending."],
-      question: ["농구팀 의료진과 퍼포먼스 코치가 출전 가능 여부를 어떻게 합의하나요?", "How do basketball medical and performance staff agree on player availability?"],
-      url: "https://basketballperformancecollective.com/events/2027/"
-    },
-    {
-      start: "2027-04-03",
-      region: "kr",
-      kind: "conference",
-      name: ["대한정형외과 스포츠의학회 제48차 춘계학술대회", "Korean Orthopaedic Society for Sports Medicine · 48th Spring Meeting"],
-      place: ["서울 · SETEC 컨벤션홀", "Seoul · SETEC Convention Hall"],
-      program: ["개최일과 장소 공개. 세부 프로그램은 추후 확인.", "Date and venue announced. Session details pending."],
-      question: ["수술 후 복귀 소견에 코치가 바로 쓸 수 있는 제한 사항도 적히나요?", "Do postoperative reports specify restrictions a coach can apply at practice?"],
-      url: "https://www.kossm.or.kr/zevent/view.html?num=108"
     },
     {
       start: "2027-05-03",
@@ -153,6 +131,17 @@ const dlyEventData = {
       programUrl: "https://www.cscca.org/content.aspx?club_id=408309&module_id=642925&page_id=22"
     },
     {
+      start: "2027-05-11",
+      region: "ca",
+      kind: "conference",
+      end: "2027-05-13",
+      name: "SPIN Summit · Canadian Sport Institute Ontario",
+      place: ["캐나다 나이아가라, 온타리오", "Niagara, ON, Canada"],
+      program: ["응용 스포츠과학·스포츠의학·기술 분야의 실무자 모임. 주요 주제에 건강과 경기력 회복이 포함됩니다.", "A meeting for applied sport science, sports medicine and technology practitioners. Focus areas include return to health and performance."],
+      question: ["의학적으로 복귀한 뒤 경기력이 회복될 때까지 누가 어떤 지표를 추적하나요?", "After medical clearance, who tracks progress back to performance and which measures do they use?"],
+      url: "https://csiontario.ca/events/spin-summit-2027/"
+    },
+    {
       start: "2027-05-13",
       region: "us",
       kind: "conference",
@@ -162,6 +151,16 @@ const dlyEventData = {
       program: ["대학 선수 트레이너 대상. 평가·재활 사례와 실습 발표를 모집 중이며 세부 프로그램은 미정.", "The society is inviting college athletic trainers to submit cases and demonstrations on evaluation and rehab. Program pending."],
       question: ["원정에 다른 트레이너가 동행하면 복귀 계획을 어디서 이어받나요?", "How does a traveling athletic trainer pick up a return plan from another staff member?"],
       url: "https://www.collegeathletictrainer.org/spring-symposium-pre-conference-info"
+    },
+    {
+      start: "2027-06",
+      region: "us",
+      kind: "conference",
+      name: "Sportsmith · Rehabilitation & Injury Prevention, Los Angeles",
+      place: ["로스앤젤레스 · Intuit Dome", "Los Angeles · Intuit Dome"],
+      program: ["재활·부상 예방 컨퍼런스. 6월 개최와 장소 공개. 정확한 날짜는 미정.", "Rehabilitation and injury prevention conference. June and the venue are listed. Exact dates pending."],
+      question: ["개별 재활에서 팀 훈련으로 넘어가는 날에는 어떤 검사를 다시 하나요?", "Which tests are repeated when a player moves from individual rehab to team practice?"],
+      url: "https://www.sportsmith.co/events/"
     },
     {
       start: "2027-06-01",
@@ -175,14 +174,14 @@ const dlyEventData = {
       url: "https://acsm.org/events-general/annual-meeting/"
     },
     {
-      start: "2027-06",
-      region: "us",
+      start: "2027-06-11",
+      region: "uk",
       kind: "conference",
-      name: "Sportsmith · Rehabilitation & Injury Prevention, Los Angeles",
-      place: ["로스앤젤레스 · Intuit Dome", "Los Angeles · Intuit Dome"],
-      program: ["재활·부상 예방 컨퍼런스. 6월 개최와 장소 공개. 정확한 날짜는 미정.", "Rehabilitation and injury prevention conference. June and the venue are listed. Exact dates pending."],
-      question: ["개별 재활에서 팀 훈련으로 넘어가는 날에는 어떤 검사를 다시 하나요?", "Which tests are repeated when a player moves from individual rehab to team practice?"],
-      url: "https://www.sportsmith.co/events/"
+      name: "IUSCA International Conference on Strength and Conditioning",
+      place: ["영국 리즈 · 리즈베켓대", "Leeds, UK · Leeds Beckett University"],
+      program: ["리즈베켓대 카네기 스포츠스쿨에서 열리는 근력·체력 훈련 학회. 연사와 세부 프로그램, 조기 등록은 추후 공지.", "Hosted at the Carnegie School of Sport. Speakers, the session schedule and early registration details are pending."],
+      question: ["대학팀에서 체력 코치와 재활 담당자가 한 선수의 훈련 계획을 어떻게 함께 수정하나요?", "How do strength and rehab staff at a university update a player’s training plan together?"],
+      url: "https://www.iusca.org/post/date-announced-for-the-iusca-international-conference-on-strength-and-conditioning-2027"
     },
     {
       start: "2027-06-21",
@@ -196,16 +195,6 @@ const dlyEventData = {
       url: "https://www.nata.org/expo"
     },
     {
-      start: "2027-07-04",
-      region: "kr",
-      kind: "conference",
-      name: ["대한정형외과 스포츠의학회 제5차 스포츠 손상 심포지엄", "Korean Orthopaedic Society for Sports Medicine · 5th Sports Injury Symposium"],
-      place: ["광주 · 김대중컨벤션센터", "Gwangju · Kimdaejung Convention Center"],
-      program: ["개최일과 장소 공개. 세부 프로그램은 추후 확인.", "Date and venue announced. Session details pending."],
-      question: ["재손상 위험 때문에 훈련 계획을 바꿀 때 누가 변경 사유를 남기나요?", "Who records why the team changed training in response to reinjury risk?"],
-      url: "https://www.kossm.or.kr/zevent/view.html?num=109"
-    },
-    {
       start: "2027-07-07",
       region: "us",
       kind: "conference",
@@ -217,14 +206,15 @@ const dlyEventData = {
       url: "https://www.nsca.com/events/conferences/NSCAcon/"
     },
     {
-      start: "2027-09",
-      region: "nl",
+      start: "2027-09-10",
+      region: "uk",
       kind: "conference",
-      name: "Sportsmith · Applied Sports Science Conference",
-      place: ["암스테르담 · 요한 크라위프 아레나", "Amsterdam · Johan Cruijff ArenA"],
-      program: ["응용 스포츠과학 컨퍼런스. 9월 개최와 장소 공개. 정확한 날짜는 미정.", "Applied sports science conference. September and the venue are listed. Exact dates pending."],
-      question: ["경기에서 요구되는 움직임을 복귀 선수의 주간 훈련 목표로 어떻게 바꾸나요?", "How do match demands translate into weekly training targets for a returning player?"],
-      url: "https://www.sportsmith.co/events/"
+      end: "2027-09-12",
+      name: "UKSCA Annual Conference",
+      place: ["영국 노팅엄 · East Midlands Conference Centre", "Nottingham, UK · East Midlands Conference Centre"],
+      program: ["10일에는 전문 세미나와 실습 워크숍, 11–12일에는 재활과 퍼포먼스 분야를 아우르는 근력·체력 코치 학회가 열립니다.", "Specialist seminars and workshops on September 10 precede the September 11–12 conference for strength and conditioning practitioners across rehab and performance."],
+      question: ["재활 단계가 바뀔 때 코치는 어느 기록을 근거로 다음 세션의 중량과 반복 수를 정하나요?", "When a rehab stage changes, which record guides the coach’s choice of load and reps for the next session?"],
+      url: "https://uksca.org.uk/conference"
     },
     {
       start: "2027-09-17",
@@ -237,36 +227,15 @@ const dlyEventData = {
       url: "https://medschool.cuanschutz.edu/orthopedics/clinical-services/sports-medicine/news-and-events/cu-sports-medicine-fall-symposium/save-the-date-2027-cu-sports-medicine-fall-symposium"
     },
     {
-      start: "2026-12-12",
-      region: "kr",
+      start: "2027-11-05",
+      region: "au",
       kind: "conference",
-      name: ["제7회 Annual Athletic Conference · AAC7", "7th Annual Athletic Conference · AAC7"],
-      place: ["서울 · 세종대 대양AI센터", "Seoul · Sejong University"],
-      program: ["RTP 과정에서 부하관리를 이어가는 방법과 ACL 손상 선수의 복귀 준비도 세션.", "Sessions covered continuity in training load management through RTP and readiness after ACL injury."],
-      question: ["재활과 팀 훈련 사이에서 부하 기록이 가장 자주 끊기는 시점은 언제인가요?", "Where does the load history most often break down between rehab and team training?"],
-      url: "https://event-us.kr/sjs/event/137791",
-      programUrl: "https://rkata.co.kr/uploaded/webedit/2610/81b33a978d061b4bcb57daf5421b3dcdf397027b.jpg"
-    },
-    {
-      start: "2026-12-11",
-      region: "kr",
-      kind: "vendor",
-      name: "Catapult Korea · The End of Data Overload",
-      place: ["한국 · 레이어 로스터리 바", "Korea · Layer Roastery Bar"],
-      program: ["참석 후기에서 계획한 부하와 GPS로 측정한 실제 부하, 선수의 주관적 운동 강도를 함께 짚었습니다.", "An attendee recap discusses planned load, actual GPS load and the athlete’s perceived exertion."],
-      question: ["GPS 수치와 선수가 느낀 강도가 다르면 다음 훈련에 무엇을 반영하나요?", "When GPS load and perceived effort differ, what changes in the next session?"],
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7538604217343750144/"
-    },
-    {
-      start: "2026-12-06",
-      region: "kr",
-      kind: "conference",
-      name: ["대한선수트레이너협회 제60차 정기 심포지엄", "Korea Athletic Trainers’ Association · 60th Symposium"],
-      place: ["서울 · 올림픽파크텔", "Seoul · Olympic Parktel"],
-      program: ["회복·준비도 데이터 활용과 재활에서 퍼포먼스까지 이어지는 부하 설계를 다뤘습니다.", "Sessions covered readiness and recovery data and load planning across rehab and performance."],
-      question: ["아침 준비도 검사로 바꾼 훈련 계획을 코치가 어디에서 보나요?", "Where can the coach see a plan revised after the morning readiness check?"],
-      url: "https://rkata.or.kr/edu/association.php",
-      programUrl: "https://rkata.or.kr/uploaded/webedit/2611/9fd3ef248a1d3bffa9002db08d67fb4bbaa96f54.jpg"
+      end: "2027-11-06",
+      name: "ASCA International Conference on Applied Strength & Conditioning",
+      place: ["호주 브리즈번 · Brisbane Convention and Exhibition Centre", "Brisbane, Australia · Brisbane Convention and Exhibition Centre"],
+      program: ["호주 근력·체력 협회가 일정과 장소를 발표했습니다. 2027년 세부 프로그램은 추후 공지입니다.", "The Australian Strength and Conditioning Association has announced the dates and venue. The 2027 program is pending."],
+      question: ["부상 전 훈련 부하와 복귀 첫 주 훈련량을 비교할 때 어떤 기록을 쓰나요?", "Which records do coaches use to compare pre-injury training load with the first week back?"],
+      url: "https://www.strengthandconditioning.org/international-conference/"
     },
     {
       start: "2026-11-14",
@@ -311,16 +280,6 @@ const dlyEventData = {
       question: ["현장 대응 뒤 의료진과 코치 사이에서 인계할 항목은 누가 정하나요?", "After an incident, who decides what medical staff should hand over to the coach?"],
       url: "https://www.cedars-sinai.org/newsroom/emergency-care-in-sport-conference-targets-athlete-safety-preparation/",
       programUrl: "https://piedmont.cloud-cme.com/Assets/Piedmont/Activities/20333/UPDATED%202026%20ECS%20CONFERENCE%20SCHEDULE%202.16.26.pdf"
-    },
-    {
-      start: "2026-04-11",
-      region: "kr",
-      kind: "conference",
-      name: ["명지병원 스포츠의학 최신지견 심포지엄", "Myongji Hospital Sports Medicine Symposium"],
-      place: ["고양 · 명지병원", "Goyang · Myongji Hospital"],
-      program: ["ACL 재건 후 기능 회복과 재활 데이터 수집, 측정에서 처방·추적까지 연결하는 방법을 다뤘습니다.", "Topics included functional recovery after ACL reconstruction, rehab data collection and follow-up after testing and prescription."],
-      question: ["병원 재검사 결과가 팀의 주간 복귀 계획에 언제 반영되나요?", "When does the team update its weekly return plan after a hospital reassessment?"],
-      url: "https://mjh.sportrium.net/"
     },
     {
       start: "2026-04-04",
