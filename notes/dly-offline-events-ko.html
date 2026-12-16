@@ -7,6 +7,9 @@
     <title>DLY · Offline Events | Seokhee Lee</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=profile-notes">
+    <link rel="stylesheet" href="dly-offline-events.css">
+    <script defer src="dly-event-data.js"></script>
+    <script defer src="dly-offline-events.js"></script>
     <style>
       main { word-break: keep-all; overflow-wrap: anywhere; }
       section { scroll-margin-top: 1.5rem; }
@@ -29,7 +32,7 @@
           <p class="guide-kicker">01 · 현재 집중</p>
           <h2 id="conferences-heading" lang="en">Conferences &amp; Exhibitions</h2>
           <ul class="guide-list">
-            <li>스포츠과학·퍼포먼스·재활 컨퍼런스, Catapult·VALD 같은 데이터 공급사의 세미나, 대학·프로 구단 실무자 워크숍을 살펴봅니다.</li>
+            <li>스포츠과학·퍼포먼스·재활 컨퍼런스, Catapult·VALD 같은 데이터 공급사의 세미나, 대학·프로 구단 실무자 워크숍을 살펴봅니다. <a href="#event-list">행사 목록 보기 ↓</a></li>
             <li>발표 주제와 참석자를 미리 살펴보고, 복귀 선수의 훈련 참여 범위를 정하는 데 관여하는 사람과 만날 시간을 잡습니다.</li>
             <li>현장에서는 GPS 기록, 검사 결과, 스태프의 관찰을 어떻게 함께 보고 코치에게 무엇을 전달하는지 듣습니다.</li>
           </ul>
@@ -55,6 +58,61 @@
         <section class="guide-offer" aria-labelledby="next-step">
           <h2 id="next-step">현장 대화에서 유료 파일럿까지</h2>
           <p>다음 만남에서 누구와 어떤 복귀 사례를 다시 볼지 정합니다. 팀이 하던 일을 파악한 뒤 그 업무에 맞는 예제를 보여줍니다. 함께 시험할 업무와 데이터 접근 범위가 정해지면 유료 파일럿을 제안합니다.</p>
+        </section>
+        <section id="event-list" aria-labelledby="events-heading">
+          <div class="event-intro">
+            <h2 id="events-heading">오프라인 행사 목록</h2>
+            <a href="dly-offline-events-en.html#event-list" hreflang="en" lang="en">English</a>
+          </div>
+          <p class="event-note"><span id="event-date"></span>현지 날짜 기준입니다. 행사명을 누르면 원문이 열립니다. 참가 자격과 잔여석은 주최 측에서 확인해 주세요.</p>
+          <form id="event-filters" hidden>
+            <label>일정
+              <select name="period">
+                <option value="">전체 일정</option>
+                <option value="dated">날짜 확정</option>
+                <option value="pending">날짜 미정</option>
+                <option value="past">지난 회차</option>
+              </select>
+            </label>
+            <label>지역
+              <select name="region">
+                <option value="">전체 지역</option>
+                <option value="kr">한국</option>
+                <option value="us">미국</option>
+                <option value="uk">영국</option>
+                <option value="nl">네덜란드</option>
+              </select>
+            </label>
+            <label>유형
+              <select name="kind">
+                <option value="">전체 유형</option>
+                <option value="conference">학회·컨퍼런스·교육</option>
+                <option value="vendor">데이터 공급사</option>
+                <option value="team">대학·프로 구단</option>
+              </select>
+            </label>
+            <label>키워드
+              <input type="search" name="keyword" placeholder="농구, ACL, VALD 등">
+            </label>
+          </form>
+          <div class="event-actions">
+            <span id="event-count" role="status"></span>
+            <button type="reset" form="event-filters" hidden>초기화</button>
+            <button id="event-csv" type="button" hidden>CSV 저장</button>
+          </div>
+          <noscript><p>행사표를 보려면 자바스크립트를 켜 주세요. <a href="dly-event-data.js">전체 자료</a></p></noscript>
+          <table aria-labelledby="events-heading" hidden>
+            <thead>
+              <tr>
+                <th scope="col">일정 · 장소</th>
+                <th scope="col">행사 · 원문<span class="compact-head"> · 공개 내용</span></th>
+                <th scope="col">공개 내용</th>
+                <th scope="col">DLY가 물어볼 질문</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="event-back"><a href="#event-list">목록 맨 위로 ↑</a> · <a href="#conferences-exhibitions">행사 선정 기준</a></p>
         </section>
         <p><a href="terra-dly-gtm-ko.html#offline-events">Terra의 오프라인 사례</a> · <a href="2026-12-08-terra-api-dly-benchmark-ko.html#gtm">03 · GTM 비교표</a></p>
       </main>

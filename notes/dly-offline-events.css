@@ -1,0 +1,113 @@
+.site-shell { max-width: 68rem; }
+.site-shell > header,
+.profile-note > :not(#event-list) {
+  max-width: calc(var(--measure) - 3rem);
+  margin-inline: auto;
+}
+
+#event-list {
+  --line: color-mix(in srgb, var(--muted) 35%, transparent);
+  margin: 3rem 0 2rem;
+  padding-block: 1.4rem 1rem;
+  border-block: 1px solid var(--line);
+  font-size: .93rem;
+  line-height: 1.55;
+}
+#event-list [hidden] { display: none; }
+#event-list a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 60%, transparent); }
+#event-list a:hover { text-decoration-color: currentColor; }
+.event-intro, .event-actions {
+  display: flex;
+  gap: .5rem .9rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+#event-list h2 { margin: 0 auto 0 0; font-size: 1.55rem; }
+.event-note, .event-actions, #event-filters, #event-list thead, .event-back, .event-intro > a {
+  font: .84rem/1.55 system-ui, sans-serif;
+  color: var(--muted);
+}
+.event-note { margin: .5rem 0 1.15rem; }
+#event-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.45fr 1.55fr;
+  gap: .65rem;
+}
+#event-filters label { min-width: 0; }
+#event-filters :is(select, input) {
+  display: block;
+  width: 100%;
+  height: 2.35rem;
+  margin-top: .25rem;
+  padding: 0 .5rem;
+  font: inherit;
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: #0e2336;
+}
+#event-filters input::placeholder { color: var(--muted); }
+#event-list :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.event-actions { margin: 1rem 0 .65rem; }
+.event-actions button {
+  padding: 0;
+  font: inherit;
+  background: transparent;
+  color: var(--link);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.event-actions button:disabled { opacity: .45; cursor: default; }
+#event-count { margin-right: auto; color: var(--foreground); }
+#event-list table { table-layout: fixed; border-top: 1px solid var(--line); }
+#event-list th { width: 28%; font-weight: 500; }
+#event-list th:first-child { width: 18%; }
+#event-list th:nth-child(2) { width: 26%; }
+#event-list :is(th, td) { padding: .9rem .6rem; }
+#event-list th { padding-block: .58rem; }
+#event-list :is(th, td):first-child { padding-left: 0; }
+#event-list :is(th, td):last-child { padding-right: 0; }
+#event-list tbody tr:hover { background: #0b1e2f; }
+#event-list td:last-child { color: #c9d8e7; }
+.event-link { font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.place, .event-kind, .when, .past, .pending, .more, .question-label {
+  display: block;
+  font: .81rem/1.5 system-ui, sans-serif;
+  color: var(--muted);
+  margin-top: .28rem;
+}
+.when { font-size: .84rem; font-variant-numeric: tabular-nums; color: var(--foreground); margin: 0; }
+.pending { color: #e4c390; }
+.more { display: inline-block; margin: 0 0 0 .4rem; color: var(--link); }
+.question-label, .compact-head { display: none; }
+.event-back { margin: 1rem 0 0; }
+@media (max-width: 49rem) {
+  #event-filters { grid-template-columns: 1fr 1fr; }
+  #event-list table, #event-list thead, #event-list tbody { display: block; }
+  #event-list tr {
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    column-gap: .9rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  #event-list thead tr { padding-block: .5rem; }
+  #event-list tr :is(th, td) { border: 0; padding: 0; }
+  #event-list thead tr th:nth-child(-n+2) { width: auto; }
+  #event-list tr > :first-child { grid-row: 1 / 4; }
+  #event-list th:nth-child(n+3) { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
+  #event-list td:nth-child(n+3) { grid-column: 2; margin-top: .45rem; }
+  .compact-head { display: inline; }
+  .question-label { display: inline; margin-right: .45rem; color: var(--focus); font-weight: 600; }
+  .event-kind { margin-top: .15rem; }
+}
+@media (max-width: 29rem) {
+  .site-shell { padding-inline: 1rem; }
+  #event-list tr { grid-template-columns: 28% minmax(0, 1fr); gap: 0 .65rem; }
+  #event-list { font-size: .89rem; }
+  .when, .place, .pending, .past { font-size: .77rem; }
+  #event-count { flex-basis: 100%; }
+  .event-actions { margin-block: .9rem; }
+}
