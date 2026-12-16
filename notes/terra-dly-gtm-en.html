@@ -8,7 +8,9 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=profile-notes">
     <style>
-      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+      h2, .guide-list li[id] { scroll-margin-top: 1.5rem; }
+      h2 { margin-bottom: 0.5rem; }
+      .guide-list ul { margin-top: .5rem; padding-inline-start: 1.25rem; }
     </style>
   </head>
   <body>
@@ -20,50 +22,68 @@
         <section aria-labelledby="buying-roles">
           <h2 id="buying-roles">Buying Roles</h2>
           <ul class="guide-list">
-            <li><strong>User</strong> · <a href="https://tryterra.co/customers/levels">Levels</a> developers integrated wearable data into their app.</li>
-            <li><strong>Decision Maker</strong> · The final purchase approver is undisclosed. <a href="https://tryterra.co/blog/startup-spotlight-driftline-3bca92276372">Driftline’s co-founder and CTO</a> compared direct integrations with Terra.</li>
-            <li><strong>Budget Owner</strong> · Neither case identifies who controlled the budget.</li>
+            <li id="user"><strong>User</strong> · The <a href="https://tryterra.co/customers/levels">Levels</a> team used Terra’s API to show wearable sleep and activity data alongside glucose trends in its app.</li>
+            <li id="decision-maker"><strong>Decision Maker</strong> · <a href="https://tryterra.co/blog/startup-spotlight-driftline-3bca92276372">Driftline’s co-founder and CTO</a> described the cost and effort of maintaining separate device integrations. The interview does not identify the final approver.</li>
+            <li id="budget-owner"><strong>Budget Owner</strong> · Neither the Levels story nor the Driftline interview names the person responsible for the subscription budget.</li>
           </ul>
         </section>
         <section aria-labelledby="acquisition-channels">
           <h2 id="acquisition-channels">Acquisition Channels</h2>
+          <p>These examples document how Terra reaches potential customers. The sources do not report paid conversion rates by channel.</p>
           <ul class="guide-list">
-            <li><strong>Outbound</strong> · Early outreach brought in about 20 developers in roughly a week. <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">Founder interview (2021)</a></li>
-            <li><strong>Inbound</strong> · The <a href="https://news.ycombinator.com/item?id=29118517">Hacker News launch post</a> invited developers to sign up and get API keys.</li>
-            <li><strong>Referral</strong> · The <a href="https://docs.tryterra.co/changelog/2023/2023-november-updates">2023 referral program</a> added 250 user slots to the referrer’s plan per new customer.</li>
-            <li><strong>Partner Channel</strong> · New Terra sales through either channel are unconfirmed.
+            <li id="outbound"><strong>Outbound</strong> · The <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">co-founder</a> reported that direct outreach brought in about 20 developers in the first week after launch.</li>
+            <li id="inbound"><strong>Inbound</strong>
               <ul>
-                <li><strong>Device Manufacturers</strong> · <a href="https://pulhydration.com/pages/integrations">PÜL</a> directs developers to the <a href="https://tryterra.co/integrations/pul">Terra API</a> for hydration data from its smart bottle. Direct referrals from wearable manufacturers remain unverified.</li>
-                <li><strong>System Integrators</strong> · <a href="https://www.mindbowser.com/terra-integrations/">Mindbowser</a> integrated Terra into a client’s <a href="https://www.mindbowser.com/portfolio/remote-cardiac-rehab-platform-heart-rate-monitoring-app/">cardiac rehab app</a>.</li>
+                <li id="content-marketing"><strong>Content Marketing</strong> · Terra interviews health founders and investors on <a href="https://tryterra.co/podcast">Iron Foundry</a>, distributes episodes on YouTube and Spotify, and offers email updates.</li>
+                <li id="product-launches"><strong>Product Launches</strong> · Terra shared signup instructions on <a href="https://news.ycombinator.com/item?id=29118517">Hacker News</a> and a demo and access link on <a href="https://www.ycombinator.com/launches/ZgG-health-predictions-show-your-users-their-biological-age">Launch YC</a>. Its co-founder reported that hundreds of apps tried Terra on its <a href="https://tryterra.co/blog/runner-up-product-of-the-year-2021-in-product-hunt-2751f72e2734">Product Hunt launch</a> day.</li>
+                <li id="developer-relations"><strong>Developer Relations</strong> · Terra answered a prospective customer’s Apple Health question in its <a href="https://tryterra.co/community/how-do-credits-work-and-can-i-get-apple-health-data-without-my-own-ios-app">developer community</a>. Developers can run the <a href="https://tryterra.co/examples/terra-panel">Terra Panel example</a> on synthetic data without API credentials.</li>
+              </ul>
+            </li>
+            <li id="referral"><strong>Referral</strong> · A <a href="https://docs.tryterra.co/changelog/2023/2023-november-updates">2023 release note</a> announced an extra 250 user slots on the referrer’s plan for each new customer referred.</li>
+            <li id="partner-channel"><strong>Partner Channel</strong> · Neither example establishes that the introduction or integration led to a new Terra contract.
+              <ul>
+                <li id="device-manufacturers"><strong>Device Manufacturers</strong> · <a href="https://pulhydration.com/pages/integrations">PÜL</a> directs developers who want to connect smart bottle hydration data to their apps to <a href="https://tryterra.co/integrations/pul">Terra’s integration guide</a>.</li>
+                <li id="system-integrators"><strong>System Integrators</strong> · <a href="https://www.mindbowser.com/terra-integrations/">Mindbowser</a> integrated Terra’s API into a client’s <a href="https://www.mindbowser.com/portfolio/remote-cardiac-rehab-platform-heart-rate-monitoring-app/">remote cardiac rehabilitation app</a> to standardize heart rate data from different monitors.</li>
               </ul>
             </li>
             <li id="offline-events"><strong>Offline Events</strong> · Terra meets potential customers at industry conferences and events it hosts. Paid conversions by event are unverified.
               <ul>
-                <li><strong>Conferences &amp; Exhibitions</strong> · For <a href="https://tryterra.co/blog/5-lessons-HLTH-success">HLTH 2024</a>, Terra researched attendees and arranged face-to-face meetings in advance. Visitors connected their own wearables at the booth to join a step challenge built with Terra’s API.</li>
-                <li><strong>Side Events</strong> · During <a href="https://partiful.com/e/LqkM4CTPer8FmACb5okt">HLTH 2025</a>, Terra invited founders and executives to a <a href="https://www.linkedin.com/posts/annemarietilton_oura-hlth-activity-7386843730567335936-B3N7">fireside chat with Oura’s director of clinical outcomes research</a> and a private breakfast.</li>
-                <li><strong>Community Events</strong> · Terra runs the <a href="https://partiful.com/e/KZCTYLoyy3uE3HhIpVDB">Athlete Research Club</a> in London. At one session, the team connected participants’ wearables to <a href="https://www.linkedin.com/posts/alistair-brownlee_healthdata-fitness-atheleteresearchclub-activity-7399858415403151360-5MNR">test two exercise scores under development</a>.</li>
+                <li id="conferences-exhibitions"><strong>Conferences &amp; Exhibitions</strong> · For <a href="https://tryterra.co/blog/5-lessons-HLTH-success">HLTH 2024</a>, Terra researched attendees and arranged face-to-face meetings in advance. Visitors connected their own wearables at the booth to join a step challenge built with Terra’s API.</li>
+                <li id="side-events"><strong>Side Events</strong> · During <a href="https://partiful.com/e/LqkM4CTPer8FmACb5okt">HLTH 2025</a>, Terra invited founders and executives to a <a href="https://www.linkedin.com/posts/annemarietilton_oura-hlth-activity-7386843730567335936-B3N7">fireside chat with Oura’s director of clinical outcomes research</a> and a private breakfast.</li>
+                <li id="community-events"><strong>Community Events</strong> · Terra runs the <a href="https://partiful.com/e/KZCTYLoyy3uE3HhIpVDB">Athlete Research Club</a> in London. At one session, the team connected participants’ wearables to <a href="https://www.linkedin.com/posts/alistair-brownlee_healthdata-fitness-atheleteresearchclub-activity-7399858415403151360-5MNR">test two exercise scores under development</a>.</li>
               </ul>
             </li>
-            <li><strong>Paid Acquisition</strong> · Paid ads are unverified. Terra sponsored a <a href="https://hackharvard-2023.devpost.com/">HackHarvard 2023</a> prize for projects using its API.</li>
+            <li id="paid-acquisition"><strong>Paid Acquisition</strong>
+              <ul>
+                <li id="paid-advertising"><strong>Paid Advertising</strong> · Terra lists <a href="https://tryterra.co/privacy/subprocessors">Google Ads</a> for business advertising and lead tracking. The disclosure gives no campaign spend or contract count.</li>
+                <li id="sponsorships"><strong>Sponsorships</strong> · Terra was a gold sponsor at <a href="https://tryterra.co/blog/ic-hack-2023-e0d22b583564">IC Hack 2023</a> and sponsored prizes for projects using its API at <a href="https://hackharvard-2023.devpost.com/">HackHarvard 2023</a>.</li>
+              </ul>
+            </li>
           </ul>
         </section>
         <section aria-labelledby="sales-motion">
           <h2 id="sales-motion">Sales Motion</h2>
           <ul class="guide-list">
-            <li><strong>Self-serve</strong> · Customers <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">start a subscription through the dashboard</a>.</li>
-            <li><strong>Sales-led</strong> · An <a href="https://tryterra.co/community/how-much-does-terra-s-enterprise-plan-cost-and-does-it-include-a-baa">Enterprise representative</a> tailors a plan to the customer’s use case.</li>
+            <li id="self-serve"><strong>Self-serve</strong> · Customers enter company details, select Quick Start and add billing details during <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">account setup</a>.</li>
+            <li id="sales-led"><strong>Sales-led</strong> · <a href="https://tryterra.co/community/signing-up-redirects-me-to-the-homepage-how-do-i-get-my-api-keys">Selecting Enterprise</a> sends an inquiry to sales. A representative works with the customer on the terms of the plan.</li>
           </ul>
         </section>
         <section aria-labelledby="sales-pipeline">
           <h2 id="sales-pipeline">Sales Pipeline</h2>
+          <p>The six stages below organize the public evidence for comparison. Terra has not published its internal sales stages or their sequence.</p>
           <ul class="guide-list">
-            <li><strong>Direct purchase</strong> · The <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">account guide</a> takes customers through account creation, company details, plan selection and billing details. API keys become available after account setup.</li>
-            <li><strong>Purchase through a representative</strong> · After an <a href="https://tryterra.co/community/how-much-does-terra-s-enterprise-plan-cost-and-does-it-include-a-baa">Enterprise inquiry</a>, a growth team member discusses the use case before setting up a tailored plan. The public guidance gives neither an internal sales stage definition nor a proposal-to-contract timeline.</li>
-          </ul>
-          <h3 id="procurement">Procurement</h3>
-          <ul class="guide-list">
-            <li><strong>Purchase review materials</strong> · Customers can request <a href="https://tryterra.co/community/where-can-i-get-terra-s-soc-2-report-and-security-documentation">security due-diligence documents</a>. Terra says it completes individual security questionnaires for customers on Enterprise agreements. Report access conditions are covered in <a href="terra-trust-legal-en.html#security-compliance">Security &amp; Compliance</a>.</li>
-            <li><strong>Orders and customer approvals</strong> · The <a href="https://tryterra.co/terms-of-service">Terms of Service</a> define an order as purchasing a subscription on Terra’s website. The reviewed sources do not identify customer-specific budget approvers, vendor registration steps or approval sequences.</li>
+            <li id="lead-qualification"><strong>Lead Qualification</strong> · The <a href="https://tryterra.co/enterprise/contact">Enterprise inquiry form</a> asks for the company, expected user count, referral source and planned product. Terra does not disclose how it scores inquiries.</li>
+            <li id="discovery"><strong>Discovery</strong> · According to <a href="https://tryterra.co/community/how-much-does-terra-s-enterprise-plan-cost-and-does-it-include-a-baa">Terra’s support team</a>, a growth team member discusses the customer’s intended use in detail before configuring a plan.</li>
+            <li id="evaluation-trial"><strong>Evaluation &amp; Trial</strong>
+              <ul>
+                <li id="demo"><strong>Demo</strong> · When a team asked about automating manual uploads, Terra <a href="https://tryterra.co/community/trial">offered a live one-on-one demo</a> after an inquiry form submission.</li>
+                <li id="technical-evaluation"><strong>Technical Evaluation</strong> · The <a href="https://www.ycombinator.com/companies/terra-api/jobs/R0hx4lm-forward-deployed-engineer">Forward Deployed Engineer role</a> includes checking data model fit, estimating API call volume and defining an integration timeline during sales.</li>
+                <li id="startup-accelerator"><strong>Startup Accelerator</strong> · <a href="https://tryterra.co/startup-accelerator">Selected startups</a> register a card and receive up to $100,000 in API credits for up to six months. Quick Start billing continues when credits run out or the period ends.</li>
+              </ul>
+            </li>
+            <li id="proposal"><strong>Proposal</strong> · The <a href="https://tryterra.co/pricing">Enterprise offering</a> allows for usage-based proposals with custom integrations and service-level agreements. Individual customer quotes are private.</li>
+            <li id="procurement"><strong>Procurement</strong> · Customers can request <a href="https://tryterra.co/community/where-can-i-get-terra-s-soc-2-report-and-security-documentation">security review materials</a>. Terra also completes security questionnaires for customers on Enterprise agreements. See <a href="terra-trust-legal-en.html#security-compliance">11 · Security &amp; Compliance</a> for report access conditions.</li>
+            <li id="closing"><strong>Closing</strong> · Quick Start customers <a href="https://tryterra.co/terms-of-service">purchase a subscription online</a> and may <a href="https://tryterra.co/community/how-does-terra-s-30-day-money-back-guarantee-work">request a refund of the initial payment within 30 days</a>. For enterprise sales, Terra reports <a href="https://tryterra.co/careers">closing a Fortune 500 customer</a>.</li>
           </ul>
         </section>
         <p><a href="2026-12-08-terra-api-dly-benchmark-en.html#gtm">Back to the GTM row</a></p>

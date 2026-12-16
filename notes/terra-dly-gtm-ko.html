@@ -8,7 +8,9 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=profile-notes">
     <style>
-      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+      h2, .guide-list li[id] { scroll-margin-top: 1.5rem; }
+      h2 { margin-bottom: 0.5rem; }
+      .guide-list ul { margin-top: .5rem; padding-inline-start: 1.25rem; }
     </style>
   </head>
   <body>
@@ -20,50 +22,68 @@
         <section aria-labelledby="buying-roles">
           <h2 id="buying-roles" lang="en">Buying Roles</h2>
           <ul class="guide-list">
-            <li><strong>User</strong> · <a href="https://tryterra.co/customers/levels">Levels</a> 개발팀이 웨어러블 데이터를 앱에 연동했다.</li>
-            <li><strong>Decision Maker</strong> · 최종 구매 승인자는 미확인. <a href="https://tryterra.co/blog/startup-spotlight-driftline-3bca92276372">Driftline 공동창업자 겸 CTO</a>가 기기별 직접 연동과 Terra를 비교했다.</li>
-            <li><strong>Budget Owner</strong> · 두 사례 모두 예산 책임자를 밝히지 않았다.</li>
+            <li id="user"><strong lang="en">User</strong> · <a href="https://tryterra.co/customers/levels">Levels</a> 개발팀은 Terra API로 웨어러블의 수면·활동 기록을 앱에 연결해 혈당 변화와 함께 보여준다.</li>
+            <li id="decision-maker"><strong lang="en">Decision Maker</strong> · <a href="https://tryterra.co/blog/startup-spotlight-driftline-3bca92276372">Driftline 공동창업자 겸 CTO</a>는 기기별 연동을 직접 유지하는 데 드는 시간과 비용을 설명했다. 최종 구매 승인자는 공개하지 않았다.</li>
+            <li id="budget-owner"><strong lang="en">Budget Owner</strong> · Levels와 Driftline 사례 모두 구독 예산을 누가 관리했는지 밝히지 않았다.</li>
           </ul>
         </section>
         <section aria-labelledby="acquisition-channels">
           <h2 id="acquisition-channels" lang="en">Acquisition Channels</h2>
+          <p>공개 자료에서 확인한 여섯 가지 고객 유입 경로다. 경로별 유료 전환율은 공개되지 않았다.</p>
           <ul class="guide-list">
-            <li><strong>Outbound</strong> · 출시 초기에 앱 개발자에게 직접 연락해 약 일주일 만에 개발자 20여 명을 확보했다. <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">창업자 인터뷰(2021)</a></li>
-            <li><strong>Inbound</strong> · <a href="https://news.ycombinator.com/item?id=29118517">Hacker News 출시 글</a>에서 가입과 API 키 발급 방법을 안내했다.</li>
-            <li><strong>Referral</strong> · 신규 고객 한 곳을 소개할 때마다 추천인의 플랜 사용자 한도를 250명 늘려 줬다. <a href="https://docs.tryterra.co/changelog/2023/2023-november-updates">2023년 공지</a></li>
-            <li><strong>Partner Channel</strong> · 두 경로 모두 Terra의 신규 계약 여부는 미확인.
+            <li id="outbound"><strong lang="en">Outbound</strong> · <a href="https://insider.fitt.co/startup-qa-health-and-fitness-apis-with-terra-ceo-kyriakos-eleftheriou/">창업자 인터뷰</a>에 따르면 출시 직후 앱 개발자에게 직접 연락해 약 일주일 만에 개발자 20여 명을 확보했다.</li>
+            <li id="inbound"><strong lang="en">Inbound</strong>
               <ul>
-                <li><strong>Device Manufacturers</strong> · <a href="https://pulhydration.com/pages/integrations">PÜL</a>은 스마트 물병의 수분 섭취 데이터를 연동하려는 개발자에게 <a href="https://tryterra.co/integrations/pul">Terra API</a>를 안내한다. 웨어러블 제조사의 직접 소개 사례는 미확인.</li>
-                <li><strong>System Integrators</strong> · <a href="https://www.mindbowser.com/terra-integrations/">Mindbowser</a>가 고객사의 <a href="https://www.mindbowser.com/portfolio/remote-cardiac-rehab-platform-heart-rate-monitoring-app/">심장 재활 앱</a>에 Terra API를 연동했다.</li>
+                <li id="content-marketing"><strong lang="en">Content Marketing</strong> · <a href="https://tryterra.co/podcast">Iron Foundry</a>에서 헬스케어 창업자와 투자자를 인터뷰한다. YouTube와 Spotify에 배포하고 새 에피소드를 이메일로 알린다.</li>
+                <li id="product-launches"><strong lang="en">Product Launches</strong> · <a href="https://news.ycombinator.com/item?id=29118517">Hacker News</a>에 가입 방법을, <a href="https://www.ycombinator.com/launches/ZgG-health-predictions-show-your-users-their-biological-age">Launch YC</a>에 새 기능의 데모와 신청 링크를 올렸다. 창업자에 따르면 <a href="https://tryterra.co/blog/runner-up-product-of-the-year-2021-in-product-hunt-2751f72e2734">Product Hunt 출시</a> 당일 수백 개 앱이 Terra를 시험했다.</li>
+                <li id="developer-relations"><strong lang="en">Developer Relations</strong> · <a href="https://tryterra.co/community/how-do-credits-work-and-can-i-get-apple-health-data-without-my-own-ios-app">개발자 커뮤니티</a>에서 도입을 검토하는 팀의 Apple Health 연동 질문에 답했다. <a href="https://tryterra.co/examples/terra-panel">Terra Panel 예제</a>는 API 키 없이 가상 데이터로 실행해 볼 수 있다.</li>
               </ul>
             </li>
-            <li id="offline-events"><strong>Offline Events</strong> · 외부 컨퍼런스에 참가하고 자체 행사를 열어 잠재 고객을 직접 만난다. 행사별 유료 전환 실적은 미확인.
+            <li id="referral"><strong lang="en">Referral</strong> · <a href="https://docs.tryterra.co/changelog/2023/2023-november-updates">2023년 업데이트</a>에서 신규 고객 한 곳을 추천할 때마다 추천인의 플랜에서 사용자 한도를 250명 늘려 주는 제도를 발표했다.</li>
+            <li id="partner-channel"><strong lang="en">Partner Channel</strong> · 아래 두 사례에서 소개나 연동이 Terra의 신규 계약으로 이어졌는지는 확인되지 않았다.
               <ul>
-                <li><strong>Conferences &amp; Exhibitions</strong> · <a href="https://tryterra.co/blog/5-lessons-HLTH-success">HLTH 2024</a>에서 참가자를 미리 조사해 대면 미팅을 잡았다. 부스 방문자는 자신의 웨어러블을 연결해 Terra API로 만든 걸음 수 챌린지에 참여했다.</li>
-                <li><strong>Side Events</strong> · <a href="https://partiful.com/e/LqkM4CTPer8FmACb5okt">HLTH 2025</a> 기간에 창업자와 경영진을 초청해 <a href="https://www.linkedin.com/posts/annemarietilton_oura-hlth-activity-7386843730567335936-B3N7">Oura 연구 책임자와의 대담</a>과 비공개 조찬을 열었다.</li>
-                <li><strong>Community Events</strong> · 런던에서 <a href="https://partiful.com/e/KZCTYLoyy3uE3HhIpVDB">Athlete Research Club</a>을 정기적으로 열고 참가자의 웨어러블을 연결해 <a href="https://www.linkedin.com/posts/alistair-brownlee_healthdata-fitness-atheleteresearchclub-activity-7399858415403151360-5MNR">개발 중인 운동 지표 두 가지를 시험했다</a>.</li>
+                <li id="device-manufacturers"><strong lang="en">Device Manufacturers</strong> · <a href="https://pulhydration.com/pages/integrations">PÜL</a>은 스마트 물병의 수분 섭취 기록을 앱에 연결하려는 개발자에게 <a href="https://tryterra.co/integrations/pul">Terra 연동 안내서</a>를 소개한다.</li>
+                <li id="system-integrators"><strong lang="en">System Integrators</strong> · <a href="https://www.mindbowser.com/terra-integrations/">Mindbowser</a>는 고객사의 <a href="https://www.mindbowser.com/portfolio/remote-cardiac-rehab-platform-heart-rate-monitoring-app/">원격 심장 재활 앱</a>에 Terra API를 연동해 여러 기기의 심박 데이터를 같은 형식으로 처리했다.</li>
               </ul>
             </li>
-            <li><strong>Paid Acquisition</strong> · 유료 광고 집행은 미확인. <a href="https://hackharvard-2023.devpost.com/">HackHarvard 2023</a>에서 자사 API 사용을 조건으로 경품을 후원했다.</li>
+            <li id="offline-events"><strong lang="en">Offline Events</strong> · 외부 컨퍼런스에 참가하고 자체 행사를 열어 잠재 고객을 직접 만난다. 행사별 계약 건수는 확인되지 않았다.
+              <ul>
+                <li id="conferences-exhibitions"><strong lang="en">Conferences &amp; Exhibitions</strong> · <a href="https://tryterra.co/blog/5-lessons-HLTH-success">HLTH 2024</a>에서 참가자를 미리 조사해 대면 미팅을 잡았다. 부스 방문자는 자신의 웨어러블을 연결해 Terra API로 만든 걸음 수 챌린지에 참여했다.</li>
+                <li id="side-events"><strong lang="en">Side Events</strong> · <a href="https://partiful.com/e/LqkM4CTPer8FmACb5okt">HLTH 2025</a> 기간에 창업자와 경영진을 초청해 <a href="https://www.linkedin.com/posts/annemarietilton_oura-hlth-activity-7386843730567335936-B3N7">Oura 연구 책임자와의 대담</a>과 비공개 조찬을 열었다.</li>
+                <li id="community-events"><strong lang="en">Community Events</strong> · 런던에서 <a href="https://partiful.com/e/KZCTYLoyy3uE3HhIpVDB">Athlete Research Club</a>을 정기적으로 열고 참가자의 웨어러블을 연결해 <a href="https://www.linkedin.com/posts/alistair-brownlee_healthdata-fitness-atheleteresearchclub-activity-7399858415403151360-5MNR">개발 중인 운동 지표 두 가지를 시험했다</a>.</li>
+              </ul>
+            </li>
+            <li id="paid-acquisition"><strong lang="en">Paid Acquisition</strong>
+              <ul>
+                <li id="paid-advertising"><strong lang="en">Paid Advertising</strong> · Terra는 <a href="https://tryterra.co/privacy/subprocessors">Google Ads</a>를 기업 고객 대상 광고와 잠재 고객 추적에 사용한다고 밝혔다. 광고 집행액과 계약 건수는 공개하지 않았다.</li>
+                <li id="sponsorships"><strong lang="en">Sponsorships</strong> · <a href="https://tryterra.co/blog/ic-hack-2023-e0d22b583564">IC Hack 2023</a>에 골드 스폰서로 참여했고, <a href="https://hackharvard-2023.devpost.com/">HackHarvard 2023</a>에서는 Terra API를 사용한 프로젝트에 경품을 후원했다.</li>
+              </ul>
+            </li>
           </ul>
         </section>
         <section aria-labelledby="sales-motion">
           <h2 id="sales-motion" lang="en">Sales Motion</h2>
           <ul class="guide-list">
-            <li><strong>Self-serve</strong> · 고객사가 <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">대시보드에서 직접 구독을 시작</a>한다.</li>
-            <li><strong>Sales-led</strong> · <a href="https://tryterra.co/community/how-much-does-terra-s-enterprise-plan-cost-and-does-it-include-a-baa">Enterprise 담당자</a>가 고객의 사용 목적에 맞춰 플랜을 설계한다.</li>
+            <li id="self-serve"><strong lang="en">Self-serve</strong> · 고객이 <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">가입 과정</a>에서 직접 회사 정보를 입력하고 Quick Start 플랜을 선택해 결제 정보를 등록한다.</li>
+            <li id="sales-led"><strong lang="en">Sales-led</strong> · <a href="https://tryterra.co/community/signing-up-redirects-me-to-the-homepage-how-do-i-get-my-api-keys">Enterprise를 선택하면</a> 영업팀에 상담 요청이 전달된다. 담당자가 고객과 도입 조건을 협의한다.</li>
           </ul>
         </section>
         <section aria-labelledby="sales-pipeline">
           <h2 id="sales-pipeline" lang="en">Sales Pipeline</h2>
+          <p>아래 여섯 단계는 공개 사례를 비교하기 위한 분류다. Terra의 내부 영업 단계와 순서는 공개되지 않았다.</p>
           <ul class="guide-list">
-            <li><strong>직접 구매 경로</strong> · <a href="https://docs.tryterra.co/introduction/account-setup-and-api-keys">계정 생성 → 회사 정보 입력 → 플랜 선택과 결제 정보 등록</a> 순서로 진행한다. 계정 설정 후 API 키를 확인한다.</li>
-            <li><strong>담당자를 통한 구매 경로</strong> · <a href="https://tryterra.co/community/how-much-does-terra-s-enterprise-plan-cost-and-does-it-include-a-baa">Enterprise 문의</a>를 받으면 성장팀 담당자가 사용 목적을 자세히 확인한 뒤 맞춤 플랜을 구성한다. 공개 안내에는 제안부터 계약까지 걸리는 기간이나 내부 영업 단계가 나와 있지 않다.</li>
-          </ul>
-          <h3 id="procurement" lang="en">Procurement</h3>
-          <ul class="guide-list">
-            <li><strong>구매 검토 자료</strong> · 고객은 <a href="https://tryterra.co/community/where-can-i-get-terra-s-soc-2-report-and-security-documentation">보안 실사 자료</a>를 요청할 수 있고, Terra는 Enterprise 계약 고객의 개별 보안 질문서에 응답한다고 안내한다. 보고서 열람 조건은 <a href="terra-trust-legal-ko.html#security-compliance">11번 Security &amp; Compliance</a>에 정리했다.</li>
-            <li><strong>주문과 고객사 승인</strong> · <a href="https://tryterra.co/terms-of-service">서비스 약관</a>은 웹사이트에서 구독을 구매하는 주문을 정의한다. 고객사별 예산 승인자, 구매 부서 등록 절차와 결재 순서는 공개 자료에서 확인하지 못했다.</li>
+            <li id="lead-qualification"><strong lang="en">Lead Qualification</strong> · <a href="https://tryterra.co/enterprise/contact">Enterprise 문의 양식</a>에서 회사명, 예상 사용자 수, 유입 경로, 만들려는 제품을 묻는다. 내부 선별 기준은 공개되지 않았다.</li>
+            <li id="discovery"><strong lang="en">Discovery</strong> · <a href="https://tryterra.co/community/how-much-does-terra-s-enterprise-plan-cost-and-does-it-include-a-baa">Terra의 답변</a>에 따르면 성장팀 담당자가 맞춤 플랜을 구성하기 전에 고객이 어떤 업무에 API를 쓰려는지 구체적으로 확인한다.</li>
+            <li id="evaluation-trial"><strong lang="en">Evaluation &amp; Trial</strong>
+              <ul>
+                <li id="demo"><strong lang="en">Demo</strong> · 수동 업로드를 자동화할 수 있는지 묻는 팀에 <a href="https://tryterra.co/community/trial">상담 신청 후 일대일 시연</a>을 제안했다.</li>
+                <li id="technical-evaluation"><strong lang="en">Technical Evaluation</strong> · <a href="https://www.ycombinator.com/companies/terra-api/jobs/R0hx4lm-forward-deployed-engineer">기술 담당자 채용 공고</a>에 따르면 계약 전 고객의 요구가 데이터 모델에 맞는지 검토하고 API 호출량과 연동 일정을 추산한다.</li>
+                <li id="startup-accelerator"><strong lang="en">Startup Accelerator</strong> · <a href="https://tryterra.co/startup-accelerator">선정된 스타트업</a>은 카드를 등록하고 최장 6개월간 최대 10만 달러의 API 크레딧을 받는다. 크레딧을 모두 쓰거나 지원 기간이 끝나면 Quick Start 요금이 청구된다.</li>
+              </ul>
+            </li>
+            <li id="proposal"><strong lang="en">Proposal</strong> · <a href="https://tryterra.co/pricing">Enterprise 안내</a>에는 사용량에 맞춰 연동 범위와 서비스 수준 협약 등을 조정할 수 있다고 나와 있다. 개별 고객에게 제시한 견적은 공개되지 않았다.</li>
+            <li id="procurement"><strong lang="en">Procurement</strong> · 고객은 <a href="https://tryterra.co/community/where-can-i-get-terra-s-soc-2-report-and-security-documentation">보안 실사 자료</a>를 요청할 수 있다. Terra는 Enterprise 계약 고객의 보안 질문서에도 답한다. 보고서 열람 조건은 <a href="terra-trust-legal-ko.html#security-compliance">11번 Security &amp; Compliance</a>에서 다룬다.</li>
+            <li id="closing"><strong lang="en">Closing</strong> · Quick Start 고객은 <a href="https://tryterra.co/terms-of-service">웹에서 구독을 구매</a>한 뒤 <a href="https://tryterra.co/community/how-does-terra-s-30-day-money-back-guarantee-work">첫 30일 안에 최초 결제액의 환불</a>을 요청할 수 있다. 기업 영업에서는 Terra가 <a href="https://tryterra.co/careers">포천 500대 기업 한 곳과 계약한 사례</a>를 공개했다.</li>
           </ul>
         </section>
         <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#gtm">비교표 3번으로 돌아가기</a></p>
