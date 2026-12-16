@@ -184,6 +184,17 @@ const dlyEventData = {
       url: "https://www.iusca.org/post/date-announced-for-the-iusca-international-conference-on-strength-and-conditioning-2027"
     },
     {
+      start: "2027-06-15",
+      region: "us",
+      kind: "conference",
+      end: "2027-06-20",
+      name: "PHATS/SPHEM 2027 Hockey Summit",
+      place: ["피닉스, 애리조나 · JW 메리어트 데저트 리지", "Phoenix, AZ · JW Marriott Desert Ridge"],
+      program: ["프로하키 선수 트레이너·장비 관리자·근력·체력 코치가 참여하는 교육 세션, 업무 회의와 전시회.", "Educational sessions, business meetings and an exhibition for professional hockey athletic trainers, equipment managers and strength and conditioning coaches."],
+      question: ["무접촉 훈련에서 일반 팀 훈련으로 넘어갈 때, 어떤 검사 결과와 빙상 관찰을 함께 보나요?", "Which test results and on-ice observations do staff review when moving a player from non-contact work to regular team practice?"],
+      url: "https://phatssphem.com/annual-conference/"
+    },
+    {
       start: "2027-06-21",
       region: "us",
       kind: "conference",
