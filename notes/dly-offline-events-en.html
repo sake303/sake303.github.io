@@ -7,9 +7,9 @@
     <title>DLY · Offline Events | Seokhee Lee</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=profile-notes">
-    <link rel="stylesheet" href="dly-offline-events.css">
-    <script defer src="dly-event-data.js?v=20261216-en-markets"></script>
-    <script defer src="dly-offline-events.js"></script>
+    <link rel="stylesheet" href="dly-offline-events.css?v=20261217-sponsors">
+    <script defer src="dly-event-data.js?v=20261217-sponsors"></script>
+    <script defer src="dly-offline-events.js?v=20261217-sponsors"></script>
     <style>
       main { overflow-wrap: anywhere; }
       section { scroll-margin-top: 1.5rem; }
@@ -59,11 +59,16 @@
           <p>We agree on a case to revisit and who should join the next meeting. Once I understand the team’s workflow, I show an example tailored to it. When we agree on a task to test and the data the team can share, I propose a paid pilot.</p>
         </section>
         <section id="event-list" aria-labelledby="events-heading">
-          <div class="event-intro">
+          <div class="event-intro" id="sponsorships">
             <h2 id="events-heading">Offline event directory</h2>
             <a href="dly-offline-events-ko.html#event-list" hreflang="ko" lang="ko">한국어</a>
           </div>
-          <p class="event-note"><span id="event-date"></span>The list focuses on the US, UK, Canada and Australia. Dates are local. Event names link to sources. Check eligibility and availability with the organizer.</p>
+          <nav class="event-views" aria-label="Directory views" hidden>
+            <a href="#event-list">Event details</a>
+            <a href="#sponsorships">Sponsorships &amp; exhibits</a>
+          </nav>
+          <p class="event-note" id="sponsor-note" hidden><span id="sponsor-date"></span>Unverified means the terms could not be confirmed for that edition. Check availability and final fees with the organizer.</p>
+          <p class="event-note" id="event-note"><span id="event-date"></span>The list focuses on the US, UK, Canada and Australia. Dates are local. Event names link to sources. Check eligibility and availability with the organizer.</p>
           <form id="event-filters" hidden>
             <label>Schedule
               <select name="period">
@@ -90,6 +95,16 @@
                 <option value="team">Universities &amp; pro teams</option>
               </select>
             </label>
+            <label hidden>Opportunities
+              <select name="opportunity">
+                <option value="">All statuses</option>
+                <option value="sponsor">Sponsorships</option>
+                <option value="exhibit">Exhibits</option>
+                <option value="pending">Details pending</option>
+                <option value="record">Examples only</option>
+                <option value="unknown">Unverified</option>
+              </select>
+            </label>
             <label>Keyword
               <input type="search" name="keyword" placeholder="Basketball, ACL, VALD…">
             </label>
@@ -104,14 +119,14 @@
             <thead>
               <tr>
                 <th scope="col">Date &amp; place</th>
-                <th scope="col">Event &amp; source</th>
+                <th scope="col">Event &amp; source<span class="compact-head"> · Details</span></th>
                 <th scope="col">Published details</th>
                 <th scope="col">Questions for DLY to ask</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
-          <p class="event-back"><a href="#event-list">Top of directory ↑</a> · <a href="#conferences-exhibitions">How I choose events</a></p>
+          <p class="event-back"><a href="#event-list">Top of directory ↑</a> · <a href="#conferences-exhibitions">How I choose events</a> · <a href="dly-gtm-en.html#sponsorships">DLY · GTM</a></p>
         </section>
         <p><a href="terra-dly-gtm-en.html#offline-events">Terra’s offline events</a> · <a href="2026-12-08-terra-api-dly-benchmark-en.html#gtm">03 · GTM comparison</a></p>
       </main>
