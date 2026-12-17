@@ -10,6 +10,12 @@
     <style>
       h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
       h3 { margin: 1rem 0 0.5rem; font-size: 1.125rem; }
+      @media (max-width: 32rem) {
+        #sourcing-table { font-size: .89rem; }
+        #sourcing-table :is(th, td) { padding-inline: .25rem; }
+        #sourcing-table th:first-child { width: 36%; }
+        #sourcing-table th[scope="row"] { overflow-wrap: normal; }
+      }
     </style>
   </head>
   <body>
@@ -39,6 +45,24 @@
             <li>Human: set standards, make final decisions, and own outcomes</li>
             <li>Agent: research, implement, and verify</li>
           </ul>
+        </section>
+        <section aria-labelledby="sourcing">
+          <h2 id="sourcing">Sourcing</h2>
+          <h3>Why sponsor an event?</h3>
+          <table id="sourcing-table">
+            <thead><tr><th scope="col">Area</th><th scope="col">Events</th><th scope="col">Goal</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="dly-offline-events-en.html#sponsorships">3. GTM → Sponsorships</a></th><td>Sport science, rehab and performance events</td><td>Meet practitioners and acquire customers</td></tr>
+              <tr><th scope="row">9. Hiring → Sourcing</th><td>Hackathons and coding competitions</td><td>Find developers and assess technical skills</td></tr>
+            </tbody>
+          </table>
+          <h3>Where we plan to look for candidates</h3>
+          <ul class="guide-list">
+            <li><strong>Performance &amp; RTP</strong> · <a href="dly-offline-events-en.html?region=us#event-list">US events</a> give us a way to meet athletic trainers and performance coaches who handle return-to-play reviews.</li>
+            <li><strong>Medical &amp; Regulatory</strong> · Explore Korean sports medicine and rehabilitation networks for collaborators on clinical responsibilities and athlete data use.</li>
+            <li><strong>Engineering</strong> · Meet candidates through Korean developer communities and hackathons. Review what they built and how they tested it.</li>
+          </ul>
+          <p><a href="terra-hiring-team-en.html#sourcing">How Terra found candidates</a></p>
         </section>
         <section aria-labelledby="hiring-criteria">
           <h2 id="hiring-criteria">Hiring Criteria</h2>

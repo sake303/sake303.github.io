@@ -10,6 +10,13 @@
     <style>
       h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
       h3 { margin: 1rem 0 0.5rem; font-size: 1.125rem; }
+      @media (max-width: 32rem) {
+        #sourcing-table { font-size: .89rem; }
+        #sourcing-table :is(th, td) { padding-inline: .25rem; }
+        #sourcing-table th:first-child { width: 36%; }
+        #sourcing-table th[scope="row"] { overflow-wrap: normal; }
+      }
+      [aria-labelledby="sourcing"] { word-break: keep-all; }
     </style>
   </head>
   <body>
@@ -39,6 +46,24 @@
             <li lang="ko">사람: 기준 설정 · 최종 판단과 결과 책임</li>
             <li lang="ko">에이전트: 조사 · 구현 · 검증</li>
           </ul>
+        </section>
+        <section aria-labelledby="sourcing">
+          <h2 id="sourcing" lang="en">Sourcing</h2>
+          <h3>행사 후원의 목적</h3>
+          <table id="sourcing-table">
+            <thead><tr><th scope="col">구분</th><th scope="col">후원 대상</th><th scope="col">목적</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="dly-offline-events-ko.html#sponsorships">3. GTM → Sponsorships</a></th><td>스포츠과학·재활·퍼포먼스 행사</td><td>실무자 접점, 고객 확보</td></tr>
+              <tr><th scope="row">9. Hiring → Sourcing</th><td>해커톤, 개발 경진대회</td><td>개발자 발굴, 기술 역량 확인</td></tr>
+            </tbody>
+          </table>
+          <h3>역할별 채용 구상</h3>
+          <ul class="guide-list">
+            <li><strong>Performance &amp; RTP</strong> · <a href="dly-offline-events-ko.html?region=us#event-list">미국 현장 행사</a>에서 선수 복귀 검토를 직접 맡는 트레이너와 퍼포먼스 코치를 만난다.</li>
+            <li><strong>Medical &amp; Regulatory</strong> · 한인 스포츠의학·재활 전문가 네트워크에서 의료 판단과 선수 데이터 사용 기준을 함께 검토할 동료를 찾는다.</li>
+            <li><strong>Engineering</strong> · 한인 개발자 커뮤니티와 해커톤에서 후보를 찾고, 직접 구현한 기능과 테스트 과정을 살펴본다.</li>
+          </ul>
+          <p><a href="terra-hiring-team-ko.html#sourcing">Terra의 채용 사례</a></p>
         </section>
         <section aria-labelledby="hiring-criteria">
           <h2 id="hiring-criteria" lang="en">Hiring Criteria</h2>
