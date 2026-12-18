@@ -10,6 +10,11 @@
     <style>
       h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
       h3 { margin: 1rem 0 0.5rem; font-size: 1.125rem; }
+      .scope-flow-wrap { overflow-x: auto; margin: 1rem 0; }
+      .scope-flow { width: 100%; min-width: 43rem; border-collapse: collapse; text-align: left; }
+      .scope-flow caption { text-align: left; font-weight: 600; margin-bottom: 0.5rem; }
+      .scope-flow th, .scope-flow td { padding: 0.65rem 0.75rem; vertical-align: top; border-bottom: 1px solid rgba(150, 150, 150, 0.35); }
+      .scope-flow th { font-weight: 600; }
     </style>
   </head>
   <body>
@@ -25,6 +30,44 @@
         </section>
         <section aria-labelledby="product-scope">
           <h2 id="product-scope" lang="en">Product Scope</h2>
+          <div class="scope-flow-wrap" role="region" aria-label="Product Scope flow table" tabindex="0" lang="en">
+            <table class="scope-flow" id="product-scope-flow">
+              <caption>Product Scope by Workflow</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">1. Source</th>
+                  <th scope="col">→ 2. Integration &amp; Processing</th>
+                  <th scope="col">→ 3. Interpretation &amp; Enrichment</th>
+                  <th scope="col">→ 4. Destination &amp; Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Read Data</th>
+                  <td>Wearables, health apps, team platforms</td>
+                  <td>Unified API, Streaming API, Teams API</td>
+                  <td>Optional: Health Scores, Models &amp; Predictions, Context</td>
+                  <td>Customer apps, servers, or AI agents. Graph API for charts; Health Rewards for goal-based rewards.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Send to Devices</th>
+                  <td>Workout plans or GPS routes from the customer app</td>
+                  <td>Planned Workouts API, Routes API</td>
+                  <td>Not a separate step</td>
+                  <td>Supported watches and devices</td>
+                </tr>
+                <tr>
+                  <th scope="row">Process Lab Tests</th>
+                  <td>New lab orders or existing lab report PDFs</td>
+                  <td>Vantage API for ordering and tracking; Lab Reports API for extracting measurements</td>
+                  <td>Not a separate step</td>
+                  <td>Structured lab results for the customer’s system</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p lang="en">These are separate workflows, not a required sequence of layers. Data enrichment is optional for Read Data.</p>
           <h3>데이터 연결과 수집</h3>
           <ul class="guide-list">
             <li><strong><a href="https://docs.tryterra.co/unified-api/getting-started" lang="en">Unified API</a></strong> · 웨어러블과 건강 앱의 활동·수면·신체·영양 기록을 공통 형식으로 받는다.</li>
