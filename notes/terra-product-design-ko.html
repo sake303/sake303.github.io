@@ -14,7 +14,8 @@
       .scope-flow { width: 100%; min-width: 43rem; border-collapse: collapse; text-align: left; }
       .scope-flow caption { text-align: left; font-weight: 600; margin-bottom: 0.5rem; }
       .scope-flow th, .scope-flow td { padding: 0.65rem 0.75rem; vertical-align: top; border-bottom: 1px solid rgba(150, 150, 150, 0.35); }
-      .scope-flow th { font-weight: 600; }
+      .scope-flow th { font-weight: 600; white-space: nowrap; }
+      .scope-flow-term { white-space: nowrap; }
     </style>
   </head>
   <body>
@@ -46,21 +47,21 @@
                 <tr>
                   <th scope="row" lang="en">Read Data</th>
                   <td>웨어러블, 건강 앱, 팀 플랫폼</td>
-                  <td>Unified API, Streaming API, Teams API</td>
-                  <td>선택: Health Scores, Models &amp; Predictions, Context</td>
-                  <td>고객사 앱·서버·AI 에이전트에서 사용. Graph API로 차트를 표시하고, Health Rewards로 목표 달성에 보상을 제공.</td>
+                  <td><span lang="en" class="scope-flow-term">Unified API</span>, <span lang="en" class="scope-flow-term">Streaming API</span>, <span lang="en" class="scope-flow-term">Teams API</span></td>
+                  <td>선택: <span lang="en" class="scope-flow-term">Health Scores</span>, <span lang="en" class="scope-flow-term">Models &amp; Predictions</span>, <span lang="en" class="scope-flow-term">Context</span></td>
+                  <td>고객사 앱·서버·AI 에이전트에서 사용. <span lang="en" class="scope-flow-term">Graph API</span>로 차트를 표시하고, <span lang="en" class="scope-flow-term">Health Rewards</span>로 목표 달성에 보상을 제공.</td>
                 </tr>
                 <tr>
                   <th scope="row" lang="en">Send to Devices</th>
                   <td>고객사 앱에서 만든 운동 계획 또는 GPS 경로</td>
-                  <td>Planned Workouts API, Routes API</td>
+                  <td><span lang="en" class="scope-flow-term">Planned Workouts API</span>, <span lang="en" class="scope-flow-term">Routes API</span></td>
                   <td>별도 단계 없음</td>
                   <td>지원하는 워치와 기기</td>
                 </tr>
                 <tr>
                   <th scope="row" lang="en">Process Lab Tests</th>
                   <td>새 검사 주문 또는 기존 검사 결과지 PDF</td>
-                  <td>Vantage API로 검사 주문·진행 추적, Lab Reports API로 측정값 추출</td>
+                  <td><span lang="en" class="scope-flow-term">Vantage API</span>로 검사 주문·진행 추적, <span lang="en" class="scope-flow-term">Lab Reports API</span>로 측정값 추출</td>
                   <td>별도 단계 없음</td>
                   <td>고객사 시스템에서 구조화된 검사 결과 활용</td>
                 </tr>
