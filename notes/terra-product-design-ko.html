@@ -30,44 +30,44 @@
         </section>
         <section aria-labelledby="product-scope">
           <h2 id="product-scope" lang="en">Product Scope</h2>
-          <div class="scope-flow-wrap" role="region" aria-label="Product Scope flow table" tabindex="0" lang="en">
+          <div class="scope-flow-wrap" role="region" aria-label="Product Scope flow table" tabindex="0">
             <table class="scope-flow" id="product-scope-flow">
-              <caption>Product Scope by Workflow</caption>
+              <caption lang="en">Product Scope by Workflow</caption>
               <thead>
                 <tr>
-                  <th scope="col">Workflow</th>
-                  <th scope="col">1. Source</th>
-                  <th scope="col">→ 2. Integration &amp; Processing</th>
-                  <th scope="col">→ 3. Interpretation &amp; Enrichment</th>
-                  <th scope="col">→ 4. Destination &amp; Use</th>
+                  <th scope="col" lang="en">Workflow</th>
+                  <th scope="col" lang="en">1. Source</th>
+                  <th scope="col" lang="en">→ 2. Integration &amp; Processing</th>
+                  <th scope="col" lang="en">→ 3. Interpretation &amp; Enrichment</th>
+                  <th scope="col" lang="en">→ 4. Destination &amp; Use</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Read Data</th>
-                  <td>Wearables, health apps, team platforms</td>
+                  <th scope="row" lang="en">Read Data</th>
+                  <td>웨어러블, 건강 앱, 팀 플랫폼</td>
                   <td>Unified API, Streaming API, Teams API</td>
-                  <td>Optional: Health Scores, Models &amp; Predictions, Context</td>
-                  <td>Customer apps, servers, or AI agents. Graph API for charts; Health Rewards for goal-based rewards.</td>
+                  <td>선택: Health Scores, Models &amp; Predictions, Context</td>
+                  <td>고객사 앱·서버·AI 에이전트에서 사용. Graph API로 차트를 표시하고, Health Rewards로 목표 달성에 보상을 제공.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Send to Devices</th>
-                  <td>Workout plans or GPS routes from the customer app</td>
+                  <th scope="row" lang="en">Send to Devices</th>
+                  <td>고객사 앱에서 만든 운동 계획 또는 GPS 경로</td>
                   <td>Planned Workouts API, Routes API</td>
-                  <td>Not a separate step</td>
-                  <td>Supported watches and devices</td>
+                  <td>별도 단계 없음</td>
+                  <td>지원하는 워치와 기기</td>
                 </tr>
                 <tr>
-                  <th scope="row">Process Lab Tests</th>
-                  <td>New lab orders or existing lab report PDFs</td>
-                  <td>Vantage API for ordering and tracking; Lab Reports API for extracting measurements</td>
-                  <td>Not a separate step</td>
-                  <td>Structured lab results for the customer’s system</td>
+                  <th scope="row" lang="en">Process Lab Tests</th>
+                  <td>새 검사 주문 또는 기존 검사 결과지 PDF</td>
+                  <td>Vantage API로 검사 주문·진행 추적, Lab Reports API로 측정값 추출</td>
+                  <td>별도 단계 없음</td>
+                  <td>고객사 시스템에서 구조화된 검사 결과 활용</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p lang="en">These are separate workflows, not a required sequence of layers. Data enrichment is optional for Read Data.</p>
+          <p>세 행은 별도 흐름이며, 모든 단계를 순서대로 거칠 필요는 없다. Read Data에서 해석·가공은 선택이다.</p>
           <h3>데이터 연결과 수집</h3>
           <ul class="guide-list">
             <li><strong><a href="https://docs.tryterra.co/unified-api/getting-started" lang="en">Unified API</a></strong> · 웨어러블과 건강 앱의 활동·수면·신체·영양 기록을 공통 형식으로 받는다.</li>
