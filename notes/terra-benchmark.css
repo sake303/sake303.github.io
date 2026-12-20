@@ -182,6 +182,9 @@
     color: var(--muted);
     margin-bottom: .35rem;
   }
+  .terra-table #finance-and-capital td:has(> strong > #dly-finance)::before {
+    content: none;
+  }
   .terra-table li + li { margin-top: .32rem; }
   .terra-table li ul { padding-inline-start: .95em; }
 }
