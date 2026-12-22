@@ -24,6 +24,58 @@ AI 에이전트에게 개발을 어디까지 맡길 수 있을까요? 저는 구
 
 두 번째 요청에도 API는 정상적으로 응답할 수 있습니다. 그래도 기록이 없다는 사실을 제가 알아차릴 수 없다면, 고객에게 보여주기 전에 예시부터 고치겠습니다.
 
+## ‘특이사항 없음’과 기록 누락을 API가 구분할 수 있을까?
+
+위 사례에서 측정값은 빼고 메모 한 항목만 따로 떼어 로컬 HTTP 서버에 가상 요청 여섯 건을 보냈습니다. 코치가 ‘특이사항 없음’이라고 쓰든 ‘추가 확인 필요’라고 쓰든 기록이 있으면 `recorded`입니다. 이 값만으로 선수의 훈련 참여 여부를 판단할 수는 없습니다.
+
+### 직접 실행해 보기
+
+Node.js 22 이상이 설치된 컴퓨터에서 빈 폴더를 열고 아래 두 줄을 실행하세요. [전체 코드](/writing/ai-agent-engineering/verify.mjs)를 먼저 읽어볼 수도 있습니다. 별도 패키지나 API 키 없이 내 컴퓨터에 임시 서버를 띄워 `POST /review`로 여섯 번 요청하고 서버를 닫습니다.
+
+```
+curl -fsS https://sake303.github.io/writing/ai-agent-engineering/verify.mjs -o verify.mjs
+node verify.mjs
+```
+
+### 테스트 코드
+
+각 행은 요청 본문, 예상 HTTP 상태 코드, 예상 JSON 응답 순서입니다. 요청마다 상태 코드와 응답 본문 전체를 따로 비교합니다.
+
+```
+const cases = [
+  [{ note: "No concerns" }, 200, { status: "recorded" }],
+  [{}, 200, { status: "missing" }],
+  [{ note: null }, 200, { status: "missing" }],
+  [{ note: "  " }, 200, { status: "missing" }],
+  [{ note: "Follow up" }, 200, { status: "recorded" }],
+  [{ note: false }, 400, { error: "invalid_input" }],
+];
+```
+
+각 요청을 보낸 뒤 실행하는 검증 코드
+
+```
+const actual = await response.json();
+assert.equal(response.status, code);
+assert.deepEqual(actual, expected);
+```
+
+### 실행 결과
+
+2026년 12월 22일 Node.js v25.9.0에서 실행했습니다. 왼쪽부터 실제 요청 본문, HTTP 상태 코드, 응답 본문입니다.
+
+```
+{"note":"No concerns"} 200 {"status":"recorded"}
+{} 200 {"status":"missing"}
+{"note":null} 200 {"status":"missing"}
+{"note":"  "} 200 {"status":"missing"}
+{"note":"Follow up"} 200 {"status":"recorded"}
+{"note":false} 400 {"error":"invalid_input"}
+6/6 passed
+```
+
+첫 두 요청은 모두 200입니다. 메모가 없을 때 서버가 임의로 ‘특이사항 없음’을 채워도 상태 코드만 검사하면 통과합니다. 응답 본문까지 비교해야 이 오류를 잡을 수 있습니다. 마지막 요청의 `false`는 메모로 받아들이지 않고 400으로 거절했습니다. 여기까지 확인한 범위는 로컬 예제입니다. 실제 현장에서 판단에 도움이 되는지는 실무자와 별도로 확인해야 합니다.
+
 ## 실제 선수 기록은 누가 쓸 수 있을까?
 
 파트너가 기록을 갖고 있더라도 그 기록을 개발이나 시연에 써도 되는지는 따로 확인해야 합니다. 누가 어떤 용도로 사용을 허락할 수 있는지 확인할 때까지는 가상 예시로 작업합니다.

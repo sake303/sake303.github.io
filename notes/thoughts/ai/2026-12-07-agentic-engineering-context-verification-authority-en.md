@@ -24,6 +24,58 @@ I’d run one return-to-play case through the API twice. The second pass is the 
 
 Both requests could succeed. If I can’t spot the missing note, I’d send the example back for another pass before showing it to a customer.
 
+## Can the API tell a missing note from “No concerns”?
+
+I isolated one question from the example above. Keeping the measurements out of the test, I sent six fictional JSON requests to a local HTTP server. The endpoint only checks whether someone entered a note. Both “No concerns” and “Follow up” count as `recorded`. Neither value clears an athlete to train.
+
+### Run the example
+
+With Node.js 22 or newer, run these commands in an empty directory. You can also [inspect the complete script](/writing/ai-agent-engineering/verify.mjs) first. It starts a temporary server on your computer, sends six requests to `POST /review`, and shuts down. No packages or API key are needed.
+
+```
+curl -fsS https://sake303.github.io/writing/ai-agent-engineering/verify.mjs -o verify.mjs
+node verify.mjs
+```
+
+### What the test checks
+
+Each row gives the request body, expected HTTP status and expected JSON response. For every request, the test checks both the status and the entire response body.
+
+```
+const cases = [
+  [{ note: "No concerns" }, 200, { status: "recorded" }],
+  [{}, 200, { status: "missing" }],
+  [{ note: null }, 200, { status: "missing" }],
+  [{ note: "  " }, 200, { status: "missing" }],
+  [{ note: "Follow up" }, 200, { status: "recorded" }],
+  [{ note: false }, 400, { error: "invalid_input" }],
+];
+```
+
+Inside the request loop
+
+```
+const actual = await response.json();
+assert.equal(response.status, code);
+assert.deepEqual(actual, expected);
+```
+
+### Actual responses
+
+Node.js v25.9.0 · December 22, 2026. Each line shows the JSON request, HTTP status and JSON response.
+
+```
+{"note":"No concerns"} 200 {"status":"recorded"}
+{} 200 {"status":"missing"}
+{"note":null} 200 {"status":"missing"}
+{"note":"  "} 200 {"status":"missing"}
+{"note":"Follow up"} 200 {"status":"recorded"}
+{"note":false} 400 {"error":"invalid_input"}
+6/6 passed
+```
+
+The first two requests both returned 200. A status-only test would still pass if the server silently replaced a missing note with “No concerns.” Checking the body catches that mistake. The final case rejects a boolean instead of treating it as a note. These results cover the local example only. Field validation with practitioners is still a separate step.
+
 ## Who can authorize the use of athlete records?
 
 A partner might hold the records. I still need to know who can approve their use for development or a demo. Until that’s clear, I’d stick to fictional examples.

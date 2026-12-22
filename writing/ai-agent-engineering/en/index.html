@@ -38,6 +38,40 @@
 <li>Once the difference is clear, show both responses to a practitioner. Ask what else they’d need to decide which drills the athlete can join tomorrow.</li>
 </ol>
 <p>Both requests could succeed. If I can’t spot the missing note, I’d send the example back for another pass before showing it to a customer.</p>
+<h2 id="can-the-api-tell-a-missing-note-from-no-concerns">Can the API tell a missing note from “No concerns”?</h2>
+<p>I isolated one question from the example above. Keeping the measurements out of the test, I sent six fictional JSON requests to a local HTTP server. The endpoint only checks whether someone entered a note. Both “No concerns” and “Follow up” count as <code>recorded</code>. Neither value clears an athlete to train.</p>
+<h3 id="run-the-example">Run the example</h3>
+<p>With Node.js 22 or newer, run these commands in an empty directory. You can also <a href="/writing/ai-agent-engineering/verify.mjs">inspect the complete script</a> first. It starts a temporary server on your computer, sends six requests to <code>POST /review</code>, and shuts down. No packages or API key are needed.</p>
+<pre><code>curl -fsS https://sake303.github.io/writing/ai-agent-engineering/verify.mjs -o verify.mjs
+node verify.mjs
+</code></pre>
+<h3 id="what-the-test-checks">What the test checks</h3>
+<p>Each row gives the request body, expected HTTP status and expected JSON response. For every request, the test checks both the status and the entire response body.</p>
+<pre><code>const cases = [
+  [{ note: "No concerns" }, 200, { status: "recorded" }],
+  [{}, 200, { status: "missing" }],
+  [{ note: null }, 200, { status: "missing" }],
+  [{ note: "  " }, 200, { status: "missing" }],
+  [{ note: "Follow up" }, 200, { status: "recorded" }],
+  [{ note: false }, 400, { error: "invalid_input" }],
+];
+</code></pre>
+<p>Inside the request loop</p>
+<pre><code>const actual = await response.json();
+assert.equal(response.status, code);
+assert.deepEqual(actual, expected);
+</code></pre>
+<h3 id="actual-responses">Actual responses</h3>
+<p>Node.js v25.9.0 · December 22, 2026. Each line shows the JSON request, HTTP status and JSON response.</p>
+<pre><code>{"note":"No concerns"} 200 {"status":"recorded"}
+{} 200 {"status":"missing"}
+{"note":null} 200 {"status":"missing"}
+{"note":"  "} 200 {"status":"missing"}
+{"note":"Follow up"} 200 {"status":"recorded"}
+{"note":false} 400 {"error":"invalid_input"}
+6/6 passed
+</code></pre>
+<p>The first two requests both returned 200. A status-only test would still pass if the server silently replaced a missing note with “No concerns.” Checking the body catches that mistake. The final case rejects a boolean instead of treating it as a note. These results cover the local example only. Field validation with practitioners is still a separate step.</p>
 <h2 id="who-can-authorize-the-use-of-athlete-records">Who can authorize the use of athlete records?</h2>
 <p>A partner might hold the records. I still need to know who can approve their use for development or a demo. Until that’s clear, I’d stick to fictional examples.</p>
 <p>I wrote about <a href="/writing/ai-and-decisions/en/">which decisions I delegate to AI</a> in an earlier essay. What do you still check yourself after an agent’s tests pass? I’d love to compare notes over coffee.</p>

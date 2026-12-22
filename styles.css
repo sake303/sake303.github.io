@@ -376,6 +376,15 @@ html:not(.js) .visually-hidden {
 }
 .essay h2 { font-size: 1.28rem; }
 .essay h3 { font-size: 1.1rem; }
+.essay pre {
+  padding: 0.9rem;
+  background: rgb(255 255 255 / 6%);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
 .essay ul, .essay ol { padding-left: 1.3rem; }
 .essay li + li { margin-top: 0.75rem; }
 .essay table { table-layout: fixed; font-size: 0.9rem; }
