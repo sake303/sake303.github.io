@@ -92,7 +92,7 @@ header {
   margin-top: 0.75rem;
 }
 
-.language-switcher button {
+.language-switcher a {
   -webkit-appearance: none;
   appearance: none;
   display: inline-flex;
@@ -110,18 +110,13 @@ header {
   letter-spacing: 0.08em;
 }
 
-.language-switcher button:hover,
-.language-switcher button[aria-pressed="true"] {
+.language-switcher a:hover,
+.language-switcher a[aria-current="page"] {
   color: var(--foreground);
 }
 
-.language-switcher button[aria-pressed="true"] {
+.language-switcher a[aria-current="page"] {
   border-bottom-color: currentColor;
-}
-
-html.language-ready[data-language="en"] .language-content[lang="ko"],
-html.language-ready[data-language="ko"] .language-content[lang="en"] {
-  display: none;
 }
 
 .language-content[lang="ko"] {

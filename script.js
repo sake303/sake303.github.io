@@ -1,56 +1,20 @@
 const sections = Array.from(document.querySelectorAll("main section"));
-const navigationLinks = Array.from(document.querySelectorAll("nav a"));
-const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
-const languageSwitcher = document.querySelector(".language-switcher");
+const navigationLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
 const defaultSection = "now";
-const defaultLanguage = "en";
-const supportedLanguages = new Set(["ko", "en"]);
-const languageMetadata = {
-  ko: {
-    title: "Seokhee Lee",
-    description: "Seokhee Lee는 사람들이 자신의 기준과 상황에 맞게 더 나은 선택을 할 수 있도록 돕는 일을 하고 있습니다."
-  },
-  en: {
-    title: "Seokhee Lee",
-    description: "Seokhee Lee works to help people make better decisions for themselves, based on what matters to them and their circumstances."
-  }
-};
 
-function getRequestedLanguage() {
-  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-  return supportedLanguages.has(requestedLanguage) ? requestedLanguage : defaultLanguage;
+// Keep old shared links and section bookmarks working.
+const url = new URL(location.href);
+const language = url.searchParams.get("lang");
+if (language === "ko" || language === "en") {
+  url.pathname = language === "ko" ? "/ko/" : "/";
+  url.searchParams.delete("lang");
+  location.replace(url);
 }
-
-function showLanguage(language, updateUrl = false) {
-  document.documentElement.dataset.language = language;
-  document.documentElement.lang = language;
-  document.documentElement.classList.add("language-ready");
-
-  languageButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.language === language));
-  });
-
-  document.querySelector("nav").setAttribute(
-    "aria-label",
-    language === "ko" ? "석희 소개" : "About Seokhee"
-  );
-  languageSwitcher.setAttribute("aria-label", language === "ko" ? "언어 선택" : "Language");
-  document.title = languageMetadata[language].title;
-  document.querySelector('meta[name="description"]').setAttribute(
-    "content",
-    languageMetadata[language].description
-  );
-  document.querySelector('meta[property="og:description"]').setAttribute(
-    "content",
-    languageMetadata[language].description
-  );
-
-  if (updateUrl) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", language);
-    window.history.replaceState({}, "", url);
-  }
-}
+document.querySelectorAll(".language-switcher a").forEach(link => {
+  function syncSection() { link.hash = location.hash; }
+  syncSection();
+  window.addEventListener("hashchange", syncSection);
+});
 
 function showSection(sectionId) {
   const targetId = sections.some((section) => section.id === sectionId)
@@ -72,14 +36,7 @@ function showSection(sectionId) {
 }
 
 showSection(window.location.hash.slice(1) || defaultSection);
-showLanguage(getRequestedLanguage());
 
 window.addEventListener("hashchange", () => {
   showSection(window.location.hash.slice(1) || defaultSection);
-});
-
-languageButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    showLanguage(button.dataset.language, true);
-  });
 });
