@@ -13,6 +13,7 @@ class Page(HTMLParser):
         self.in_title = False
         self.h1 = 0
         self.ids, self.links, self.languages, self.meta = set(), [], {}, {}
+        self.analytics_events, self.scripts = [], []
         self.feed(path.read_text())
         self.close()
 
@@ -34,6 +35,10 @@ class Page(HTMLParser):
             self.languages[a["hreflang"]] = a["href"]
         if tag == "a" and "href" in a:
             self.links.append(a["href"])
+        if tag == "a" and "data-analytics-event" in a:
+            self.analytics_events.append(a["data-analytics-event"])
+        if tag == "script" and "src" in a:
+            self.scripts.append(a["src"])
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -65,4 +70,6 @@ for url, page in pages.items():
     if "/writing/" in url:
         subjects = [parse_qs(urlsplit(link).query)["subject"][0] for link in page.links if link.startswith("mailto:")]
         assert len(set(subjects)) == 2, url
+        assert page.analytics_events == ["coffee_chat_click", "consultation_click"], url
+    assert sum(script.split("?")[0] == "/analytics.js" for script in page.scripts) == 1, url
 print(f"{len(pages)} pages checked")

@@ -58,9 +58,9 @@ def connect(lang, title):
         ("Ask about a private consultation", "Tell me about your situation and the question you want to work through."),
     ]
     rows = []
-    for label, hint in choices:
+    for event, (label, hint) in zip(("coffee_chat_click", "consultation_click"), choices):
         subject = quote(f"[{label}] {unescape(title)}", safe="")
-        rows.append(f'<p><a href="mailto:seokhee@bd360.co?subject={subject}">{label}</a><br>{hint}</p>')
+        rows.append(f'<p><a data-analytics-event="{event}" href="mailto:seokhee@bd360.co?subject={subject}">{label}</a><br>{hint}</p>')
     return '<footer class="connect">' + "".join(rows) + '<small>seokhee@bd360.co</small></footer>'
 
 
@@ -86,7 +86,8 @@ def publish(name, slug, lang, description):
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
     <meta property="og:url" content="{canonical}">
-    <link rel="stylesheet" href="/styles.css?v=20261222">
+    <link rel="stylesheet" href="/styles.css?v=20261222-analytics">
+    <script src="/analytics.js?v=20261222" defer></script>
   </head>
   <body>
     <div class="site-shell">
