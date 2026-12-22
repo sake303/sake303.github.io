@@ -110,7 +110,7 @@ def publish(name, slug, lang, description):
         </article>
         {connect(lang, title)}
       </main>
-      <p class="privacy-link"><a href="{home}privacy/">{"개인정보처리방침" if lang == "ko" else "Privacy policy"}</a></p>
+      <p class="privacy-link"><a lang="en" href="{home}privacy/">Privacy Policy</a></p>
     </div>
   </body>
 </html>
