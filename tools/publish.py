@@ -1,8 +1,9 @@
 """Run python3 tools/publish.py with authenticated GitHub CLI. Only listed public posts go to GitHub Markdown."""
 import re
 import subprocess
-from html import escape
+from html import escape, unescape
 from pathlib import Path
+from urllib.parse import quote
 from sitemap import BASE, ROOT, generate
 
 # Public Markdown basename, URL slug and local-language search summaries.
@@ -48,6 +49,21 @@ def render(path):
     return raw
 
 
+def connect(lang, title):
+    choices = [
+        ("커피챗 신청", "비슷한 경험이 있다면 어떤 이야기를 나누고 싶은지 알려주세요."),
+        ("개별 상담 문의", "도움이 필요한 상황과 함께 검토하고 싶은 질문을 적어주세요."),
+    ] if lang == "ko" else [
+        ("Request a coffee chat", "What experience or idea would you like to compare notes on?"),
+        ("Ask about a private consultation", "Tell me about your situation and the question you want to work through."),
+    ]
+    rows = []
+    for label, hint in choices:
+        subject = quote(f"[{label}] {unescape(title)}", safe="")
+        rows.append(f'<p><a href="mailto:seokhee@bd360.co?subject={subject}">{label}</a><br>{hint}</p>')
+    return '<footer class="connect">' + "".join(rows) + '<small>seokhee@bd360.co</small></footer>'
+
+
 def publish(name, slug, lang, description):
     body = render(source(name, lang))
     title = re.search(r"<h1[^>]*>(.*?)</h1>", body)[1]
@@ -79,6 +95,7 @@ def publish(name, slug, lang, description):
         <article>
 {body.rstrip()}
         </article>
+        {connect(lang, title)}
       </main>
     </div>
   </body>

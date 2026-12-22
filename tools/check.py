@@ -1,0 +1,68 @@
+"""Offline checks for the public HTML tree. Run after publishing and before pushing."""
+from collections import Counter
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote, parse_qs
+from xml.etree import ElementTree
+from sitemap import ROOT, BASE
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.title = ""
+        self.in_title = False
+        self.h1 = 0
+        self.ids, self.links, self.languages, self.meta = set(), [], {}, {}
+        self.feed(path.read_text())
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag == "html":
+            self.lang = a["lang"]
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta":
+            self.meta[a.get("name") or a.get("property")] = a.get("content")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a["href"]
+        if tag == "link" and a.get("rel") == "alternate" and "hreflang" in a:
+            self.languages[a["hreflang"]] = a["href"]
+        if tag == "a" and "href" in a:
+            self.links.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+
+pages = {BASE + "/" + f.relative_to(ROOT).as_posix().removesuffix("index.html"): Page(f)
+         for f in ROOT.rglob("*.html") if not any(x.startswith(".") for x in f.relative_to(ROOT).parts)}
+assert set(pages) == {x.text for x in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")}
+for counts in (Counter(p.title for p in pages.values()), Counter(p.meta.get("description") for p in pages.values())):
+    assert all(k and v == 1 for k, v in counts.items()), [k for k, v in counts.items() if not k or v != 1]
+for url, page in pages.items():
+    assert page.h1 == 1 and page.canonical == url and page.meta["og:url"] == url, url
+    assert page.meta["og:title"] and page.meta["og:description"] == page.meta["description"], url
+    for lang, dest in page.languages.items():
+        assert pages[dest].lang == lang and pages[dest].languages.get(page.lang) == url, (url, dest)
+    for href in page.links:
+        target = urlsplit(urljoin(url, href))
+        if target.hostname == "sake303.github.io":
+            dest = BASE + unquote(target.path)
+            if dest.endswith(("/", ".html")):
+                assert dest in pages, (url, href)
+                if target.fragment:
+                    assert unquote(target.fragment) in pages[dest].ids, (url, href)
+    if "/writing/" in url:
+        subjects = [parse_qs(urlsplit(link).query)["subject"][0] for link in page.links if link.startswith("mailto:")]
+        assert len(set(subjects)) == 2, url
+print(f"{len(pages)} pages checked")
