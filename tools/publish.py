@@ -1,4 +1,5 @@
 """Run python3 tools/publish.py with authenticated GitHub CLI. Only listed public posts go to GitHub Markdown."""
+import json
 import re
 import subprocess
 from html import escape, unescape
@@ -9,8 +10,8 @@ from sitemap import BASE, ROOT, generate
 # Public Markdown basename, URL slug and local-language search summaries.
 POSTS = [
     ("ai/2026-12-07-agentic-engineering-context-verification-authority", "ai-agent-engineering",
-     "AI 에이전트에게 개발을 맡길 때 창업자는 무엇을 직접 책임질까? 현장에서 문제를 찾고, 대표 사례를 직접 검증하고, 데이터 사용 권한을 확인하는 과정을 썼습니다.",
-     "What stays with a founder when AI agents write the code? I describe how I choose the problem, test one case and check who can use the data."),
+     "AI 에이전트에게 개발을 어디까지 맡길 수 있을까요? DLY의 선수 복귀 API 예시로 코치의 메모가 빠졌을 때를 검증하고, 실제 기록을 쓰기 전에 확인할 권한을 짚어봅니다.",
+     "How I approach agentic engineering at DLY, from defining an API task to testing a missing coach’s note and checking who can authorize access to athlete data."),
     ("ai/2026-11-26-working-with-ai", "working-with-ai",
      "AI로 반복 업무를 줄이면 아낀 시간은 누가 쓸 수 있을까? 건설, 영업, 운송 현장의 사례를 읽고 작은 팀에서 고객과 대화하는 시간을 어떻게 지킬지 생각했습니다.",
      "Who gets the time AI saves? Stories from construction, sales and trucking made me rethink how a small team spends time with customers."),
@@ -70,6 +71,17 @@ def publish(name, slug, lang, description):
     canonical = BASE + url(slug, lang)
     home = "/ko/" if lang == "ko" else "/"
     other = "en" if lang == "ko" else "ko"
+    metadata = ""
+    if slug == "ai-agent-engineering":
+        article = {
+            "@context": "https://schema.org", "@type": "BlogPosting",
+            "headline": unescape(title), "description": description,
+            "mainEntityOfPage": canonical, "inLanguage": lang,
+            "datePublished": "2026-12-07", "dateModified": "2026-12-22",
+            "author": {"@type": "Person", "name": "Seokhee Lee", "url": BASE + home},
+        }
+        data = json.dumps(article, ensure_ascii=False).replace("<", r"\u003c")
+        metadata = f'\n    <script type="application/ld+json">{data}</script>'
     description = escape(description)
     page = f'''<!doctype html>
 <html lang="{lang}">
@@ -85,7 +97,7 @@ def publish(name, slug, lang, description):
     <meta property="og:type" content="article">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
-    <meta property="og:url" content="{canonical}">
+    <meta property="og:url" content="{canonical}">{metadata}
     <link rel="stylesheet" href="/styles.css?v=20261222-analytics">
     <script src="/analytics.js?v=20261222" defer></script>
   </head>

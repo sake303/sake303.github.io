@@ -26,6 +26,10 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
+    // Preserve only a known source label, never arbitrary query values or chat URLs.
+    if (new URLSearchParams(location.search).get("utm_source") === "chatgpt.com") {
+      gtag("set", { campaign_source: "chatgpt.com", campaign_medium: "referral" });
+    }
     gtag("js", new Date());
     const tag = document.createElement("script");
     tag.async = true;
