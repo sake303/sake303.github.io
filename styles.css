@@ -399,35 +399,17 @@ html:not(.js) .visually-hidden {
 }
 .connect a { color: var(--foreground); font-weight: 600; }
 
-.analytics-consent {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0.8rem 1.5rem max(0.4rem, env(safe-area-inset-bottom));
-  border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
-  background: var(--background);
-  color: var(--muted);
-  font-size: 0.9rem;
+.privacy-link {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
 }
-.analytics-consent p { margin: 0; }
-.analytics-consent button,
-.analytics-settings {
-  min-height: 44px;
-  margin-right: 1.4rem;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--link);
+.privacy-link a { color: var(--muted); }
+#statistics-choice {
   font: inherit;
+  color: var(--link);
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 0.4rem;
+  padding: 0.6rem 0.9rem;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.analytics-settings {
-  display: block;
-  margin: 1.25rem auto 0 0;
-  font-size: 0.8rem;
-  color: var(--muted);
 }

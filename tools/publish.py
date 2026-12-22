@@ -98,8 +98,8 @@ def publish(name, slug, lang, description):
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
     <meta property="og:url" content="{canonical}">{metadata}
-    <link rel="stylesheet" href="/styles.css?v=20261222-analytics">
-    <script src="/analytics.js?v=20261222" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=20261222-privacy">
+    <script src="/analytics.js?v=20261222-privacy" defer></script>
   </head>
   <body>
     <div class="site-shell">
@@ -110,6 +110,7 @@ def publish(name, slug, lang, description):
         </article>
         {connect(lang, title)}
       </main>
+      <p class="privacy-link"><a href="{home}privacy/">{"개인정보처리방침" if lang == "ko" else "Privacy policy"}</a></p>
     </div>
   </body>
 </html>

@@ -67,6 +67,11 @@ for url, page in pages.items():
                 assert dest in pages, (url, href)
                 if target.fragment:
                     assert unquote(target.fragment) in pages[dest].ids, (url, href)
+    privacy = "/ko/privacy/" if page.lang == "ko" else "/privacy/"
+    if url == BASE + privacy:
+        assert "statistics-choice" in page.ids, url
+    else:
+        assert page.links.count(privacy) == 1, url
     if "/writing/" in url:
         subjects = [parse_qs(urlsplit(link).query)["subject"][0] for link in page.links if link.startswith("mailto:")]
         assert len(set(subjects)) == 2, url
