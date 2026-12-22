@@ -60,8 +60,12 @@ def connect(lang, title):
     ]
     rows = []
     for event, (label, hint) in zip(("coffee_chat_click", "consultation_click"), choices):
-        subject = quote(f"[{label}] {unescape(title)}", safe="")
-        rows.append(f'<p><a data-analytics-event="{event}" href="mailto:seokhee@bd360.co?subject={subject}">{label}</a><br>{hint}</p>')
+        if event == "coffee_chat_click":
+            href = "https://coffeechat.me/seokhee"
+        else:
+            subject = quote(f"[{label}] {unescape(title)}", safe="")
+            href = f"mailto:seokhee@bd360.co?subject={subject}"
+        rows.append(f'<p><a data-analytics-event="{event}" href="{href}">{label}</a><br>{hint}</p>')
     return '<footer class="connect">' + "".join(rows) + '<small>seokhee@bd360.co</small></footer>'
 
 
