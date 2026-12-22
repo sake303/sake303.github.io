@@ -16,6 +16,9 @@
       .fundamentals-table col:nth-child(1) { width: 24%; }
       .fundamentals-table col:nth-child(2) { width: 34%; }
       .fundamentals-table col:nth-child(3) { width: 42%; }
+      .domain-table col:nth-child(1) { width: 30%; }
+      .domain-table col:nth-child(2) { width: 30%; }
+      .domain-table col:nth-child(3) { width: 40%; }
       .fundamentals-table tbody + tbody { border-top: 1px solid color-mix(in srgb, var(--muted) 55%, transparent); }
       @media (max-width: 540px) { .fundamentals-table { font-size: .875rem; } .fundamentals-table th, .fundamentals-table td { padding: .55rem .6rem; } }
     </style>
@@ -46,16 +49,18 @@
           <tbody>
             <tr><th scope="rowgroup" lang="en">Thinking</th><th scope="row" lang="en">Logic</th><td>근거를 검토하고 질문하며 스스로 판단하기</td></tr>
           </tbody>
+        </table>
+        </div>
+        <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
+        <div class="fundamentals-scroll" role="region" aria-label="탐구 영역과 관심 주제 표 (좌우 스크롤)" tabindex="0">
+        <table class="fundamentals-table domain-table" aria-label="탐구 영역과 관심 주제">
+          <colgroup><col><col><col></colgroup>
+          <thead><tr><th scope="col" lang="en">Domain</th><th scope="col" lang="en">My Focus</th><th scope="col" lang="en">Key Interests</th></tr></thead>
           <tbody>
-            <tr><th rowspan="4" scope="rowgroup" lang="en">Domains</th><th scope="row" lang="en">Philosophy</th><td>철학</td></tr>
-            <tr><th scope="row" lang="en">Mathematics &amp; Science</th><td>수학·과학</td></tr>
-            <tr><th scope="row" lang="en">History &amp; Society</th><td>역사·사회</td></tr>
-            <tr><th scope="row" lang="en">Arts &amp; Physical Education</th><td>예술·체육</td></tr>
-          </tbody>
-          <tbody>
-            <tr><th rowspan="3" scope="rowgroup" lang="en">My Focus</th><th scope="row" lang="en">Entrepreneurship</th><td>창업</td></tr>
-            <tr><th scope="row" lang="en">RTP</th><td>스포츠 복귀</td></tr>
-            <tr><th scope="row" lang="en">Technology</th><td lang="en">Data / Measurement / AI</td></tr>
+            <tr><th scope="row" lang="en">Philosophy</th><td lang="en">Entrepreneurship / RTP</td><td>선택, 판단, 책임, 믿음의 근거</td></tr>
+            <tr><th scope="row" lang="en">Mathematics &amp; Science</th><td lang="en">RTP / Technology</td><td>생체역학, 생체데이터, 측정, AI</td></tr>
+            <tr><th scope="row" lang="en">History &amp; Society</th><td lang="en">Entrepreneurship</td><td>시장, 조직, 협업, 제도</td></tr>
+            <tr><th scope="row" lang="en">Arts &amp; Physical Education</th><td lang="en">RTP</td><td>움직임, 스포츠 현장, 훈련과 복귀</td></tr>
           </tbody>
         </table>
         </div>
