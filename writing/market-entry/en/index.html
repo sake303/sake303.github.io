@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>David and Goliath: Finding my way into a lopsided market | Seokhee Lee</title>
+    <meta name="description" content="How a small team might enter a market with established vendors. I look at DLY’s first users, data permissions and who can approve a purchase.">
+    <link rel="canonical" href="https://sake303.github.io/writing/market-entry/en/">
+    <link rel="alternate" hreflang="en" href="https://sake303.github.io/writing/market-entry/en/">
+    <link rel="alternate" hreflang="ko" href="https://sake303.github.io/writing/market-entry/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="David and Goliath: Finding my way into a lopsided market">
+    <meta property="og:description" content="How a small team might enter a market with established vendors. I look at DLY’s first users, data permissions and who can approve a purchase.">
+    <meta property="og:url" content="https://sake303.github.io/writing/market-entry/en/">
+    <link rel="stylesheet" href="/styles.css?v=20261222">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="/">Seokhee Lee</a> <a href="/notes/thoughts/en.html">Writing</a></header>
+      <main class="essay profile-note">
+        <article>
+<h1 id="david-and-goliath-finding-my-way-into-a-lopsided-market">David and Goliath: Finding my way into a lopsided market</h1>
+<p><a href="/writing/market-entry/">한국어</a></p>
+<p>November 30, 2026</p>
+<h2 id="why-i-thought-of-david-and-goliath">Why I thought of David and Goliath</h2>
+<p>Lucentblock and Tada made me think of David and Goliath. A Goliath can be a bigger company, a regulator that sets or applies the rules, or established businesses and unions that can organize to protect jobs. I think of people who already have a stake and a voice in the market, regardless of age.</p>
+<p>It feels unfair to start with that kind of gap in influence. If it decides who even gets a chance to win customers, I question how fair the competition is. The teams I want to study are the ones that found another way in and eventually gained influence of their own.</p>
+<h2 id="separate-the-story-from-what-actually-changed">Separate the story from what actually changed</h2>
+<p>Some of the conditions we start with are beyond our control. Other people can create unfair conditions. I try to distinguish the two and look for another route when the obvious one is closed.</p>
+<p>Before I start, I ask, "If this route closes, what can I try next?" After a rejection, I ask, "What actually got in the way this time?" If the evidence doesn't tell me why, I leave the question open.</p>
+<h2 id="keep-the-goal-in-view-and-choose-how-to-get-there">Keep the goal in view and choose how to get there</h2>
+<p>I want to help practitioners make better return-to-play decisions. They make the call. DLY helps them find and compare the information they need. My plan is to speak directly with practitioners in the US, start with examples that use synthetic data, and offer a paid pilot if they want to try it with the tools they already use. Partners can help me keep providing that value to more teams and give those teams a reason to keep using DLY as AI tools improve.</p>
+<h3 id="why-start-close-to-the-practitioner">Why start close to the practitioner?</h3>
+<p>A big B2B deal can bring in more money, but if the first step is to persuade a buyer and negotiate a contract in English, it may take much longer for anyone to try the product. English isn't my first language, and negotiating large contracts isn't a strength of mine right now. I'd rather listen to practitioners and show them an example that fits their work. A larger purchase can come later if a team pays to try it and sees enough value.</p>
+<h3 id="what-might-get-in-the-way">What might get in the way?</h3>
+<table>
+<thead>
+<tr>
+<th>What could go wrong</th>
+<th>What I'd do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The team can't share the athlete records DLY needs, and DLY can't read them from the source.</td>
+<td>Pick one return-to-play decision with the practitioner and check what the team allows. If direct access is blocked, check the vendor agreement and team policy with the people responsible. Use real records only after getting approval. If we can't run the test with what's allowed, record the reason and try another team or tool.</td>
+</tr>
+<tr>
+<td>The practitioner wants to try it, but the first purchase needs approval higher up.</td>
+<td>Ask whether there's a specific job where they'd use DLY again. Start by considering a small monthly subscription. Ask who approved their most recent data tool and which budget it came from, then see whether the same route is open.</td>
+</tr>
+<tr>
+<td>The tools a team already uses, or AI built into them, cover the work.</td>
+<td>Ask the practitioner to walk me through a review. If they're still comparing records by hand, test that step. If the existing tools cover it, drop the feature.</td>
+</tr>
+<tr>
+<td>Losing the first partner cuts off access to teams I met through them.</td>
+<td>Show a synthetic example to a practitioner I can contact directly. See whether it helps with a review without the first partner's data or integration.</td>
+</tr>
+</tbody>
+</table>
+<p>For reference, on November 30, 2026, Terra Quick Start listed monthly billing from $499, including a basic usage allowance. <a href="https://tryterra.co/pricing" rel="nofollow">Terra pricing</a></p>
+<h3 id="two-ways-to-connect-team-records-to-dly">Two ways to connect team records to DLY</h3>
+<p>I'd agree with the practitioner on the inputs and response for one review, then ask the person who approves data use which fields the team can send to DLY.</p>
+<ul>
+<li>
+<strong>The team's tool calls DLY.</strong> It reads records through its existing setup and sends only approved fields to DLY. The team keeps the credentials for the source system.</li>
+<li>
+<strong>DLY reads the source directly.</strong> DLY uses the vendor's API within the scope the team has approved. The credentials are for the source system. The public DLY examples use fictional athlete records and can be tried without a key. <a href="https://docs.dly.bd360.co/" rel="nofollow">DLY API examples</a>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Access requirements in its documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catapult</td>
+<td>OpenField accounts with token management enabled can set a scope and expiry for each integration. The Vector Core API requires a Pro Video license or membership in an organization that has Vector Pro. <a href="https://support.catapultsports.com/hc/en-us/articles/360002186896-API-Tokens" rel="nofollow">OpenField tokens</a> · <a href="https://core.catapultsports.com/hc/en-us/articles/9038783446799-API-Tokens" rel="nofollow">Vector Core requirements</a>
+</td>
+</tr>
+<tr>
+<td>PlayerData</td>
+<td>A signed-in user can access clubs where they're on staff. If DLY needs to read records without a user signing in, PlayerData must grant a service account access to the organization. <a href="https://playerdata.github.io/playerdatapy/auth/" rel="nofollow">PlayerData authentication</a>
+</td>
+</tr>
+<tr>
+<td>VALD</td>
+<td>A third party applying on a team's behalf needs approval from a team representative and an API license agreement. VALD issues credentials after approval. <a href="https://support.vald.com/hc/en-au/articles/23415335574553-How-to-integrate-with-VALD-APIs" rel="nofollow">VALD API guide</a>
+</td>
+</tr>
+</tbody>
+</table>
+<p>These were the documented access requirements I checked on November 30, 2026. I haven't confirmed any case in which these vendors refused an integration request from DLY.</p>
+<h2 id="what-i-want-to-look-at-next">What I want to look at next</h2>
+<p>I want to understand what teams kept doing before they got big, and what they changed after a rejection so they could keep doing business. Next I'd like to compare Lucentblock and Toss Bank. I'd start by looking at what routes each had to try again, given the rules each was working under.</p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

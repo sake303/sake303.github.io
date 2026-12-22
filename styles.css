@@ -357,3 +357,26 @@ html:not(.js) .visually-hidden {
 .profile-note li a {
   text-decoration: underline;
 }
+
+.essay {
+  overflow-wrap: anywhere;
+  line-height: 1.78;
+}
+.essay:lang(ko) {
+  word-break: keep-all;
+}
+.essay h1 {
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.essay h2, .essay h3, .essay h4 {
+  line-height: 1.4;
+  margin: 2rem 0 0.75rem;
+}
+.essay h2 { font-size: 1.28rem; }
+.essay h3 { font-size: 1.1rem; }
+.essay ul, .essay ol { padding-left: 1.3rem; }
+.essay li + li { margin-top: 0.75rem; }
+.essay table { table-layout: fixed; font-size: 0.9rem; }
+.essay th, .essay td { vertical-align: top; }
