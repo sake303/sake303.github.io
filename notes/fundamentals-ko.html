@@ -8,12 +8,16 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=20261222-privacy">
     <style>
-      .fundamentals-table { width: 100%; border-collapse: collapse; line-height: 1.55; table-layout: fixed; }
-      .fundamentals-table th, .fundamentals-table td { padding: .75rem .5rem; border-bottom: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: keep-all; }
-      .fundamentals-table th:first-child { width: 22%; }
-      .fundamentals-table th:nth-child(2) { width: 31%; }
+      .site-shell { max-width: 56rem; }
+      .fundamentals-scroll { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+      .fundamentals-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+      .fundamentals-table { width: 100%; min-width: 720px; border-collapse: collapse; line-height: 1.55; table-layout: fixed; }
+      .fundamentals-table th, .fundamentals-table td { padding: .75rem .65rem; border-bottom: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); text-align: left; vertical-align: top; overflow-wrap: normal; word-break: keep-all; }
+      .fundamentals-table col:nth-child(1) { width: 24%; }
+      .fundamentals-table col:nth-child(2) { width: 34%; }
+      .fundamentals-table col:nth-child(3) { width: 42%; }
       .fundamentals-table tbody + tbody { border-top: 1px solid color-mix(in srgb, var(--muted) 55%, transparent); }
-      @media (max-width: 540px) { .fundamentals-table { font-size: .875rem; } .fundamentals-table th, .fundamentals-table td { padding: .55rem .3rem; } }
+      @media (max-width: 540px) { .fundamentals-table { font-size: .875rem; } .fundamentals-table th, .fundamentals-table td { padding: .55rem .6rem; } }
     </style>
     <meta name="description" content="세상과 사람을 이해하기 위해 계속 기르고 싶은 기본기, 사고, 탐구 영역과 관심 주제입니다.">
     <link rel="canonical" href="https://sake303.github.io/notes/fundamentals-ko.html">
@@ -29,7 +33,9 @@
       <main>
         <h1 class="guide-title" lang="en">Fundamentals</h1>
         <p>세상과 사람을 이해하기 위해 기본기를 기르고, 여러 분야를 배우며 제 경험과 생각에 연결하고 싶습니다.</p>
+        <div class="fundamentals-scroll" role="region" aria-label="기본기와 탐구 영역 표 (좌우 스크롤)" tabindex="0">
         <table class="fundamentals-table" aria-label="기본기와 탐구 영역">
+          <colgroup><col><col><col></colgroup>
           <thead><tr><th scope="col" lang="en">Layer</th><th scope="col" lang="en">Category</th><th scope="col">내용</th></tr></thead>
           <tbody>
             <tr><th rowspan="4" scope="rowgroup" lang="en">Fundamental Skills</th><th scope="row" lang="en">Listening</th><td>듣고 상대의 생각과 맥락을 이해하기</td></tr>
@@ -52,6 +58,7 @@
             <tr><th scope="row" lang="en">Technology</th><td lang="en">Data / Measurement / AI</td></tr>
           </tbody>
         </table>
+        </div>
         <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
         <h2 lang="en">Reference</h2>
         <ul class="guide-list">
