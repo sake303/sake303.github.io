@@ -284,8 +284,17 @@ strong {
   font-weight: 600;
 }
 
+.contact-links,
+.contact-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+}
 .contact-links {
   margin-top: 2.5rem;
+}
+.contact-links,
+.privacy-link {
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.6875rem;
@@ -294,25 +303,23 @@ strong {
   text-transform: uppercase;
 }
 
-.contact-links a {
+.contact-links a,
+.privacy-link a {
   color: var(--muted);
 }
 
-.contact-links a:hover {
+.contact-links a:hover,
+.privacy-link a:hover {
   color: var(--foreground);
   text-decoration: none;
 }
 
-.contact-links > span[aria-hidden="true"] {
-  margin: 0 0.35rem;
+@media (max-width: 32.5rem) {
+  .contact-links { flex-direction: column; }
+  .contact-links > span[aria-hidden] { display: none; }
 }
-
-.contact-group {
-  white-space: nowrap;
-}
-
-.contact-group > span[aria-hidden="true"] {
-  margin: 0 0.35rem;
+@media (max-width: 20rem) {
+  .contact-group { gap: 0.3em; }
 }
 
 .visually-hidden {
@@ -401,9 +408,7 @@ html:not(.js) .visually-hidden {
 
 .privacy-link {
   margin: 1.25rem 0 0;
-  font-size: 0.85rem;
 }
-.privacy-link a { color: var(--muted); }
 #statistics-choice {
   font: inherit;
   color: var(--link);
