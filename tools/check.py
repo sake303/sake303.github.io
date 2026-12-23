@@ -72,7 +72,7 @@ for url, page in pages.items():
         assert "statistics-choice" in page.ids, url
     else:
         assert page.links.count(privacy) == 1, url
-    if "/writing/" in url:
+    if "/writing/" in url or ("/rtp-playbook/training-log/" in url and url != BASE + "/rtp-playbook/training-log/"):
         assert list(page.analytics_events) == ["coffee_chat_click", "consultation_click"], url
         assert page.analytics_events.get("coffee_chat_click") == ["https://coffeechat.me/seokhee"], url
         consultation, = page.analytics_events["consultation_click"]
