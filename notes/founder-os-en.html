@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Founder OS and how I work with agents | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=20261222-privacy">
+    <style>
+      .work-table { width: 100%; border-collapse: collapse; line-height: 1.55; }
+      .work-table th, .work-table td { padding: .75rem .5rem; border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); text-align: left; vertical-align: top; overflow-wrap: anywhere; word-break: keep-all; }
+      .work-table th:first-child { width: 18%; }
+      @media (max-width: 540px) { .work-table { font-size: .875rem; } .work-table th, .work-table td { padding: .6rem .3rem; } .work-table th:first-child { width: 21%; } }
+    </style>
+    <meta name="description" content="An operating model where the founder sets direction, priorities, and important commitments while agents execute, verify, and document agreed work.">
+    <link rel="canonical" href="https://sake303.github.io/notes/founder-os-en.html">
+    <meta property="og:title" content="Founder OS and how I work with agents | Seokhee Lee">
+    <meta property="og:description" content="An operating model where the founder sets direction, priorities, and important commitments while agents execute, verify, and document agreed work.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sake303.github.io/notes/founder-os-en.html">
+    <link rel="alternate" hreflang="en" href="https://sake303.github.io/notes/founder-os-en.html">
+    <link rel="alternate" hreflang="ko" href="https://sake303.github.io/notes/founder-os-ko.html">
+    <script src="/analytics.js?v=20261222-privacy" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="/#identity">Seokhee Lee</a>
+        <div class="language-switcher" role="group" aria-label="Language">
+          <a href="/notes/founder-os-en.html" hreflang="en" aria-current="page">EN</a>
+          <a href="/notes/founder-os-ko.html" hreflang="ko">KR</a>
+        </div>
+      </header>
+      <main>
+        <p class="guide-kicker"><a href="how-i-work-en.html">How I Work</a> / <a href="systems-en.html">Systems</a></p>
+        <h1 class="guide-title">Founder OS</h1>
+        <p class="guide-summary">I set direction, priorities, and important commitments. Agents work within agreed scope, verify the result, and document it.</p>
+        <table class="work-table" aria-label="Founder OS work areas">
+          <thead><tr><th scope="col">Area</th><th scope="col">What I delegate</th><th scope="col">Tools in the source example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Leadership</th><td>Agents organize evidence and options. I set priorities.</td><td><a href="https://chatgpt.com/download/">ChatGPT Desktop</a></td></tr>
+            <tr><th scope="row">Making</th><td>They design, build, and verify within an agreed scope.</td><td><a href="https://www.superlogical.com/rex">Rex</a>, <a href="https://paper.design/">Paper</a></td></tr>
+            <tr><th scope="row">Infrastructure</th><td>They verify deployment and behavior, then resolve problems within scope.</td><td><a href="https://www.hetzner.com/">Hetzner</a>, <a href="https://www.cloudflare.com/">Cloudflare</a>, <a href="https://tailscale.com/">Tailscale</a></td></tr>
+            <tr><th scope="row">Records and operations</th><td>They connect feedback to the next task and document decisions and changes.</td><td><a href="https://github.com/">GitHub</a>, <a href="https://workspace.google.com/">Google Workspace</a></td></tr>
+            <tr><th scope="row">Marketing and relationships</th><td>They research and draft follow-up messages. I continue the conversations and relationships.</td><td><a href="https://openseo.so/">OpenSEO</a>, <a href="https://treg.to/">treg</a></td></tr>
+          </tbody>
+        </table>
+        <p class="guide-status">Reference: tools Jeongmin Lee describes himself using in <a href="https://lnkd.in/p/gwFxa6AT">his one-person company article</a>. This is not my tool list.</p>
+        <p>This table helps me separate kinds of work. I do not assign a different agent to every task. One assigned agent owns verification and documentation as well.</p>
+        <section id="ontology" aria-labelledby="ontology-title">
+          <h2 id="ontology-title">Ontology</h2>
+          <p>Connecting data and deciding what that data means are different jobs. For an agent to use data, it must compare the terms, relationships, and decision rules used in the work with the rules that actually apply.</p>
+          <p>For example, opening a library to alumni does not mean that library access and a student discount are the same eligibility.</p>
+          <ul class="guide-list">
+            <li><strong>Knowledge extraction</strong>: <a href="https://github.com/NVIDIA/auto-ontology">NVIDIA Auto Ontology</a> (database structure and query records), <a href="https://github.com/gogoymh/ontology-anything">Ontology Anything</a> (documents and PDFs)</li>
+            <li><strong>Design and integration</strong>: <a href="https://github.com/microsoft/Ontology-Playground">Microsoft Ontology Playground</a> (relationship design), <a href="https://github.com/HelixDB/helix-foundry">HelixDB Foundry</a> (connecting sources as a knowledge graph)</li>
+            <li><strong>Operations and verification</strong>: <a href="https://github.com/unitycatalog/unitycatalog">Databricks Unity Ontology / Unity Catalog OSS</a> (definitions and permissions, open implementation), <a href="https://github.com/fabio-rovai/open-ontologies">Open Ontologies</a> (reviewing the impact of rule changes)</li>
+          </ul>
+          <p class="guide-status">Reference: <a href="https://lnkd.in/p/g5_z2iQY">Jeongmin Lee's ontology article</a>. These are tools to review later, not tools I use now.</p>
+        </section>
+        <section id="simulation" aria-labelledby="simulation-title">
+          <h2 id="simulation-title">Simulation</h2>
+          <ul class="guide-list">
+            <li><strong>Call Prep</strong> · Anticipate what the other person may ask, identify evidence missing from my answer, and choose questions to confirm on the call.</li>
+            <li><strong>Negotiation Prep</strong> · Think through which terms the other person may challenge, then distinguish terms I can adjust from those I need to keep.</li>
+          </ul>
+          <p class="guide-status">Reference: <a href="https://taeho.io/reading/%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98%EC%9C%BC%EB%A1%9C-%EB%82%B4%EB%A6%AC%EB%8A%94-%EA%B2%B0%EC%A0%95-%EA%B0%80%EB%8A%A5%EC%84%B1%EA%B3%BC-%EC%9C%84%ED%97%98_27764">Decisions through simulation</a></p>
+        </section>
+      </main>
+      <p class="privacy-link"><a href="/privacy/">Privacy Policy</a></p>
+    </div>
+  </body>
+</html>

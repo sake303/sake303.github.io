@@ -10,6 +10,11 @@
     <style>
       h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
       h3 { margin: 1rem 0 0.5rem; font-size: 1.125rem; }
+      .scope-flow-wrap { overflow-x: auto; margin: 1rem 0; }
+      .scope-flow { width: 100%; min-width: 28rem; border-collapse: collapse; text-align: left; }
+      .scope-flow caption { text-align: left; font-weight: 600; margin-bottom: 0.5rem; }
+      .scope-flow th, .scope-flow td { padding: 0.65rem 0.75rem; vertical-align: top; border-bottom: 1px solid rgba(150, 150, 150, 0.35); }
+      .scope-flow th { font-weight: 600; white-space: nowrap; }
     </style>
     <meta name="description" content="A comparison of Terra API and DLY product-design choices, from integrations to practitioner workflows.">
     <link rel="canonical" href="https://sake303.github.io/notes/terra-product-design-en.html">
@@ -34,30 +39,28 @@
         </section>
         <section aria-labelledby="product-scope">
           <h2 id="product-scope">Product Scope</h2>
-          <h3>Connecting data sources</h3>
-          <ul class="guide-list">
-            <li><strong><a href="https://docs.tryterra.co/unified-api/getting-started">Unified API</a></strong> · Receive activity, sleep, body and nutrition records from wearables and health apps in a common format.</li>
-            <li><strong><a href="https://docs.tryterra.co/streaming-api/getting-started">Streaming API</a></strong> · Receive heart rate, steps and distance from supported devices roughly once a second during a workout.</li>
-            <li><strong><a href="https://docs.tryterra.co/teams-api/getting-started">Teams API</a></strong> · Connect team platforms such as VALD and Catapult to look up a coach’s athletes, training sessions and test results.</li>
-          </ul>
-          <h3>Interpreting data</h3>
-          <ul class="guide-list">
-            <li><strong><a href="https://docs.tryterra.co/user-engagement/health-scores">Health Scores</a></strong> · Add 14 scores across daily, sleep and activity records, including sleep quality, activity strain and readiness.</li>
-            <li><strong><a href="https://docs.tryterra.co/models/models">Models</a></strong> · Estimate sleep windows or fill gaps in a user’s records over a selected period. <a href="https://docs.tryterra.co/predictions/predictions">Predictions</a> sends estimates such as suggested bedtimes and wake times when sleep data syncs.</li>
-            <li><strong><a href="https://docs.tryterra.co/context/context">Context</a></strong> · Give an AI agent the signals relevant to a user’s question, along with supporting records, how recent they are and what’s missing.</li>
-          </ul>
-          <h3>Features for apps and devices</h3>
-          <ul class="guide-list">
-            <li><strong><a href="https://docs.tryterra.co/graphs/graphs">Graph API</a></strong> · Embed charts of each user’s steps, resting heart rate or sleep stages in an app.</li>
-            <li><strong><a href="https://tryterra.co/products/health-rewards">Health Rewards</a></strong> · Award points for meeting activity or sleep goals and set rewards for streaks.</li>
-            <li><strong><a href="https://docs.tryterra.co/planned-workouts-api/overview">Planned Workouts API</a></strong> · Adapt a workout template for each athlete, send it to a supported device and read the training calendar back.</li>
-            <li><strong><a href="https://docs.tryterra.co/routes-api/overview">Routes API</a></strong> · Send GPS routes to supported devices such as Garmin and COROS. Editing a route updates it for users who already received it.</li>
-          </ul>
-          <h3>Lab orders and results</h3>
-          <ul class="guide-list">
-            <li><strong><a href="https://docs.tryterra.co/vantage-api/overview">Vantage API</a></strong> · Order blood and DNA tests, track their progress and receive results in the FHIR healthcare data format.</li>
-            <li><strong><a href="https://docs.tryterra.co/lab-reports/lab-reports">Lab Reports API</a></strong> · Extract measurements and units from existing lab reports or DXA scans and return them in a consistent format.</li>
-          </ul>
+          <div class="scope-flow-wrap" id="product-scope-flow" role="region" aria-label="Official Terra product list" tabindex="0">
+            <table class="scope-flow">
+              <caption><a href="https://docs.tryterra.co/">Terra Docs</a> product list</caption>
+              <thead><tr><th scope="col">Product</th><th scope="col">What It Does</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/unified-api/getting-started">Unified API</a></th><td>Receives activity, sleep, body, and nutrition data from wearables and health apps in a common format.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/vantage-api/overview">Vantage API</a></th><td>Orders blood and DNA tests, tracks their progress, and receives results.</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th colspan="2" scope="rowgroup">More products</th></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/context/context">Context</a></th><td>Lets an AI agent query a user’s health data through MCP.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/models/models">Models</a></th><td>Provides wellness metrics calculated from user data.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/graphs/graphs">Graphs</a></th><td>Creates health-data charts for a client’s app.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/user-engagement/health-scores">Health Scores</a></th><td>Calculates individual health and exercise scores from connected data.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/planned-workouts-api/overview">Planned Workouts API</a></th><td>Sends structured workout plans to supported devices and training platforms.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/routes-api/overview">Routes API</a></th><td>Sends GPS routes to supported devices.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/streaming-api/getting-started">Streaming API</a></th><td>Delivers live data such as heart rate, steps, and distance from supported devices.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/teams-api/getting-started">Teams API</a></th><td>Collects test data by team, game, and athlete.</td></tr>
+                <tr><th scope="row"><a href="https://docs.tryterra.co/lab-reports/lab-reports">Lab Reports</a></th><td>Extracts measurements from existing lab-report PDFs into a standard format.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
         <section aria-labelledby="product-architecture">
           <h2 id="product-architecture">Product Architecture</h2>

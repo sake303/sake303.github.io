@@ -4,28 +4,54 @@
 
 November 24, 2026
 
-## What I took from two posts
+## What I took from two posts and a slide deck
 
-In a translation and summary published by SNEW, Alexandr Wang points to AIME and the Riemann hypothesis as signs of progress in AI reasoning. His argument is that getting results in research or at work also takes domain knowledge, the right tools, context, and experiments. He expects rapid progress if that gap closes, and asks who gets control as these systems grow more capable. The accompanying slides put more weight on the proof claim and the outlook for the next year. I read those as claims and forecasts from the post. [SNEW post and slides](https://lnkd.in/p/grZkFUia)
+### SNEW: a translation and summary of Alexandr Wang's post
 
-Kyunghun Lee draws on research into collective intelligence and tells the story of Zhuge Liang, who took care of even small decisions himself. When one capable person handles everything, others get fewer chances to use their judgment and take responsibility. AI may let a leader handle more decisions. Lee's question is which decisions to hand over and who should answer for the result. [Lee's post](https://lnkd.in/p/g-CYzNDj)
+- **From capability to practical results.** Wang sees AIME and the Riemann hypothesis as turning points in AI reasoning. He argues that applying that capability in research or work still needs domain knowledge, tools, context, and experiments.
+- **Superintelligence and power.** He forecasts rapid progress if that gap narrows, and asks who gets safety, control, and the authority AI creates. He proposes a direction in which each person can do more with AI.
+- **The fourth slide.** The cover and first content slide emphasize the Riemann-hypothesis proof claim. The final two slides emphasize the next year, control of superintelligence, and the risk of power concentrating in a few hands. They omit the role of field knowledge and experiments described in the post. I record the proof and one-year language as claims and forecasts in the post.
 
-I came away with three questions. Which claims do I agree with, and which forecasts need more evidence? When AI work stalls for me, is it because of the reasoning, missing context, a test I haven't run, or people I haven't talked to? And which decisions would be better made by someone closer to the work?
+[SNEW post and slides](https://lnkd.in/p/grZkFUia)
 
-## What I want to do myself
+### Kyunghun Lee: Zhuge Liang and the Riemann hypothesis
 
-I want to use my own judgment and make room for the parts of life that matter to me. If AI can take on more of the execution, I can spend more time with people, in the field, studying, and playing sports.
+- **Individual intelligence and team performance.** The post draws on research about collective intelligence, linking team performance with reading one another's state and sharing speaking opportunities evenly.
+- **When decisions collect with one person.** Zhuge Liang's attention to minor matters illustrates how others lose opportunities to judge and take responsibility when the capable person handles every decision.
+- **Delegation in an organization with AI.** AI may let a leader process more decisions personally. Lee argues that this makes it more important to decide which decisions to hand over and who is accountable for the result.
 
-- Talk to practitioners, customers, and partners. Decide which relationships and opportunities to pursue.
-- Choose whose problem the product should solve and how we should test it. Try it myself before putting it in front of customers.
-- Decide where to spend my time and the team's budget. A partner meeting, a practitioner call, or a field visit can change the day's priorities.
-- Hire when I need someone and give them the authority that goes with their responsibilities.
-- Decide what to promise in a pilot, what would count as success, and what to do when we see the results. Keep responsibility for major contracts, partnerships, and financial decisions.
+[Lee's post](https://lnkd.in/p/g-CYzNDj)
 
-I'd delegate implementation, testing, and deployment once we've agreed on what to build. I'd also consider delegating routine operations and the agreed parts of running a pilot, including delivering the work and documenting what people actually used.
+## My filters
 
-## What I mean by testing it in the field
+These are the questions I asked myself after reading the two posts.
 
-For DLY, I'd first run one representative return-to-play case through the API myself. Can I get from the inputs to a response I could use to decide which drills an athlete can join? If I get stuck, I want to fix that before asking someone else to try it.
+1. **Separate the size of a story from verified change.** Which claims in the two posts do I agree with, and which forecasts should I hold open?
+2. **Separate what matters in the world from my work now.** When my AI work recently got stuck, was it reasoning, field context, experimentation, or coordination?
+3. **Separate direction from means.** If AI lets me handle more decisions, which should I keep and which would be better handled by someone closer to the work?
 
-A practitioner can tell me whether the response helps and what's missing. A partner can tell me whether the data is available and where the response fits into their product or workflow. I'll start with examples. Once people can try it in their own work, I want to know whether it helped them make a decision, saved manual work, or was worth using again.
+### Filter 1: start with the life I want to live
+
+**My standard.** I want a life chosen through my own judgment and taste. I want to give execution to AI so I have time for people, field experience, study, sport, and close relationships. In business, I want to focus on direction and important decisions.
+
+**Applied to the two posts.** Wang's direction of expanding each person's capability and choice connects with that standard. Reading Lee's fourth point, I do not think it will be easy for a leader to handle even small decisions personally, even with AI. The more important question is **deciding which decisions and responsibilities to hand to whom**.
+
+#### What I will keep
+
+- **GTM and relationships.** Talk directly with practitioners, customers, and partners, and understand the field. Decide which relationships and opportunities to pursue.
+- **Product and API direction, and field validation.** Decide whose problem to solve and how. Use the result myself before showing it to customers, then decide what to retain or change from practitioner and partner use.
+- **Business priorities and resource allocation.** When a partnership meeting, practitioner call, or field visit appears, focus there and adjust other work. Decide time, budget, and scope for the situation.
+- **Selective hiring.** Hire only the people truly needed, and decide what authority and accountability come with their roles.
+- **Important external commitments and financial decisions.** Decide what a pilot will provide, its success criteria, and what to promise next after seeing the results. Keep responsibility for important contracts, partnerships, and financial decisions.
+
+#### What I will delegate
+
+- **Implementation.** Delegate implementation, testing, and deployment in the agreed product and API direction.
+- **Routine operations.** Potentially delegate expense tracking, schedule and deadline checks, and recurring checklists.
+- **Pilot operations.** Potentially delegate delivering agreed outputs and gathering evidence about actual use and results.
+
+**What field validation means.** I show the API or input-output examples to practitioners and partners, and when possible let them apply it to their work and give feedback. For DLY, a practitioner checks whether it helps assess the range of the next training session in a return-to-play case and what information is missing. A partner checks whether the necessary data can connect and where the result fits in an existing product or workflow. At first I check with cases and examples. In actual use, I check whether it helped a decision, reduced manual work, and was worth using again. That feedback informs whether I maintain the API direction or change it.
+
+### Filter 2: leave room to think between someone else's claim and my choice
+
+**My judgment.** Even if I delegate all development, I need to use it myself before handing it to a customer. I apply an API or example to one representative case from beginning to end and check whether it follows the intended path and gives me something useful for the next decision. If I get stuck, I send that back to development to fix before practitioners and partners try it in their work.

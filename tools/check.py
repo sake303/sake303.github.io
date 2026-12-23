@@ -80,4 +80,29 @@ for url, page in pages.items():
         assert target.scheme == "mailto" and target.path == "seokhee@bd360.co", url
         assert parse_qs(target.query).get("subject"), url
     assert sum(script.split("?")[0] == "/analytics.js" for script in page.scripts) == 1, url
+
+
+# Check navigation from the profile and its reading and writing indexes in both languages.
+def destinations(url):
+    page = pages[url]
+    result = []
+    for href in page.links:
+        link = urlsplit(urljoin(url, href))
+        dest = link._replace(fragment="").geturl()
+        if dest in page.languages.values() and not link.fragment:
+            continue
+        if dest in pages:
+            other = pages[dest]
+            assert other.lang == page.lang, (url, dest)
+            dest = other.languages["ko"]
+        result.append(dest)
+    return result
+
+
+for name in ("ko/", "notes/fundamentals-ko.html", "notes/how-i-work-ko.html",
+             "notes/systems-ko.html", "notes/thoughts/ko.html"):
+    ko = BASE + "/" + name
+    en = pages[ko].languages["en"]
+    assert destinations(ko) == destinations(en), (ko, en)
+
 print(f"{len(pages)} pages checked")

@@ -14,9 +14,9 @@ With PHASE, I'm exploring how an agent could use my recent sleep and upcoming co
 
 ## DLY
 
-I like watching athletes train and talking with the people who work alongside them. When an athlete is coming back from an injury, how do staff decide which parts of today's practice that athlete can join?
+My interest in the day-to-day work of sports teams led me to DLY. I like watching athletes train and talking with the people who work alongside them. When an athlete is coming back from an injury, how do staff decide which parts of today's practice that athlete can join? I ask staff to walk me through a recent case. Which records did they pull up, and what did they compare? I'm using what I learn to design the DLY API so staff can review that evidence in the software their team already uses.
 
-I ask staff to walk me through a recent case. Which records did they pull up, and what did they compare? I'm using what I learn to design the DLY API so staff can review that evidence in the software their team already uses.
+I [look to Terra API](2026-12-08-terra-api-dly-benchmark-en.html) as I build DLY. Our customers and their needs are different, but I’m looking at what I can learn from how Terra found its first customers, helped them integrate, and grew through partnerships.
 
 ## VECTOR
 

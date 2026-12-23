@@ -10,13 +10,13 @@ Lucentblock and Tada made me think of David and Goliath. A Goliath can be a bigg
 
 It feels unfair to start with that kind of gap in influence. If it decides who even gets a chance to win customers, I question how fair the competition is. The teams I want to study are the ones that found another way in and eventually gained influence of their own.
 
-## Separate the story from what actually changed
+## Principle 3: separate the size of a story from verified change
 
 Some of the conditions we start with are beyond our control. Other people can create unfair conditions. I try to distinguish the two and look for another route when the obvious one is closed.
 
 Before I start, I ask, "If this route closes, what can I try next?" After a rejection, I ask, "What actually got in the way this time?" If the evidence doesn't tell me why, I leave the question open.
 
-## Keep the goal in view and choose how to get there
+## Principle 5: separate direction from means and choose the learning I need
 
 I want to help practitioners make better return-to-play decisions. They make the call. DLY helps them find and compare the information they need. My plan is to speak directly with practitioners in the US, start with examples that use synthetic data, and offer a paid pilot if they want to try it with the tools they already use. Partners can help me keep providing that value to more teams and give those teams a reason to keep using DLY as AI tools improve.
 
@@ -24,20 +24,20 @@ I want to help practitioners make better return-to-play decisions. They make the
 
 A big B2B deal can bring in more money, but if the first step is to persuade a buyer and negotiate a contract in English, it may take much longer for anyone to try the product. English isn't my first language, and negotiating large contracts isn't a strength of mine right now. I'd rather listen to practitioners and show them an example that fits their work. A larger purchase can come later if a team pays to try it and sees enough value.
 
-### What might get in the way?
+### Where could this get stuck from a David-and-Goliath perspective?
 
 | What could go wrong | What I'd do |
 | --- | --- |
-| The team can't share the athlete records DLY needs, and DLY can't read them from the source. | Pick one return-to-play decision with the practitioner and check what the team allows. If direct access is blocked, check the vendor agreement and team policy with the people responsible. Use real records only after getting approval. If we can't run the test with what's allowed, record the reason and try another team or tool. |
-| The practitioner wants to try it, but the first purchase needs approval higher up. | Ask whether there's a specific job where they'd use DLY again. Start by considering a small monthly subscription. Ask who approved their most recent data tool and which budget it came from, then see whether the same route is open. |
+| **1. An authorization problem.** The team has no athlete record it can send to DLY, and DLY has no authority to read the source system directly. | **Team.** Choose one return-to-play review to test with the practitioner and confirm the record scope the team permits. Test within that scope if possible. If needed records cannot be used, record why and contact the next team. <br><br> **Partner, meaning the source-system vendor.** If direct integration is blocked, check with the responsible people whether the vendor agreement and team policy allow the team to send records it already uses to DLY. Do not use real records until approval is clear. If one review can be tested with permitted fields, continue. If it cannot, record why and look at another team. If the vendor agreement blocks it, look for another tool or a team with different terms. |
+| **2. A budget-approval problem.** A practitioner wants to try it, but a first purchase needs approval higher in the organization and blocks a field trial. | **Repeated use.** Consider a small monthly subscription first. Ask whether the practitioner has a specific job for calling the DLY API again in the next return-to-play review. <br><br> **Budget approval.** Ask which budget and approver covered the team's most recently adopted data tool. Check whether the practitioner can spend the subscription fee directly or decide with a nearby approver through the same path. |
 | The tools a team already uses, or AI built into them, cover the work. | Ask the practitioner to walk me through a review. If they're still comparing records by hand, test that step. If the existing tools cover it, drop the feature. |
 | Losing the first partner cuts off access to teams I met through them. | Show a synthetic example to a practitioner I can contact directly. See whether it helps with a review without the first partner's data or integration. |
 
 For reference, on November 30, 2026, Terra Quick Start listed monthly billing from $499, including a basic usage allowance. [Terra pricing](https://tryterra.co/pricing)
 
-### Two ways to connect team records to DLY
+### Reference: two ways to connect team records to DLY
 
-I'd agree with the practitioner on the inputs and response for one review, then ask the person who approves data use which fields the team can send to DLY.
+I'd agree with the practitioner on the inputs and response for one review, then ask the person who approves data use which fields the team can send to DLY. Based on what is allowed, I would consider the following two routes.
 
 - **The team's tool calls DLY.** It reads records through its existing setup and sends only approved fields to DLY. The team keeps the credentials for the source system.
 - **DLY reads the source directly.** DLY uses the vendor's API within the scope the team has approved. The credentials are for the source system. The public DLY examples use fictional athlete records and can be tried without a key. [DLY API examples](https://docs.dly.bd360.co/)
