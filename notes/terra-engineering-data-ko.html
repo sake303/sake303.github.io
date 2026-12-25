@@ -28,6 +28,16 @@
         <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#engineering-data">비교표 5번으로 돌아가기</a> · <a href="terra-engineering-data-en.html" lang="en" hreflang="en">English</a></p>
         <h1 class="guide-title" lang="en">Terra API · Engineering &amp; Data</h1>
         <p>코칭 앱에 운동 기록 한 건이 뜨기까지 어떤 일이 일어날까? <a href="terra-product-design-ko.html#product-architecture">4번 Product &amp; Design</a>에서는 개발자가 선택할 수 있는 기능과 연동 방식을 살펴봤다. 여기서는 그 기록이 어디서 왔고, 어떤 변환을 거치며, 누락이나 중복이 생기면 어떻게 처리하는지 따라간다.</p>
+        <section aria-labelledby="technology-stack">
+          <h2 id="technology-stack" lang="en">Technology Stack</h2>
+          <ul class="guide-list">
+            <li><strong>백엔드</strong> · Terra는 데이터 수집과 실시간 처리, API 개발을 맡는 <a href="https://revolutpeople.com/terraapi/public/careers/position/senior-software-engineer-8ce3647c-ecaf-4c86-8db4-18de83a3fdcd" lang="en">Senior Software Engineer</a>에게 Python과 Go 중 적어도 하나에 능숙할 것을 요구한다. 서비스별로 어떤 언어를 쓰는지는 공개하지 않았다.</li>
+            <li><strong>데이터 저장</strong> · <a href="https://revolutpeople.com/terraapi/public/careers/position/senior-software-engineer-8ce3647c-ecaf-4c86-8db4-18de83a3fdcd">같은 공고</a>는 PostgreSQL, Redis, 시계열 저장소를 언제 선택하고 어떻게 성능을 높일지 묻는다. 각 저장소에 어떤 데이터를 보관하는지는 공고만으로 알 수 없다.</li>
+            <li><strong>웹과 클라우드</strong> · <a href="https://revolutpeople.com/terraapi/public/careers/position/frontend-engineer-a516af32-4355-4ef9-9bd2-0dd92d3b4d8a" lang="en">Frontend Engineer</a> 공고에서 Terra는 웹 화면에 Next.js와 TypeScript, HTML, CSS, Tailwind CSS를 쓰고 클라우드로 AWS와 Google Cloud를 사용한다고 밝힌다.</li>
+            <li><strong>배포와 운영</strong> · <a href="https://revolutpeople.com/terraapi/public/careers/position/senior-software-engineer-8ce3647c-ecaf-4c86-8db4-18de83a3fdcd">서버 개발자 채용 요건</a>에는 컨테이너, 지속적 통합과 배포(CI/CD), 코드로 인프라를 관리하는 경험이 포함된다.</li>
+          </ul>
+          <p>고객사가 앱을 연동할 때 쓰는 언어별 예제와 모바일 SDK는 <a href="terra-product-design-ko.html#languages-and-sdks">4번 Languages &amp; SDKs</a>에서 다룬다.</p>
+        </section>
         <section aria-labelledby="system-architecture">
           <h2 id="system-architecture" lang="en">System Architecture</h2>
           <ul class="guide-list">
