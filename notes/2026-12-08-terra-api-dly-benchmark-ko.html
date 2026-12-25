@@ -403,6 +403,13 @@
                 </td>
                 <td data-column="DLY">
                   <ul class="row-topics" lang="en">
+                    <li id="dly-technology-stack">Technology Stack
+                      <ul>
+                        <li lang="ko"><strong>운영</strong> · 공개 훈련 검토 API는 JavaScript로 실행한다. <a href="https://dly-api.gitbook.io/dly-developer-docs/getting-started/quickstart">GitBook 예제</a>에서 가상 기록으로 호출할 수 있다.</li>
+                        <li lang="ko"><strong>로컬 검증</strong> · Go로 요청을 받고 Python으로 훈련 기록을 검토한다. Python과 TypeScript 클라이언트로 결과를 확인했다. PostgreSQL과 TimescaleDB, Redis는 가상 데이터로 별도 테스트했다.</li>
+                        <li lang="ko"><strong>클라우드</strong> · AWS와 Google Cloud 배포용 Terraform 설정을 준비했다. 두 환경 모두 비활성 상태이며 배포하지 않았다.</li>
+                      </ul>
+                    </li>
                     <li>System Architecture</li>
                     <li>Data Pipeline</li>
                     <li>Data Standardization</li>
