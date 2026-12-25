@@ -76,11 +76,25 @@
         </section>
         <section aria-labelledby="developer-experience">
           <h2 id="developer-experience">Developer Experience</h2>
+          <h3 id="languages-and-sdks" lang="en">Languages &amp; SDKs</h3>
+          <p>To open the device picker, first create a session on your server. The <a href="https://docs.tryterra.co/unified-api/implementation-terra-widget">widget guide</a> shows the same HTTP request in cURL, Python and Node.js. Terra also publishes <a href="https://docs.tryterra.co/changelog/2025/readme-1">Python and JavaScript API clients</a>.</p>
+          <p>For sources such as Apple Health, the app needs permission to read data on the phone. The <a href="https://docs.tryterra.co/mobile-sdks/mobile-only-sources">mobile SDK guides</a> cover installation and background sync for iOS, Android, React Native and Flutter.</p>
+          <h3 id="developer-documentation" lang="en">Developer Documentation</h3>
+          <p>In the <a href="https://docs.tryterra.co/unified-api/quickstart">Quickstart</a>, developers choose a source and destination in the dashboard, then connect their own wearable account. The final check is whether an event reached the destination. If a record is missing, the <a href="https://docs.tryterra.co/unified-api/debugging-faq">troubleshooting guide</a> walks through account connection, device sync and delivery.</p>
+          <h3 id="developer-tools" lang="en">Developer Tools</h3>
+          <p>The <a href="https://docs.tryterra.co/developer-tools/terra-cli/terra-cli">Terra CLI</a> lets developers inspect and resend failed events. The <a href="https://docs.tryterra.co/developer-tools/example-apps/terra-basecamp">Unified API example app</a> shows how to connect devices, receive webhooks, deduplicate records across devices and display the results on a dashboard.</p>
           <ul class="guide-list">
             <li><strong><a href="https://docs.tryterra.co/unified-api/implementation-terra-widget">Authentication Widget</a></strong> · Use Terra’s provider picker and sign-in flow or <a href="https://docs.tryterra.co/unified-api/implementation-custom-ui">design your own connection screen</a>.</li>
             <li><strong><a href="https://docs.tryterra.co/unified-api/synthetic-users">Synthetic Users</a></strong> · Simulate a user who sleeps little and reports high stress. Test delivery to the same destinations as live data without needing a device.</li>
             <li><strong><a href="https://docs.tryterra.co/destinations/events">Dashboard</a></strong> · Inspect each destination for an event, diagnose failed deliveries and resend them.</li>
             <li><strong><a href="https://docs.tryterra.co/graphs/graphs">Embedded Graphs</a></strong> · Design a chart once in the dashboard and embed it by ID. Changing the metric or colors updates the chart without an app release.</li>
+          </ul>
+          <h3 id="ai-coding-agents" lang="en">AI Coding Agent Integration</h3>
+          <p><a href="https://docs.tryterra.co/developer-tools/agent-skills">Agent skills</a> give coding agents instructions for tasks such as API integration, mobile SDK setup and streaming. Each MCP server gives the agent access to a different resource.</p>
+          <ul class="guide-list">
+            <li><a href="https://docs.tryterra.co/llms.txt">Documentation</a> · Search and read guides and API documentation.</li>
+            <li><a href="https://docs.tryterra.co/developer-tools/mcp-server">Account management</a> · Inspect events and read or change environment and destination settings.</li>
+            <li><a href="https://docs.tryterra.co/context/context">Context</a> · Query a user’s connected health records from an AI app.</li>
           </ul>
         </section>
         <section aria-labelledby="product-discovery-validation">

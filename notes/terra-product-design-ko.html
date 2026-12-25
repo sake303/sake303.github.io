@@ -76,11 +76,25 @@
         </section>
         <section aria-labelledby="developer-experience">
           <h2 id="developer-experience" lang="en">Developer Experience</h2>
+          <h3 id="languages-and-sdks" lang="en">Languages &amp; SDKs</h3>
+          <p>기기 연결 화면을 띄우려면 먼저 서버에서 세션을 만든다. <a href="https://docs.tryterra.co/unified-api/implementation-terra-widget">위젯 가이드</a>는 같은 HTTP 요청을 cURL, Python, Node.js로 보여준다. 라이브러리를 쓰려는 개발자에게는 <a href="https://docs.tryterra.co/changelog/2025/readme-1">Python과 JavaScript용 API 클라이언트</a>도 제공한다.</p>
+          <p>Apple Health처럼 휴대폰에서 권한을 받아야 하는 데이터는 앱에서 읽는다. Terra는 <a href="https://docs.tryterra.co/mobile-sdks/mobile-only-sources">모바일 SDK</a>를 iOS, Android, React Native, Flutter로 나눠 설치부터 백그라운드 동기화까지 안내한다.</p>
+          <h3 id="developer-documentation" lang="en">Developer Documentation</h3>
+          <p><a href="https://docs.tryterra.co/unified-api/quickstart">Quickstart</a>에서는 대시보드에서 데이터 출처와 수신처를 정하고 본인의 웨어러블 계정을 연결한다. 마지막 단계는 수신처에 이벤트가 도착했는지 확인하는 일이다. 기록이 보이지 않으면 <a href="https://docs.tryterra.co/unified-api/debugging-faq">문제 해결 가이드</a>에서 계정 연결, 기기 동기화, 전송 상태를 차례로 점검한다.</p>
+          <h3 id="developer-tools" lang="en">Developer Tools</h3>
+          <p><a href="https://docs.tryterra.co/developer-tools/terra-cli/terra-cli">Terra CLI</a>로 실패한 이벤트의 내용을 확인하고 다시 보낼 수 있다. <a href="https://docs.tryterra.co/developer-tools/example-apps/terra-basecamp">Unified API 예제 앱</a>은 기기 연결부터 웹훅 수신, 여러 기기에서 들어온 중복 기록 처리, 대시보드 표시까지 보여준다.</p>
           <ul class="guide-list">
             <li><strong><a href="https://docs.tryterra.co/unified-api/implementation-terra-widget" lang="en">Authentication Widget</a></strong> · 사용자가 기기를 선택하고 로그인하는 화면을 Terra가 제공한다. 고객사가 <a href="https://docs.tryterra.co/unified-api/implementation-custom-ui">연결 화면을 직접 디자인</a>할 수도 있다.</li>
             <li><strong><a href="https://docs.tryterra.co/unified-api/synthetic-users" lang="en">Synthetic Users</a></strong> · 실물 기기 없이도 수면이 짧고 스트레스가 높은 사용자 같은 테스트 사례를 만들고 실제 연동과 같은 경로로 데이터를 받아 본다.</li>
             <li><strong><a href="https://docs.tryterra.co/destinations/events" lang="en">Dashboard</a></strong> · 이벤트가 어느 수신처에 도착했는지 확인하고, 실패한 전송의 상태를 살펴본 뒤 다시 보낸다.</li>
             <li><strong><a href="https://docs.tryterra.co/graphs/graphs" lang="en">Embedded Graphs</a></strong> · 대시보드에서 차트를 한 번 만들고 앱에서 차트 ID로 불러온다. 지표나 색상을 바꾸면 앱을 다시 배포하지 않아도 반영된다.</li>
+          </ul>
+          <h3 id="ai-coding-agents" lang="en">AI Coding Agent Integration</h3>
+          <p><a href="https://docs.tryterra.co/developer-tools/agent-skills">Agent skills</a>는 API 연동, 모바일 SDK 설치, 실시간 스트리밍 등 작업별로 코딩 에이전트에게 구현 절차를 알려준다. MCP 서버는 어떤 정보와 작업에 접근할지에 따라 선택한다.</p>
+          <ul class="guide-list">
+            <li><a href="https://docs.tryterra.co/llms.txt">문서 검색</a> · 개발 가이드와 API 설명을 찾아 읽는다.</li>
+            <li><a href="https://docs.tryterra.co/developer-tools/mcp-server">계정 관리</a> · 연동 환경과 수신처 설정을 조회하거나 변경하고 이벤트를 확인한다.</li>
+            <li><a href="https://docs.tryterra.co/context/context">Context</a> · AI 앱에서 사용자가 연결한 건강 기록을 조회한다.</li>
           </ul>
         </section>
         <section aria-labelledby="product-discovery-validation">
