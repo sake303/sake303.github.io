@@ -7,6 +7,7 @@
     <title>DLY · Product &amp; Design notes | Seokhee Lee</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=20261222-privacy">
+    <link rel="stylesheet" href="dly-architecture/diagram.css">
     <style>
       h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
       .scope-wrap { overflow-x: auto; margin: 1rem 0; }
@@ -45,6 +46,15 @@
               </tbody>
             </table>
           </div>
+        </section>
+        <section aria-labelledby="system-context">
+          <h2 id="system-context" lang="en">L1 · System Context</h2>
+          <p>In the proposed integration, coaches and medical staff plan the next practice in their athlete management system (AMS). The AMS sends practice records to DLY and receives agreed limits and proposed changes separately.</p>
+          <figure class="architecture">
+            <a href="dly-architecture/context-en.svg"><img src="dly-architecture/context-en.svg" alt="Developers test DLY. Staff use the AMS to review DLY results. Direct data feeds from providers remain an option."></a>
+            <figcaption>The dashed line marks a possible direct feed. The AMS may already be able to supply Catapult, VALD and Perch measurements.</figcaption>
+          </figure>
+          <p><a href="dly-engineering-data-en.html#container-diagram">05 · Inside the local API →</a></p>
         </section>
       </main>
       <p class="privacy-link"><a href="/privacy/">Privacy Policy</a></p>

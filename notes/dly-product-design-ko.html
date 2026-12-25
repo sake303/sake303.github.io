@@ -7,6 +7,7 @@
     <title>DLY · Product &amp; Design | Seokhee Lee</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../styles.css?v=20261222-privacy">
+    <link rel="stylesheet" href="dly-architecture/diagram.css">
     <style>
       h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
       .scope-wrap { overflow-x: auto; margin: 1rem 0; }
@@ -45,6 +46,15 @@
               </tbody>
             </table>
           </div>
+        </section>
+        <section aria-labelledby="system-context">
+          <h2 id="system-context" lang="en">L1 · System Context</h2>
+          <p>목표 구조에서 코치와 의료진은 기존 선수 관리 시스템(AMS)에서 다음 훈련 계획을 정한다. AMS가 DLY로 훈련 기록을 보내면 DLY는 합의된 범위와 검토가 필요한 변경안을 구분해 돌려준다.</p>
+          <figure class="architecture">
+            <a href="dly-architecture/context-ko.svg"><img src="dly-architecture/context-ko.svg" alt="연동 개발자가 DLY를 테스트한다. 코치와 의료진은 AMS를 통해 DLY의 검토 결과를 확인한다. 제조사에서 직접 측정값을 받는 경로는 미정이다."></a>
+            <figcaption>점선은 직접 연동 여부를 검토 중인 경로다. Catapult, VALD, Perch 측정값을 AMS에서 함께 보낼 수 있는지도 확인한다.</figcaption>
+          </figure>
+          <p><a href="dly-engineering-data-ko.html#container-diagram">05 · 로컬 API 내부 구조 보기 →</a></p>
         </section>
       </main>
       <p class="privacy-link"><a lang="en" href="/ko/privacy/">Privacy Policy</a></p>

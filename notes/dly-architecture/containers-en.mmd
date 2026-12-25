@@ -1,0 +1,13 @@
+flowchart TB
+    client["Test SDK<br/>Python / TS"]
+    subgraph boundary["DLY"]
+      api["Review API<br/>Go · Python"]
+      db[("PostgreSQL<br/>TimescaleDB")]
+      cache[("Redis<br/>Temporary cache")]
+      api -.->|Startup check| db
+      api -.->|Startup check| cache
+    end
+    client <-->|HTTP · JSON| api
+    classDef storage fill:#153c40,stroke:#61baa9,color:#effffa
+    class db,cache storage
+    style api fill:#194c94,stroke:#89bcff,stroke-width:2px,color:#ffffff

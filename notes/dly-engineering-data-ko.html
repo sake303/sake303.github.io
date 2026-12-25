@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>DLY · Engineering &amp; Data | Seokhee Lee</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../styles.css?v=20261222-privacy">
+    <link rel="stylesheet" href="dly-architecture/diagram.css">
+    <style>
+      h2 { scroll-margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    </style>
+    <meta name="description" content="DLY 로컬 검토 API의 Go 서버와 Python 프로세스, PostgreSQL과 Redis의 기동 조건을 설명한다.">
+    <link rel="canonical" href="https://sake303.github.io/notes/dly-engineering-data-ko.html">
+    <meta property="og:title" content="DLY · Engineering &amp; Data | Seokhee Lee">
+    <meta property="og:description" content="DLY 로컬 검토 API의 Go 서버와 Python 프로세스, PostgreSQL과 Redis의 기동 조건을 설명한다.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sake303.github.io/notes/dly-engineering-data-ko.html">
+    <link rel="alternate" hreflang="ko" href="https://sake303.github.io/notes/dly-engineering-data-ko.html">
+    <link rel="alternate" hreflang="en" href="https://sake303.github.io/notes/dly-engineering-data-en.html">
+    <script src="/analytics.js?v=20261222-privacy" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header><a class="name" href="/ko/#identity">Seokhee Lee</a>
+        <div class="language-switcher" role="group" aria-label="언어 선택">
+          <a href="/notes/dly-engineering-data-en.html" hreflang="en">EN</a>
+          <a href="/notes/dly-engineering-data-ko.html" hreflang="ko" aria-current="page">KR</a>
+        </div>
+      </header>
+      <main class="profile-note">
+        <p><a href="2026-12-08-terra-api-dly-benchmark-ko.html#engineering-data">비교표 5번으로 돌아가기</a></p>
+        <h1 class="guide-title" lang="en">DLY · Engineering &amp; Data</h1>
+        <section aria-labelledby="container-diagram">
+          <h2 id="container-diagram" lang="en">L2 · Container Diagram</h2>
+          <p>로컬에서는 Python 또는 TypeScript 클라이언트가 가상 훈련 기록을 보낸다. 한 컨테이너 안에서 Go 서버가 요청을 받고 Python 프로세스를 실행해 결과를 돌려준다.</p>
+          <figure class="architecture">
+            <a href="dly-architecture/containers-ko.svg"><img src="dly-architecture/containers-ko.svg" alt="클라이언트가 HTTP로 검토 API를 호출한다. API 시작 전 PostgreSQL과 Redis 상태를 확인한다."></a>
+            <figcaption>점선은 Docker Compose의 기동 조건이다. PostgreSQL의 TimescaleDB 확장과 Redis는 별도로 테스트하며, 검토 요청은 두 저장소에 데이터를 읽거나 쓰지 않는다.</figcaption>
+          </figure>
+          <p><a href="dly-product-design-ko.html#system-context">← 04 · DLY와 외부 시스템의 관계</a></p>
+        </section>
+        <p>공개 API는 여전히 JavaScript Worker에서 실행한다. AWS와 Google Cloud는 배포 설정만 준비했다.</p>
+      </main>
+      <p class="privacy-link"><a lang="en" href="/ko/privacy/">Privacy Policy</a></p>
+    </div>
+  </body>
+</html>

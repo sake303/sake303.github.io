@@ -1,0 +1,13 @@
+flowchart TB
+    client["테스트 SDK<br/>Python / TS"]
+    subgraph boundary["DLY"]
+      api["참여 검토 API<br/>Go · Python"]
+      db[("PostgreSQL<br/>TimescaleDB")]
+      cache[("Redis<br/>임시 캐시")]
+      api -.->|기동 조건| db
+      api -.->|기동 조건| cache
+    end
+    client <-->|HTTP · JSON| api
+    classDef storage fill:#153c40,stroke:#61baa9,color:#effffa
+    class db,cache storage
+    style api fill:#194c94,stroke:#89bcff,stroke-width:2px,color:#ffffff

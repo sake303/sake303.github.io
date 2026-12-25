@@ -1,0 +1,4 @@
+.architecture { margin: 1.5rem 0; }
+.architecture a { display: block; }
+.architecture img { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.architecture figcaption { color: var(--muted); font-size: .9375rem; margin-top: 1rem; }

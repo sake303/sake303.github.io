@@ -1,0 +1,13 @@
+flowchart TB
+    dev(["연동 개발자"])
+    vendor["측정 데이터 공급사<br/>Catapult, VALD, Perch"]
+    dly["DLY<br/>RTP Decision API"]
+    ams["선수 관리 시스템<br/>AMS"]
+    staff(["코치 · 의료진"])
+    dev -->|API 연동·테스트| dly
+    vendor -.->|측정값 제공| dly
+    dly <-->|검토 요청 · 결과| ams
+    ams <-->|훈련 기록 · 참여 계획| staff
+    classDef person fill:#153c40,stroke:#61baa9,color:#effffa
+    class dev,staff person
+    style dly fill:#194c94,stroke:#89bcff,stroke-width:2px,color:#ffffff

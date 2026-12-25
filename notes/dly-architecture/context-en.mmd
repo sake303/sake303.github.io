@@ -1,0 +1,13 @@
+flowchart TB
+    dev(["Developer"])
+    vendor["Data providers<br/>Catapult, VALD, Perch"]
+    dly["DLY<br/>RTP Decision API"]
+    ams["Athlete management<br/>system<br/>AMS"]
+    staff(["Coaches and medical staff"])
+    dev -->|Tests the API| dly
+    vendor -.->|Supplies measurements| dly
+    dly <-->|Review request and result| ams
+    ams <-->|Practice records and plans| staff
+    classDef person fill:#153c40,stroke:#61baa9,color:#effffa
+    class dev,staff person
+    style dly fill:#194c94,stroke:#89bcff,stroke-width:2px,color:#ffffff

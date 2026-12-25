@@ -1,0 +1,27 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial, Apple SD Gothic Neo, sans-serif",
+    "fontSize": "16px",
+    "primaryTextColor": "#edf4fb",
+    "primaryColor": "#17344e",
+    "primaryBorderColor": "#6383a1",
+    "lineColor": "#98bbdc",
+    "edgeLabelBackground": "#071827",
+    "clusterBkg": "#0c2236",
+    "clusterBorder": "#466781",
+    "titleColor": "#d4e8ff",
+    "tertiaryTextColor": "#edf4fb"
+  },
+  "flowchart": {
+    "htmlLabels": false,
+    "curve": "linear",
+    "nodeSpacing": 23,
+    "rankSpacing": 43,
+    "padding": 12,
+    "diagramPadding": 8,
+    "wrappingWidth": 260
+  },
+  "look": "classic",
+  "themeCSS": ".edgeLabel rect {fill:#071827!important;opacity:1!important} .cluster-label {translate:-70px 0}"
+}
