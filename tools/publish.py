@@ -9,6 +9,9 @@ from sitemap import BASE, ROOT, generate
 
 # Public Markdown basename, URL slug and local-language search summaries.
 POSTS = [
+    ("david-and-goliath/2026-12-27-bootstrapping", "bootstrapping",
+     "투자 유치에 쓸 시간에 스포츠 현장의 실무자를 한 명이라도 더 만나기로 했습니다. 부트스트래핑을 택한 이유와 한국과 미국에서 사업을 이어가는 방식을 썼습니다.",
+     "Why I chose to spend more time with sports practitioners than pitching investors, and how I’m bootstrapping my business in Korea and the US."),
     ("ai/2026-12-07-agentic-engineering-context-verification-authority", "ai-agent-engineering",
      "AI 에이전트에게 개발을 어디까지 맡길 수 있을까요? DLY의 선수 복귀 API 예시로 코치의 메모가 빠졌을 때를 검증하고, 실제 기록을 쓰기 전에 확인할 권한을 짚어봅니다.",
      "How I approach agentic engineering at DLY, from defining an API task to testing a missing coach’s note and checking who can authorize access to athlete data."),
