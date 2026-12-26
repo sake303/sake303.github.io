@@ -30,33 +30,36 @@
         <h1 style="position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;">Writing by Seokhee Lee</h1>
         <p>I write about what I’ve seen and experienced as a founder and in sports. I <a href="../how-i-write-en.html">write in public</a> about return to play (RTP) and biometric data. I hope these notes lead to <a href="../relationships-en.html">conversations with people asking similar questions</a> and help us build trust over time.</p>
         <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
-        <h2>Business</h2>
-        <h3>David and Goliath</h3>
-        <ul class="guide-list">
-          <li><a href="/writing/bootstrapping/en/">Running a business my way</a></li>
-        </ul>
-        <details id="rtp-playbook">
-          <summary style="cursor: pointer"><h3 style="display: inline">RTP Playbook</h3></summary>
-          <h4>Training Log</h4>
+        <details id="business" open>
+          <summary style="cursor: pointer"><h2 style="display: inline">Business</h2></summary>
+          <h3>David and Goliath</h3>
           <ul class="guide-list">
-            <li><a href="/rtp-playbook/training-log/2026-12-25/en/">2026-12-25</a></li>
-            <li><a href="/rtp-playbook/training-log/2026-12-24/en/">2026-12-24</a></li>
-            <li><a href="/rtp-playbook/training-log/2026-12-23/en/">2026-12-23</a></li>
-            <li><a href="/rtp-playbook/training-log/2026-12-20/en/">2026-12-20</a></li>
+            <li><a href="/writing/bootstrapping/en/">Running a business my way</a></li>
           </ul>
-          <h4>Case Studies</h4>
-          <ul class="guide-list">
-            <li>Case 001</li>
-            <li>Case 002</li>
-          </ul>
-          <h4>Principles</h4>
-          <ul class="guide-list">
-            <li>Thoughts on return-to-play decisions</li>
-          </ul>
+          <details id="rtp-playbook">
+            <summary style="cursor: pointer"><h3 style="display: inline">RTP Playbook</h3></summary>
+            <h4>Training Log</h4>
+            <ul class="guide-list">
+              <li><a href="/rtp-playbook/training-log/2026-12-25/en/">2026-12-25</a></li>
+              <li><a href="/rtp-playbook/training-log/2026-12-24/en/">2026-12-24</a></li>
+              <li><a href="/rtp-playbook/training-log/2026-12-23/en/">2026-12-23</a></li>
+              <li><a href="/rtp-playbook/training-log/2026-12-20/en/">2026-12-20</a></li>
+            </ul>
+            <h4>Case Studies</h4>
+            <ul class="guide-list">
+              <li>Case 001</li>
+              <li>Case 002</li>
+            </ul>
+            <h4>Principles</h4>
+            <ul class="guide-list">
+              <li>Thoughts on return-to-play decisions</li>
+            </ul>
+          </details>
         </details>
         <script>
           function openPlaybookFromLink() {
             if (location.hash === '#rtp-playbook') {
+              document.getElementById('business').open = true;
               document.getElementById('rtp-playbook').open = true;
             }
           }
