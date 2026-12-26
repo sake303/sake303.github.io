@@ -54,11 +54,11 @@ def render(path):
 
 def connect(lang):
     if lang == "ko":
-        label = "커피챗 신청"
-        hint = "비슷한 경험이 있다면 어떤 이야기를 나누고 싶은지 알려주세요."
+        label = "커피챗"
+        hint = "나누고 싶은 이야기가 있다면 편하게 연락 주세요."
     else:
-        label = "Request a coffee chat"
-        hint = "What experience or idea would you like to compare notes on?"
+        label = "Coffee Chat"
+        hint = "Feel free to reach out if you'd like to chat."
     return (
         '<footer class="connect"><p><a data-analytics-event="coffee_chat_click" '
         f'href="https://coffeechat.me/seokhee">{label}</a><br>{hint}</p></footer>'
