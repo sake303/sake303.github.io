@@ -36,11 +36,21 @@
     if (rejected || blocked) return;
   } catch { return; }
 
+  // Only translate known public link labels. Never forward arbitrary UTM values.
+  const sources = new Map([
+    ["chatgpt.com", ["chatgpt.com", "referral"]],
+    ["naver_blog", ["blog.naver.com", "referral"]],
+    ["blog.naver.com", ["blog.naver.com", "referral"]],
+    ["linkedin", ["linkedin.com", "social"]],
+    ["x", ["x.com", "social"]],
+    ["kakao_chat", ["kakao.com", "social"]]
+  ]);
   const ref = document.referrer ? new URL(document.referrer) : null;
   const internal = ref?.origin === location.origin;
-  const fromChatGPT = new URLSearchParams(location.search).get("utm_source") === "chatgpt.com";
-  const host = fromChatGPT ? "chatgpt.com" : ref?.hostname;
-  const source = internal ? "internal" : (host || "direct");
+  const host = ref && /^https?:$/.test(ref.protocol) ? ref.hostname : "";
+  const labels = new URLSearchParams(location.search).getAll("utm_source");
+  const campaign = !internal && labels.length === 1 && sources.get(labels[0].toLowerCase());
+  const source = internal ? "internal" : (campaign ? campaign[0] : host || "direct");
   const context = { article_path: location.pathname, article_language: language, entry_source: source };
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -54,7 +64,7 @@
     page_referrer: internal || !host ? "" : "https://" + host + "/",
     allow_google_signals: false, allow_ad_personalization_signals: false,
     ads_data_redaction: true, url_passthrough: false,
-    ...(fromChatGPT ? { campaign_source: "chatgpt.com", campaign_medium: "referral" } : {})
+    ...(campaign ? { campaign_source: campaign[0], campaign_medium: campaign[1] } : {})
   });
   gtag("js", new Date());
   // The connected Google tag already sends one page_view on load.
