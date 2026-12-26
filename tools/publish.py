@@ -4,7 +4,6 @@ import re
 import subprocess
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import quote
 from sitemap import BASE, ROOT, generate
 
 # Public Markdown basename, URL slug and local-language search summaries.
@@ -53,23 +52,17 @@ def render(path):
     return raw
 
 
-def connect(lang, title):
-    choices = [
-        ("커피챗 신청", "비슷한 경험이 있다면 어떤 이야기를 나누고 싶은지 알려주세요."),
-        ("개별 상담 문의", "도움이 필요한 상황과 함께 검토하고 싶은 질문을 적어주세요."),
-    ] if lang == "ko" else [
-        ("Request a coffee chat", "What experience or idea would you like to compare notes on?"),
-        ("Ask about a private consultation", "Tell me about your situation and the question you want to work through."),
-    ]
-    rows = []
-    for event, (label, hint) in zip(("coffee_chat_click", "consultation_click"), choices):
-        if event == "coffee_chat_click":
-            href = "https://coffeechat.me/seokhee"
-        else:
-            subject = quote(f"[{label}] {unescape(title)}", safe="")
-            href = f"mailto:seokhee@bd360.co?subject={subject}"
-        rows.append(f'<p><a data-analytics-event="{event}" href="{href}">{label}</a><br>{hint}</p>')
-    return '<footer class="connect">' + "".join(rows) + '<small>seokhee@bd360.co</small></footer>'
+def connect(lang):
+    if lang == "ko":
+        label = "커피챗 신청"
+        hint = "비슷한 경험이 있다면 어떤 이야기를 나누고 싶은지 알려주세요."
+    else:
+        label = "Request a coffee chat"
+        hint = "What experience or idea would you like to compare notes on?"
+    return (
+        '<footer class="connect"><p><a data-analytics-event="coffee_chat_click" '
+        f'href="https://coffeechat.me/seokhee">{label}</a><br>{hint}</p></footer>'
+    )
 
 
 def publish(name, slug, lang, description):
@@ -115,7 +108,7 @@ def publish(name, slug, lang, description):
         <article>
 {body.rstrip()}
         </article>
-        {connect(lang, title)}
+        {connect(lang)}
       </main>
       <p class="privacy-link"><a lang="en" href="{home}privacy/">Privacy Policy</a></p>
     </div>

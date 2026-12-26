@@ -1,7 +1,7 @@
 """Offline checks for the public HTML tree. Run after publishing and before pushing."""
 from collections import Counter
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit, unquote, parse_qs
+from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree
 from sitemap import ROOT, BASE
 
@@ -73,12 +73,8 @@ for url, page in pages.items():
     else:
         assert page.links.count(privacy) == 1, url
     if "/writing/" in url or ("/rtp-playbook/training-log/" in url and url != BASE + "/rtp-playbook/training-log/"):
-        assert list(page.analytics_events) == ["coffee_chat_click", "consultation_click"], url
-        assert page.analytics_events.get("coffee_chat_click") == ["https://coffeechat.me/seokhee"], url
-        consultation, = page.analytics_events["consultation_click"]
-        target = urlsplit(consultation)
-        assert target.scheme == "mailto" and target.path == "seokhee@bd360.co", url
-        assert parse_qs(target.query).get("subject"), url
+        assert page.analytics_events == {"coffee_chat_click": ["https://coffeechat.me/seokhee"]}, url
+        assert not any(href.startswith("mailto:") for href in page.links), url
     assert sum(script.split("?")[0] == "/analytics.js" for script in page.scripts) == 1, url
 
 
