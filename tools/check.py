@@ -82,6 +82,21 @@ for url, page in pages.items():
     assert sum(script.split("?")[0] == "/analytics.js" for script in page.scripts) == 1, url
 
 
+# Follow ordinary links from the homepage. Sitemap entries and hreflang metadata
+# alone do not give readers a path to a page.
+reachable = {BASE + "/"}
+pending = list(reachable)
+while pending:
+    url = pending.pop()
+    for href in pages[url].links:
+        target = urlsplit(urljoin(url, href))
+        dest = target._replace(query="", fragment="").geturl()
+        if dest in pages and dest not in reachable:
+            reachable.add(dest)
+            pending.append(dest)
+assert reachable == pages.keys(), ("Unreachable from homepage", sorted(pages.keys() - reachable))
+
+
 # Check navigation from the profile and its reading and writing indexes in both languages.
 def destinations(url):
     page = pages[url]
