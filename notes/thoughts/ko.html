@@ -7,10 +7,10 @@
     <title>Writing | Seokhee Lee</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../styles.css?v=20261222-privacy">
-    <meta name="description" content="스포츠 현장에서 선수의 훈련 복귀를 돕는 제품을 만들며 쓴 글입니다. 창업과 파트너십, AI 에이전트에게 맡길 일과 제가 직접 책임질 일을 다룹니다.">
+    <meta name="description" content="부트스트래핑을 택한 이유와 스포츠 현장에서 선수들의 운동 복귀 과정을 기록한 RTP Playbook을 소개합니다.">
     <link rel="canonical" href="https://sake303.github.io/notes/thoughts/ko.html">
     <meta property="og:title" content="Writing | Seokhee Lee">
-    <meta property="og:description" content="스포츠 현장에서 선수의 훈련 복귀를 돕는 제품을 만들며 쓴 글입니다. 창업과 파트너십, AI 에이전트에게 맡길 일과 제가 직접 책임질 일을 다룹니다.">
+    <meta property="og:description" content="부트스트래핑을 택한 이유와 스포츠 현장에서 선수들의 운동 복귀 과정을 기록한 RTP Playbook을 소개합니다.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://sake303.github.io/notes/thoughts/ko.html">
     <link rel="alternate" hreflang="ko" href="https://sake303.github.io/notes/thoughts/ko.html">
@@ -34,31 +34,35 @@
         <h3 lang="en">David and Goliath</h3>
         <ul class="guide-list">
           <li><a href="/writing/bootstrapping/">나답게 사업한다는 것</a></li>
-          <li><a href="/writing/market-entry/">기울어진 시장에서 내 길을 만드는 법</a></li>
-          <li><a href="/writing/partners/#다윗으로서-사업을-지속하는-논의의-핵심은-파트너-생태계다">파트너 생태계에 관한 생각</a></li>
         </ul>
-        <h3 lang="en">Teams and Partnerships</h3>
-        <ul class="guide-list">
-          <li><a href="../small-team-ko.html">함께 일하고 싶은 사람들</a></li>
-          <li><a href="../connected-ecosystem-business-rationale-ko.html">파트너와 유료 파일럿을 시작하기 위한 조건</a></li>
-        </ul>
-        <h3 id="rtp-playbook" lang="en">RTP Playbook</h3>
-        <h4 lang="en">Training Log</h4>
-        <ul class="guide-list">
-          <li><a href="/rtp-playbook/training-log/2026-12-25/">2026-12-25</a></li>
-          <li><a href="/rtp-playbook/training-log/2026-12-24/">2026-12-24</a></li>
-          <li><a href="/rtp-playbook/training-log/2026-12-23/">2026-12-23</a></li>
-          <li><a href="/rtp-playbook/training-log/2026-12-20/">2026-12-20</a></li>
-        </ul>
-        <h4 lang="en">Case Studies</h4>
-        <ul class="guide-list" lang="en">
-          <li>Case 001</li>
-          <li>Case 002</li>
-        </ul>
-        <h4 lang="en">Principles</h4>
-        <ul class="guide-list">
-          <li>운동 복귀 판단에 대한 생각</li>
-        </ul>
+        <details id="rtp-playbook">
+          <summary style="cursor: pointer"><h3 style="display: inline" lang="en">RTP Playbook</h3></summary>
+          <h4 lang="en">Training Log</h4>
+          <ul class="guide-list">
+            <li><a href="/rtp-playbook/training-log/2026-12-25/">2026-12-25</a></li>
+            <li><a href="/rtp-playbook/training-log/2026-12-24/">2026-12-24</a></li>
+            <li><a href="/rtp-playbook/training-log/2026-12-23/">2026-12-23</a></li>
+            <li><a href="/rtp-playbook/training-log/2026-12-20/">2026-12-20</a></li>
+          </ul>
+          <h4 lang="en">Case Studies</h4>
+          <ul class="guide-list" lang="en">
+            <li>Case 001</li>
+            <li>Case 002</li>
+          </ul>
+          <h4 lang="en">Principles</h4>
+          <ul class="guide-list">
+            <li>운동 복귀 판단에 대한 생각</li>
+          </ul>
+        </details>
+        <script>
+          function openPlaybookFromLink() {
+            if (location.hash === '#rtp-playbook') {
+              document.getElementById('rtp-playbook').open = true;
+            }
+          }
+          openPlaybookFromLink();
+          window.addEventListener('hashchange', openPlaybookFromLink);
+        </script>
         <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
         <h2 lang="en">Technology</h2>
         <h3 lang="en">Data</h3>
@@ -72,12 +76,6 @@
 
         <h3 lang="en">AI</h3>
         <h4 lang="en">AI &amp; Agents</h4>
-        <ul class="guide-list">
-          <li><a href="/writing/working-with-ai/">AI를 도입한 뒤 사람의 일은 어떻게 달라졌나</a></li>
-          <li><a href="/writing/ai-and-decisions/">AI가 강해질수록 어떤 판단을 누구에게 맡길까</a></li>
-          <li><a href="/writing/ai-agent-engineering/">AI 에이전트에게 개발을 맡기면 무엇을 직접 검증할까?</a></li>
-          <li><a href="/writing/partners/">AI 시대, 인간의 역할과 나의 기준 (발췌)</a></li>
-        </ul>
         <h4 lang="en">Physical AI</h4>
       </main>
       <p class="privacy-link"><a lang="en" href="/ko/privacy/">Privacy Policy</a></p>

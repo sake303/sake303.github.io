@@ -94,7 +94,19 @@ while pending:
         if dest in pages and dest not in reachable:
             reachable.add(dest)
             pending.append(dest)
-assert reachable == pages.keys(), ("Unreachable from homepage", sorted(pages.keys() - reachable))
+# These essays were removed from Writing, but their original public URLs stay live.
+unlisted = {
+    f"{BASE}/notes/{slug}-{lang}.html"
+    for slug in ("small-team", "connected-ecosystem-business-rationale")
+    for lang in ("ko", "en")
+} | {
+    f"{BASE}/writing/{slug}/{suffix}"
+    for slug in ("market-entry", "partners", "working-with-ai", "ai-and-decisions", "ai-agent-engineering")
+    for suffix in ("", "en/")
+}
+assert unlisted <= pages.keys(), ("Missing unlisted pages", sorted(unlisted - pages.keys()))
+missing = pages.keys() - reachable - unlisted
+assert not missing, ("Unreachable from homepage", sorted(missing))
 
 
 # Check navigation from the profile and its reading and writing indexes in both languages.
