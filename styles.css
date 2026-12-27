@@ -418,3 +418,39 @@ html:not(.js) .visually-hidden {
   padding: 0.6rem 0.9rem;
   cursor: pointer;
 }
+
+.business-note {
+  --measure: 52rem;
+  word-break: keep-all;
+}
+
+.business-note table { table-layout: fixed; }
+.business-note th:first-child { width: 23%; }
+.business-note .country { display: none; }
+
+@media (max-width: 42rem) {
+  .business-note thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .business-note tbody,
+  .business-note tr,
+  .business-note td,
+  .business-note th[scope="row"] {
+    display: block;
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  .business-note td { border: 0; }
+  .business-note tr + tr { margin-top: 1rem; }
+  .business-note .country {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}

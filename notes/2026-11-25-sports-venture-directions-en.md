@@ -1,20 +1,10 @@
-| Field | Technology |
-| --- | --- |
-| Athlete rehab and return to training | Wearables, measurement tools, APIs, AI agents |
-| Collecting and supplying movement data | Video, sensors, computer vision, physical AI |
-| Game analysis for sports fans | Game footage, player stats, AI agents |
-| Sleep and jet lag | Wearable sleep data, scheduling data, APIs |
+My work in Korea and the US focuses on sports medicine.
 
-**APIs**
-
-- **DLY** · I'm designing an API that takes in measurements and training records, then sends the information staff need for a return-to-training decision back to their team's software.
-- **FRAME** · I'm working on an API that analyzes game footage and player stats so sports services can explain the plays fans ask about.
-- **PHASE** · I'm exploring how an API could use a traveler's sleep records and the rest of their itinerary to suggest when to sleep or get some light, all in the app they already use.
-
-**Datasets**
-
-- **VECTOR** · I'm looking at how to turn video and sensor readings from the field into movement datasets that researchers and developers can use to train and evaluate models.
-
----
+| Area | Korea 🇰🇷 | United States 🇺🇸 |
+| --- | --- | --- |
+| Focus | Private Health & Performance | Sports-related Conditions |
+| What I do now | I support athletes through training and rehab, build relationships with hospitals, and document how athletes return to play. | I talk with sports practitioners and develop an API to help them decide when and how athletes can return to play (RTP). |
+| What I plan to do next | I want to connect hospitals with training centers and build a premium service that helps people manage their health and performance over time. | I plan to expand my focus from return to play to other issues in sports medicine, including conditions such as the yips. |
+| Who I’d like to work with | Physicians and healthcare investors | Athletic trainers, physical therapists, and strength and conditioning coaches |
 
 [Why these industries and technologies?](./2026-11-30-why-these-industries-and-technologies-en.md)
