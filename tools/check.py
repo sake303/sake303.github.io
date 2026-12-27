@@ -123,7 +123,7 @@ def destinations(url):
 
 
 for name in ("ko/", "notes/fundamentals-ko.html", "notes/how-i-work-ko.html",
-             "notes/systems-ko.html", "notes/thoughts/ko.html"):
+             "notes/systems-ko.html", "notes/thoughts/ko.html", "rtp-playbook/"):
     ko = BASE + "/" + name
     en = pages[ko].languages["en"]
     assert destinations(ko) == destinations(en), (ko, en)

@@ -30,45 +30,15 @@
         <h1 style="position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;">이석희의 글</h1>
         <p>저는 스포츠 현장과 사업에서 경험한 것들을 제 관점으로 <a href="../pov-ko.html">정리하고 있습니다</a>.</p>
         <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
-        <details id="business" open>
-          <summary style="cursor: pointer"><h2 style="display: inline" lang="en">Business</h2></summary>
-          <ul class="guide-list">
-            <li><a href="/writing/bootstrapping/">나답게 사업한다는 것</a></li>
-          </ul>
-        </details>
+        <h2 id="business" lang="en">Business</h2>
+        <ul class="guide-list">
+          <li><a href="/writing/bootstrapping/">나답게 사업한다는 것</a></li>
+        </ul>
         <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
-        <details id="sports-medicine" open>
-          <summary style="cursor: pointer"><h2 style="display: inline" lang="en">Sports Medicine</h2></summary>
-          <details id="rtp-playbook">
-            <summary style="cursor: pointer"><h3 style="display: inline" lang="en">RTP Playbook</h3></summary>
-            <h4 lang="en">Training Log</h4>
-            <ul class="guide-list">
-              <li><a href="/rtp-playbook/training-log/2026-12-25/">2026-12-25</a></li>
-              <li><a href="/rtp-playbook/training-log/2026-12-24/">2026-12-24</a></li>
-              <li><a href="/rtp-playbook/training-log/2026-12-23/">2026-12-23</a></li>
-              <li><a href="/rtp-playbook/training-log/2026-12-20/">2026-12-20</a></li>
-            </ul>
-            <h4 lang="en">Case Studies</h4>
-            <ul class="guide-list" lang="en">
-              <li>Case 001</li>
-              <li>Case 002</li>
-            </ul>
-            <h4 lang="en">Principles</h4>
-            <ul class="guide-list">
-              <li>운동 복귀 판단에 대한 생각</li>
-            </ul>
-          </details>
-        </details>
-        <script>
-          function openPlaybookFromLink() {
-            if (location.hash === '#rtp-playbook') {
-              document.getElementById('sports-medicine').open = true;
-              document.getElementById('rtp-playbook').open = true;
-            }
-          }
-          openPlaybookFromLink();
-          window.addEventListener('hashchange', openPlaybookFromLink);
-        </script>
+        <h2 id="sports-medicine" lang="en">Sports Medicine</h2>
+        <ul class="guide-list">
+          <li><a id="rtp-playbook" href="/rtp-playbook/" lang="en">RTP Playbook</a></li>
+        </ul>
       </main>
       <p class="privacy-link"><a lang="en" href="/ko/privacy/">Privacy Policy</a></p>
     </div>
