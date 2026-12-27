@@ -90,10 +90,10 @@ while pending:
         if dest in pages and dest not in reachable:
             reachable.add(dest)
             pending.append(dest)
-# These essays were removed from Writing, but their original public URLs stay live.
+# These notes and essays remain available by URL after removal from navigation.
 unlisted = {
     f"{BASE}/notes/{slug}-{lang}.html"
-    for slug in ("small-team", "connected-ecosystem-business-rationale")
+    for slug in ("small-team", "connected-ecosystem-business-rationale", "how-i-listen", "how-i-read")
     for lang in ("ko", "en")
 } | {
     f"{BASE}/writing/{slug}/{suffix}"
@@ -122,7 +122,7 @@ def destinations(url):
     return result
 
 
-for name in ("ko/", "notes/fundamentals-ko.html", "notes/how-i-work-ko.html",
+for name in ("ko/", "notes/2026-11-25-my-role-ko.html", "notes/how-i-work-ko.html",
              "notes/systems-ko.html", "notes/thoughts/ko.html", "rtp-playbook/"):
     ko = BASE + "/" + name
     en = pages[ko].languages["en"]
