@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <title>Writing by Seokhee Lee | Business, sport and tech</title>
+    <title>Writing by Seokhee Lee | Business and Sports Medicine</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="../../styles.css?v=20261222-privacy">
-    <meta name="description" content="Notes on business, return to play, health data, and technology from Seokhee Lee&#x27;s ongoing work.">
+    <meta name="description" content="I write about running a business and document how athletes return to play in the RTP Playbook.">
     <link rel="canonical" href="https://sake303.github.io/notes/thoughts/en.html">
-    <meta property="og:title" content="Writing by Seokhee Lee | Business, sport and tech">
-    <meta property="og:description" content="Notes on business, return to play, health data, and technology from Seokhee Lee&#x27;s ongoing work.">
+    <meta property="og:title" content="Writing by Seokhee Lee | Business and Sports Medicine">
+    <meta property="og:description" content="I write about running a business and document how athletes return to play in the RTP Playbook.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://sake303.github.io/notes/thoughts/en.html">
     <link rel="alternate" hreflang="en" href="https://sake303.github.io/notes/thoughts/en.html">
@@ -35,6 +35,10 @@
           <ul class="guide-list">
             <li><a href="/writing/bootstrapping/en/">Running a business my way</a></li>
           </ul>
+        </details>
+        <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
+        <details id="sports-medicine" open>
+          <summary style="cursor: pointer"><h2 style="display: inline">Sports Medicine</h2></summary>
           <details id="rtp-playbook">
             <summary style="cursor: pointer"><h3 style="display: inline">RTP Playbook</h3></summary>
             <h4>Training Log</h4>
@@ -58,29 +62,13 @@
         <script>
           function openPlaybookFromLink() {
             if (location.hash === '#rtp-playbook') {
-              document.getElementById('business').open = true;
+              document.getElementById('sports-medicine').open = true;
               document.getElementById('rtp-playbook').open = true;
             }
           }
           openPlaybookFromLink();
           window.addEventListener('hashchange', openPlaybookFromLink);
         </script>
-        <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
-        <details>
-          <summary style="cursor: pointer"><h2 style="display: inline">Tech</h2></summary>
-          <h3>Data</h3>
-          <h4>Physiological Data</h4>
-          <h4>Biomechanical Data</h4>
-          <h4>Interoperability</h4>
-
-          <h3>Measurement</h3>
-          <h4>Wearables</h4>
-          <h4>Vision &amp; Motion Capture</h4>
-
-          <h3>AI</h3>
-          <h4>AI &amp; Agents</h4>
-          <h4>Physical AI</h4>
-        </details>
       </main>
       <p class="privacy-link"><a lang="en" href="/privacy/">Privacy Policy</a></p>
     </div>

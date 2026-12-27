@@ -35,6 +35,10 @@
           <ul class="guide-list">
             <li><a href="/writing/bootstrapping/">나답게 사업한다는 것</a></li>
           </ul>
+        </details>
+        <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
+        <details id="sports-medicine" open>
+          <summary style="cursor: pointer"><h2 style="display: inline" lang="en">Sports Medicine</h2></summary>
           <details id="rtp-playbook">
             <summary style="cursor: pointer"><h3 style="display: inline" lang="en">RTP Playbook</h3></summary>
             <h4 lang="en">Training Log</h4>
@@ -58,29 +62,13 @@
         <script>
           function openPlaybookFromLink() {
             if (location.hash === '#rtp-playbook') {
-              document.getElementById('business').open = true;
+              document.getElementById('sports-medicine').open = true;
               document.getElementById('rtp-playbook').open = true;
             }
           }
           openPlaybookFromLink();
           window.addEventListener('hashchange', openPlaybookFromLink);
         </script>
-        <hr style="height: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--muted) 32%, transparent); margin: 2rem 0;">
-        <details>
-          <summary style="cursor: pointer"><h2 style="display: inline" lang="en">Tech</h2></summary>
-          <h3 lang="en">Data</h3>
-          <h4 lang="en">Physiological Data</h4>
-          <h4 lang="en">Biomechanical Data</h4>
-          <h4 lang="en">Interoperability</h4>
-
-          <h3 lang="en">Measurement</h3>
-          <h4 lang="en">Wearables</h4>
-          <h4 lang="en">Vision &amp; Motion Capture</h4>
-
-          <h3 lang="en">AI</h3>
-          <h4 lang="en">AI &amp; Agents</h4>
-          <h4 lang="en">Physical AI</h4>
-        </details>
       </main>
       <p class="privacy-link"><a lang="en" href="/ko/privacy/">Privacy Policy</a></p>
     </div>
