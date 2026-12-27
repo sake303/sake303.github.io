@@ -4,6 +4,7 @@
 
   const id = "G-XSTFEQ9SZK";
   const key = "analytics-consent";
+  const params = new URLSearchParams(location.search);
   const language = document.documentElement.lang;
   // Expire cookies from the old opt-in implementation on both possible scopes.
   try {
@@ -33,7 +34,14 @@
       }
       return; // The policy itself is never measured.
     }
-    if (rejected || blocked) return;
+    // Keep production QA out of all Google events, including automatic page views.
+    // A marked visit suppresses the rest of this tab without identifying the visitor.
+    const testKey = "analytics-test";
+    if (params.getAll("traffic_type").some(v => v === "test" || v === "internal")) {
+      sessionStorage.setItem(testKey, "1");
+      return;
+    }
+    if (rejected || blocked || navigator.webdriver || sessionStorage.getItem(testKey) === "1") return;
   } catch { return; }
 
   // Only translate known public link labels. Never forward arbitrary UTM values.
@@ -48,10 +56,17 @@
   const ref = document.referrer ? new URL(document.referrer) : null;
   const internal = ref?.origin === location.origin;
   const host = ref && /^https?:$/.test(ref.protocol) ? ref.hostname : "";
-  const labels = new URLSearchParams(location.search).getAll("utm_source");
+  const labels = params.getAll("utm_source");
   const campaign = !internal && labels.length === 1 && sources.get(labels[0].toLowerCase());
   const source = internal ? "internal" : (campaign ? campaign[0] : host || "direct");
-  const context = { article_path: location.pathname, article_language: language, entry_source: source };
+  // A campaign label alone cannot establish that the referring site sent a visit.
+  let method = host ? "referrer" : "direct";
+  if (internal) method = "internal";
+  else if (campaign) method = host ? "utm_and_referrer" : "utm_only";
+  const context = {
+    article_path: location.pathname, article_language: language,
+    entry_source: source, entry_method: method
+  };
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag("consent", "default", {
