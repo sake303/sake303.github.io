@@ -38,7 +38,7 @@ These are the questions I asked myself after reading the two posts.
 
 #### What I will keep
 
-- **GTM and relationships.** Talk directly with practitioners, customers, and partners, and understand the field. Decide which relationships and opportunities to pursue.
+- **GTM and networking.** Talk directly with practitioners, customers, and partners, and understand the field. Decide which relationships and opportunities to pursue.
 - **Product and API direction, and field validation.** Decide whose problem to solve and how. Use the result myself before showing it to customers, then decide what to retain or change from practitioner and partner use.
 - **Business priorities and resource allocation.** When a partnership meeting, practitioner call, or field visit appears, focus there and adjust other work. Decide time, budget, and scope for the situation.
 - **Selective hiring.** Hire only the people truly needed, and decide what authority and accountability come with their roles.
