@@ -133,3 +133,19 @@
 .before-archive article h2 { color: var(--muted); font-size: 1rem; margin: 0 0 .35rem; }
 .before-archive article p:last-child { margin-bottom: 0; }
 .before-archive article:target h2 { color: var(--foreground); }
+
+.before-photo {
+  margin: 1rem 0;
+}
+.before-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.before-photo figcaption {
+  margin-top: .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.before-photo figcaption a { text-decoration: underline; }
